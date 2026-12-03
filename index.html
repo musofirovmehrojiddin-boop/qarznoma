@@ -57,7 +57,7 @@
         
         .item { background: var(--sf); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
         .av { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
-        .mid { flex: 1; }
+        .mid { flex: 1; min-width: 150px; }
         .mid b { display: block; font-size: 16px; margin-bottom: 4px; }
         .mid small { color: var(--mute); font-size: 12px; }
         .amt { font-weight: 800; font-size: 16px; }
@@ -221,6 +221,13 @@
 
     const $ = id => document.getElementById(id);
     const fmt = n => Math.round(n).toLocaleString('ru-RU');
+    const norm = s => {
+        let d = String(s).replace(/[^\d+]/g, '').replace(/^00/, '+');
+        if (d[0] === '+') return d;
+        if (d.length === 9) return '+992' + d;
+        if (d[0] === '0' && d.length === 10) return '+992' + d.slice(1);
+        return '+' + d;
+    };
 
     $('btn-google').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => alert(e.message));
 
@@ -257,7 +264,7 @@
                     userRef.set({ name: ME.name, email: user.email, phone: '', premiumUntil: 0, coins: 0 });
                 } else {
                     const data = doc.data();
-                    ME.phone = data.phone || 'Нависед';
+                    ME.phone = data.phone || '';
                     ME.premiumUntil = data.premiumUntil || 0;
                     ME.coins = data.coins || 0;
                     
@@ -266,7 +273,7 @@
                     $('prof-status').innerText = isPrem ? 'Премиум' : 'Ройгон';
                     $('header-coins').innerText = ME.coins;
                     $('prof-coins').innerText = ME.coins;
-                    $('prof-phone').innerText = ME.phone;
+                    $('prof-phone').innerText = ME.phone || 'Нависед';
                 }
             });
 
@@ -280,9 +287,10 @@
                 $('notification-area').innerHTML = html;
             });
 
-            // Қарзҳо
-            db.collection('debts').where('userId', '==', ME.uid).onSnapshot(snap => {
-                D = snap.docs.map(d => ({ id: d.id, ...d.data() })); 
+            // Қарзҳо (гирифтани ҳамаи қарзҳое, ки ба ин корбар дахл доранд)
+            db.collection('debts').onSnapshot(snap => {
+                D = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .filter(d => d.lenderPhone === ME.phone || d.borrowerPhone === ME.phone || d.userId === ME.uid); 
                 renderDebts();
             });
         } else {
@@ -299,8 +307,8 @@
             <h2 style="text-align:center; margin-bottom:15px;">Тағйир додани профил</h2>
             <label>Ном</label>
             <input type="text" id="edit-name" value="${ME.name}">
-            <label>Рақами телефон</label>
-            <input type="tel" id="edit-phone" value="${ME.phone === 'Нависед' ? '' : ME.phone}">
+            <label>Рақами телефон (барои қарзҳо)</label>
+            <input type="tel" id="edit-phone" value="${ME.phone}" placeholder="+992900000000">
             <button class="btn-save" onclick="saveProfile()">Сабт кардан</button>
         `;
         $('scrim').classList.add('on');
@@ -308,8 +316,8 @@
 
     window.saveProfile = async () => {
         const newName = $('edit-name').value.trim();
-        const newPhone = $('edit-phone').value.trim();
-        if(!newName) return alert('Номро ворид кунед');
+        const newPhone = norm($('edit-phone').value);
+        if(!newName || newPhone.length < 9) return alert('Ном ва рақами телефонро дуруст ворид кунед');
         
         await db.collection('users').doc(ME.uid).update({
             name: newName,
@@ -327,11 +335,14 @@
         let lent = 0, borrowed = 0, html = '', pendingHtml = '';
 
         D.sort((a,b) => b.createdAt - a.createdAt).forEach(d => {
-            if (d.status === 'pending' && d.createdBy !== ME.uid) {
+            const isLent = d.lenderPhone === ME.phone;
+            const rest = Math.max(0, d.amount - (d.paid || 0));
+
+            if (d.status === 'pending' && d.createdByPhone !== ME.phone && (d.lenderPhone === ME.phone || d.borrowerPhone === ME.phone)) {
                 pendingHtml += `
                     <div class="item" style="border-color:var(--r)">
                         <div class="av" style="background:var(--r); color:#fff">!</div>
-                        <div class="mid"><b>${d.name}</b><small>Дархости қарз: ${fmt(d.amount)} сом.</small></div>
+                        <div class="mid"><b>${isLent ? d.borrowerName : d.lenderName}</b><small>Дархости қарз: ${fmt(d.amount)} сом.</small></div>
                         <div class="acts">
                             <button class="btn-ok" onclick="acceptDebt('${d.id}')">Тасдиқ</button>
                             <button class="btn-no" onclick="rejectDebt('${d.id}')">Рад</button>
@@ -340,19 +351,18 @@
                 return;
             }
             if (d.status !== 'confirmed') return;
-            const rest = Math.max(0, d.amount - (d.paid || 0));
             if (rest === 0) return; 
 
-            const isLent = d.type === 'lent'; 
             const amtColor = isLent ? 'var(--g)' : 'var(--r)';
             const sign = isLent ? '+' : '-';
+            const otherName = isLent ? d.borrowerName : d.lenderName;
 
             if (isLent) lent += rest; else borrowed += rest;
 
             html += `
                 <div class="item">
-                    <div class="av">${d.name.charAt(0).toUpperCase()}</div>
-                    <div class="mid"><b>${d.name}</b><small>${isLent ? 'Ба ӯ қарз додам' : 'Аз ӯ қарз гирифтам'}</small></div>
+                    <div class="av">${otherName.charAt(0).toUpperCase()}</div>
+                    <div class="mid"><b>${otherName}</b><small>${isLent ? 'Ба ӯ қарз додам' : 'Аз ӯ қарз гирифтам'}</small></div>
                     <div class="amt" style="color:${amtColor}">${sign}${fmt(rest)} сом.</div>
                 </div>`;
         });
@@ -369,6 +379,8 @@
     scrim.onclick = (e) => { if(e.target === scrim) scrim.classList.remove('on'); };
 
     $('fab-add').onclick = () => {
+        if(!ME.phone) return alert('Аввал ба профил равед ва рақами телефони худро сабт кунед!');
+        
         $('sheet-content').innerHTML = `
             <h2 style="margin-bottom:15px; text-align:center;">Қарзи нав</h2>
             <div class="toggle-group" id="type-toggle" style="display:flex; gap:10px; margin-bottom:15px;">
@@ -377,6 +389,8 @@
             </div>
             <label>Ном</label>
             <input type="text" id="input-name" placeholder="Номи шахс">
+            <label>Рақами телефон</label>
+            <input type="tel" id="input-phone" placeholder="+992...">
             <label>Маблағ (сомонӣ)</label>
             <input type="number" id="input-amount" placeholder="0">
             <button class="btn-save" onclick="saveDebt()">Сабт кардан</button>
@@ -395,16 +409,29 @@
 
     window.saveDebt = async () => {
         const name = $('input-name').value.trim();
+        const otherPhone = norm($('input-phone').value);
         const amount = parseFloat($('input-amount').value);
         
-        if (!name || !amount) return alert('Ном ва маблағро ворид кунед!');
+        if (!name || otherPhone.length < 9 || !amount) return alert('Ҳама майдонҳоро дуруст ворид кунед!');
+        if (otherPhone === ME.phone) return alert('Рақами худатонро нанависед!');
 
-        await db.collection('debts').add({
-            userId: ME.uid, name: name, amount: amount, paid: 0,
-            type: debtType, status: 'confirmed', createdBy: ME.uid, createdAt: Date.now()
-        });
+        const isLent = debtType === 'lent';
+        const debtData = {
+            amount: amount,
+            paid: 0,
+            status: 'pending',
+            createdByPhone: ME.phone,
+            createdAt: Date.now(),
+            lenderPhone: isLent ? ME.phone : otherPhone,
+            lenderName: isLent ? ME.name : name,
+            borrowerPhone: isLent ? otherPhone : ME.phone,
+            borrowerName: isLent ? name : ME.name,
+        };
+
+        await db.collection('debts').add(debtData);
         
         scrim.classList.remove('on');
+        alert('Дархости қарз барои тасдиқ фиристода шуд.');
     };
 </script>
 </body>
