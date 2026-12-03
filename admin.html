@@ -48,6 +48,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}
 .f input,.f textarea{width:100%;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:14px;padding:12px 14px;resize:vertical}.f input:focus,.f textarea:focus{border-color:var(--bl);outline:0}
 .st{margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);font-size:13.5px}
 .pv{background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.35);border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.qrp img{display:block;max-width:240px;width:100%;margin:12px auto 0;border-radius:14px;background:#fff}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;background:#fff;color:#1E2A4A;padding:12px 18px;border-radius:99px;font-weight:700;z-index:20;font-size:14px;max-width:90%}
 </style></head><body><div class="w">
 <header><img class="lg" src="logo.png" alt=""><div class="t"><h1>Қарзнома</h1><small>Админ-панел</small></div><div class="me" id="me"></div><button class="btn o" id="so" hidden>Баромадан</button></header>
@@ -62,7 +63,7 @@ firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore();
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),dt=n=>new Date(n).toLocaleDateString('ru-RU'),fm=n=>Math.round(n).toLocaleString('ru-RU');
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)};
 const MN=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
-let us=[],pay=[],cfg={},tab='ov',flt='all',qs='',shown='',ready=false;
+let us=[],pay=[],cfg={},pc={},pq='',tab='ov',flt='all',qs='',shown='',ready=false;
 const now=()=>Date.now(),prem=x=>(x.premiumUntil||0)>now(),onl=x=>now()-(x.lastSeen||0)<18e4,sum=a=>a.reduce((s,p)=>s+(p.amount||0),0);
 const ago=t=>{if(!t)return'—';const m=Math.floor((now()-t)/6e4);if(m<3)return'ҳозир';if(m<60)return m+' дақ. пеш';const h=Math.floor(m/60);return h<24?h+' соат пеш':Math.floor(h/24)+' рӯз пеш'};
 const mail=id=>(us.find(x=>x.id===id)||{}).email||'';
@@ -72,7 +73,7 @@ const SH={
  ov:()=>`<div class="k" id="k"></div><div class="g2"><section class="cd"><h3>Даромад (6 моҳи охир)</h3><div class="bars" id="rv"></div></section><section class="cd"><h3>Корбарони нав (7 рӯз)</h3><div class="bars" id="nu"></div></section></div><div class="g2"><section class="cd"><h3>Обунаҳое, ки ба поён мерасанд (7 рӯз)</h3><div id="ex"></div></section><section class="cd"><h3>Нусхаи барнома дар дасти корбарон</h3><div id="vr"></div></section></div><p class="pv">🔒 Махфият: админ қарзҳо, маблағҳо ва номи қарздорону қарздиҳандагонро намебинад. Фақат шумораи қарзҳои сабтшуда нишон дода мешавад.</p>`,
  users:()=>`<input id="s" class="s" placeholder="Ҷустуҷӯ аз рӯи ном ё email…" value="${esc(qs)}"><div class="chips" id="ch"></div><div id="ul"></div>`,
  pay:()=>`<section class="cd"><div class="hd"><h3 id="pt">Пардохтҳо</h3><button class="btn o" id="csv">⬇ CSV</button></div><div id="pl"></div></section>`,
- cfg:()=>`<div class="g2 f"><section class="cd"><h3>🚀 Нусхаи нави барнома</h3><p class="mu">Файлҳои нав ба GitHub бор шуданд? Рақами нусхаро инҷо нависед (масалан 1.3). Дар барномаи ҳамаи корбароне, ки нусхаашон кӯҳна аст, баннери «Нав кардан» пайдо мешавад.</p><label for="lv">Нусхаи охирин</label><input id="lv" placeholder="1.3"><button class="btn" id="sv" style="margin-top:12px">Нашр кардан</button><div class="st" id="cs"></div></section><section class="cd"><h3>📢 Эълон барои ҳама</h3><p class="mu">Матн дар саҳифаи асосии ҳар корбар нишон дода мешавад. Корбар онро бо ✕ пӯшида метавонад.</p><label for="nt">Матн</label><textarea id="nt" rows="4" maxlength="300" placeholder="Масалан: Имкониятҳои нав илова шуданд!"></textarea><button class="btn g" id="sn" style="margin-top:12px">Фиристодан</button><button class="btn o" id="cn" style="margin-top:12px">Тоза кардан</button><div class="st" id="cn2"></div></section></div>`
+ cfg:()=>`<div class="g2 f"><section class="cd"><h3>🚀 Нусхаи нави барнома</h3><p class="mu">Файлҳои нав ба GitHub бор шуданд? Рақами нусхаро инҷо нависед (масалан 1.3). Дар барномаи ҳамаи корбароне, ки нусхаашон кӯҳна аст, баннери «Нав кардан» пайдо мешавад.</p><label for="lv">Нусхаи охирин</label><input id="lv" placeholder="1.3"><button class="btn" id="sv" style="margin-top:12px">Нашр кардан</button><div class="st" id="cs"></div></section><section class="cd"><h3>📢 Эълон барои ҳама</h3><p class="mu">Матн дар саҳифаи асосии ҳар корбар нишон дода мешавад. Корбар онро бо ✕ пӯшида метавонад.</p><label for="nt">Матн</label><textarea id="nt" rows="4" maxlength="300" placeholder="Масалан: Имкониятҳои нав илова шуданд!"></textarea><button class="btn g" id="sn" style="margin-top:12px">Фиристодан</button><button class="btn o" id="cn" style="margin-top:12px">Тоза кардан</button><div class="st" id="cn2"></div></section><section class="cd"><h3>💳 Тарзи пардохт</h3><p class="mu">QR-коди пардохт (Алиф Моби / DC Wallet) ва Telegram-и шумо. Корбар QR-ро захира карда пардохт мекунад ва чек бо Gmail-ашро ба Telegram-и шумо мефиристад.</p><label for="tg">Telegram (бе @)</label><input id="tg" placeholder="username"><label for="qf">QR-код (акс)</label><input id="qf" type="file" accept="image/*"><div class="qrp"><img id="qp" alt=""></div><button class="btn" id="sp" style="margin-top:12px">Захира кардан</button><div class="st" id="ps"></div></section></div>`
 };
 const FILL={
  ov(){const n=now(),m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
@@ -91,10 +92,12 @@ const FILL={
   $('ul').innerHTML=L.map(x=>{const p=prem(x);return `<div class="ur"><div class="u">${x.photo?`<img src="${esc(x.photo)}" alt="" referrerpolicy="no-referrer">`:`<i>${esc((x.name||'?').charAt(0).toUpperCase())}</i>`}<div><b class="${onl(x)?'on':''}">${esc(x.name)}${p?' 👑':''}</b><small>${esc(x.email)}</small></div></div><div class="mt"><span class="bd${x.blocked?' b':p?' p':''}">${x.blocked?'Баста':p?'Premium · то '+dt(x.premiumUntil):'Ройгон'}</span><small>Охирин: ${ago(x.lastSeen)} · нусха ${esc(x.ver||'—')}</small><small>Қарз сабт кардааст: ${x.nc||0}${x.joined?' · аз '+dt(x.joined):''}</small></div><div class="ac"><button class="btn" data-id="${x.id}" data-m="1">+1 моҳ</button><button class="btn" data-id="${x.id}" data-m="3">+3</button><button class="btn" data-id="${x.id}" data-m="12">+12</button>${p?`<button class="btn y" data-id="${x.id}" data-x="cut">Қатъ</button>`:''}<button class="btn o" data-id="${x.id}" data-x="${x.blocked?'unb':'blk'}">${x.blocked?'Кушодан':'Бастан'}</button><button class="btn x" data-id="${x.id}" data-x="del">Нест</button></div></div>`}).join('')||'<div class="empty">Корбар ёфт нашуд</div>'},
  pay(){const L=pay.slice().sort((a,b)=>b.at-a.at);$('pt').textContent='Пардохтҳо · '+L.length+' · '+fm(sum(L))+' сом.';
   $('pl').innerHTML=L.map(p=>`<div class="pr"><span>${esc(p.email||mail(p.uid))}<small>${dt(p.at)} · ${p.months} моҳ</small></span><b>${fm(p.amount)} сом.</b><button data-pd="${p.id}" aria-label="Нест кардан">🗑</button></div>`).join('')||'<div class="empty">Ҳоло пардохт нест</div>'},
- cfg(){if(!$('lv').value)$('lv').value=cfg.latest||'';$('cs').textContent=cfg.latest?'Ҳозира нашр шудааст: '+cfg.latest:'Ҳоло нусха нашр нашудааст';$('cn2').textContent=cfg.notice?'Ҳозира нишон дода мешавад: '+cfg.notice:'Эълони фаъол нест'}
+ cfg(){if(!$('lv').value)$('lv').value=cfg.latest||'';$('cs').textContent=cfg.latest?'Ҳозира нашр шудааст: '+cfg.latest:'Ҳоло нусха нашр нашудааст';if(!$('tg').value)$('tg').value=pc.tg||'';$('qp').src=pq||pc.qr||'pay-qr.jpg';$('ps').textContent=pc.tg?'Ҳозира: @'+pc.tg+(pc.qr?' · QR-и шумо':' · QR-и стандартӣ'):'Telegram ҳоло нест';$('cn2').textContent=cfg.notice?'Ҳозира нишон дода мешавад: '+cfg.notice:'Эълони фаъол нест'}
 };
+function shrink(f,mx){return new Promise((res,rej)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.92))};i.onerror=rej;i.src=u})}
 function render(){if(shown!==tab){M.innerHTML=SH[tab]();shown=tab;document.querySelectorAll('#tb button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===tab))}FILL[tab]()}
 $('tb').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render();scrollTo(0,0)}};
+M.addEventListener('change',async e=>{if(e.target.id==='qf'&&e.target.files[0]){try{pq=await shrink(e.target.files[0],800);$('qp').src=pq}catch(er){toast('Акс хонда нашуд')}}});
 M.addEventListener('input',e=>{if(e.target.id==='s'){qs=e.target.value.toLowerCase();FILL.users()}});
 M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  try{
@@ -108,6 +111,7 @@ M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)re
   else if(d.pd){if(confirm('Ин пардохтро аз ҳисобот нест мекунед?')){await db.collection('payments').doc(d.pd).delete();toast('Нест шуд')}}
   else if(b.id==='csv'){const R=[['Сана','Email','Моҳ','Маблағ']].concat(pay.slice().sort((a,c)=>c.at-a.at).map(p=>[dt(p.at),p.email||mail(p.uid),p.months,p.amount])),csv='\ufeff'+R.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='payments.csv';a.click()}
   else if(b.id==='sv'){const v=$('lv').value.trim();if(!/^\d+(\.\d+){0,2}$/.test(v)){toast('Масалан: 1.3');return}await db.collection('config').doc('app').set({latest:v},{merge:true});toast('Нусха нашр шуд')}
+  else if(b.id==='sp'){const tg=$('tg').value.trim().replace(/^@/,'');if(pq&&pq.length>900000){toast('Акс калон аст');return}await db.collection('config').doc('pay').set({tg,...(pq?{qr:pq}:{})},{merge:true});pq='';toast('Захира шуд')}
   else if(b.id==='sn'){const t=$('nt').value.trim();if(!t){toast('Матн нависед');return}await db.collection('config').doc('app').set({notice:t,noticeId:now()},{merge:true});$('nt').value='';toast('Эълон фиристода шуд')}
   else if(b.id==='cn'){await db.collection('config').doc('app').set({notice:'',noticeId:now()},{merge:true});toast('Эълон тоза шуд')}
  }catch(er){toast('Хато: '+er.message)}});
@@ -120,6 +124,7 @@ auth.onAuthStateChanged(u=>{
  const er=e=>{M.innerHTML='<div class="cd c">Хато: '+esc(e.message)+'</div>'};
  db.collection('users').onSnapshot(q=>{us=q.docs.map(d=>({id:d.id,...d.data()}));render()},er);
  db.collection('payments').onSnapshot(q=>{pay=q.docs.map(d=>({id:d.id,...d.data()}));render()},er);
+ db.collection('config').doc('pay').onSnapshot(x=>{pc=x.data()||{};render()},er);
  db.collection('config').doc('app').onSnapshot(x=>{cfg=x.data()||{};render()},er);
  setInterval(()=>{if(tab==='ov'||tab==='users')render()},60000)});
 </script></body></html>
