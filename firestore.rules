@@ -11,17 +11,36 @@ service cloud.firestore {
     function proposePay() { return resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() == null && newPay() != null && newPay().by == me() && newPay().a > 0 && newPay().a <= resource.data.amount - resource.data.paid && request.resource.data.paid == resource.data.paid; }
     function acceptPay() { return resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() != null && oldPay().by != me() && newPay() == null && request.resource.data.paid == resource.data.paid + oldPay().a && request.resource.data.paid <= resource.data.amount; }
     function dropPay() { return oldPay() != null && newPay() == null && request.resource.data.paid == resource.data.paid && request.resource.data.status == resource.data.status; }
+    function canDelete() {
+      return (resource.data.status == 'pending' && resource.data.createdByEmail == me())
+          || (resource.data.status == 'confirmed' && resource.data.paid >= resource.data.amount)
+          || resource.data.status == 'rejected';
+    }
+
     match /users/{u} {
       allow read: if signed() && request.auth.uid == u || admin();
       allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0;
-      allow update: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == resource.data.premiumUntil || admin();
+      allow update: if signed() && request.auth.uid == u
+                    && request.resource.data.premiumUntil == resource.data.premiumUntil
+                    && request.resource.data.get('blocked', false) == resource.data.get('blocked', false)
+                    || admin();
+      allow delete: if admin();
     }
+
+    // Админ қарзҳоро НАМЕБИНАД (на маблағ, на номҳо)
     match /debts/{id} {
-      allow read: if signed() && me() in resource.data.emails || admin();
+      allow read: if signed() && me() in resource.data.emails;
       allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.status == 'pending' && request.resource.data.paid == 0 && request.resource.data.amount > 0;
       allow update: if signed() && me() in resource.data.emails && base() && (answerDebt() || proposePay() || acceptPay() || dropPay());
-      allow delete: if signed() && resource.data.createdByEmail == me() && resource.data.status == 'pending';
+      allow delete: if signed() && me() in resource.data.emails && canDelete();
     }
+
     match /payments/{id} { allow read, write: if admin(); }
+
+    // Нусхаи охирин ва эълон барои ҳама корбарон
+    match /config/{id} {
+      allow read: if signed();
+      allow write: if admin();
+    }
   }
 }
