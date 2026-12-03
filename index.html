@@ -6,7 +6,6 @@
     <meta name="theme-color" content="#0C1714">
     <link rel="manifest" href="manifest.json">
     <title>Қарзнома</title>
-    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -20,18 +19,16 @@
             background: linear-gradient(135deg, #0C1714 0%, #10231F 100%);
             color: var(--ink); min-height: 100vh; padding: 20px 16px 100px; display: flex; flex-direction: column;
         }
-        /* Логотип ва экрани боркунӣ */
+        
         #splash { position: fixed; inset: 0; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.5s; }
         #splash img { width: 120px; height: 120px; border-radius: 25px; margin-bottom: 20px; animation: pulse 2s infinite; box-shadow: 0 10px 30px rgba(76, 211, 160, 0.2); }
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
         
-        /* Тарҳи асосӣ */
         .hidden { display: none !important; }
         .login-view { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 80vh; text-align: center; }
-        .login-view img { width: 80px; border-radius: 20px; margin-bottom: 15px; }
+        .login-view img { width: 100px; border-radius: 25px; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
         .btn-google { background: #fff; color: #333; font-weight: bold; padding: 14px 24px; border-radius: 50px; border: none; display: flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); margin-top: 20px; }
         
-        /* Hero section */
         .hero { background: var(--sf); backdrop-filter: blur(15px); border: 1px solid var(--border); border-radius: 24px; padding: 20px; margin-bottom: 20px; }
         .hero h2 { font-size: 14px; color: var(--mute); font-weight: normal; margin-bottom: 5px; }
         .balance { font-size: 36px; font-weight: 800; margin-bottom: 15px; }
@@ -42,47 +39,52 @@
         .pair .a b { color: var(--g); }
         .pair .b b { color: var(--r); }
 
-        /* Рӯйхати қарзҳо */
-        .item { background: var(--sf); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 15px; }
+        .item { background: var(--sf); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
         .av { width: 45px; height: 45px; border-radius: 50%; background: var(--glass); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
-        .mid { flex: 1; }
+        .mid { flex: 1; min-width: 150px; }
         .mid b { display: block; font-size: 16px; margin-bottom: 4px; }
         .mid small { color: var(--mute); font-size: 12px; }
         .amt { font-weight: 800; font-size: 16px; }
-        
-        /* Менюи поёнӣ (Glass Tabs) */
+        .acts { width: 100%; display: flex; gap: 10px; margin-top: 10px; }
+        .acts button { flex: 1; padding: 10px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; }
+        .btn-ok { background: var(--g); color: #000; }
+        .btn-no { background: var(--r); color: #fff; }
+
         .bottom-nav {
             position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-            background: rgba(20, 36, 31, 0.8); backdrop-filter: blur(20px); border: 1px solid var(--border);
-            display: flex; gap: 20px; padding: 12px 24px; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            z-index: 100; width: max-content;
+            background: rgba(20, 36, 31, 0.85); backdrop-filter: blur(20px); border: 1px solid var(--border);
+            display: flex; gap: 30px; padding: 12px 30px; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 100; width: max-content; align-items: center;
         }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--mute); font-size: 10px; text-decoration: none; transition: 0.3s; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--mute); font-size: 11px; text-decoration: none; transition: 0.3s; cursor: pointer; background: none; border: none; }
         .nav-item.active { color: var(--g); transform: translateY(-3px); }
         .nav-item svg { width: 24px; height: 24px; margin-bottom: 4px; fill: currentColor; }
-        .nav-fab { background: var(--g); color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-top: -25px; box-shadow: 0 5px 15px rgba(76,211,160,0.4); border: 4px solid var(--bg); }
+        .nav-fab { background: var(--g); color: #000; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 5px 20px rgba(76,211,160,0.5); border: 4px solid var(--bg); cursor: pointer; }
 
-        /* Модалҳо */
         .scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); display: none; align-items: flex-end; z-index: 200; }
         .scrim.on { display: flex; }
-        .sheet { background: #14241F; width: 100%; border-radius: 28px 28px 0 0; padding: 24px; border-top: 1px solid var(--border); animation: slideUp 0.3s forwards; }
+        .sheet { background: #14241F; width: 100%; border-radius: 28px 28px 0 0; padding: 24px; border-top: 1px solid var(--border); animation: slideUp 0.3s forwards; max-height: 90vh; overflow-y: auto; }
         @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-        input { width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; color: #fff; margin-top: 8px; font-size: 16px; }
-        input:focus { outline: none; border-color: var(--g); }
+        input, select { width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; color: #fff; margin-top: 8px; font-size: 16px; }
+        input:focus, select:focus { outline: none; border-color: var(--g); }
         label { display: block; font-size: 13px; color: var(--mute); margin-top: 15px; }
         .btn { width: 100%; padding: 16px; border-radius: 16px; background: var(--g); color: #000; font-weight: bold; border: none; margin-top: 20px; font-size: 16px; cursor: pointer; }
+        .btn-sec { background: var(--glass); color: var(--ink); }
+        
+        .toggle-group { display: flex; gap: 10px; margin-top: 8px; }
+        .toggle-group button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: transparent; color: var(--mute); font-weight: bold; cursor: pointer; }
+        .toggle-group button.active { background: var(--g); color: #000; border-color: var(--g); }
+        .toggle-group button.active.red { background: var(--r); color: #fff; border-color: var(--r); }
     </style>
 </head>
 <body>
 
-    <!-- Логотип ҳангоми боршавӣ -->
     <div id="splash">
         <img src="icon-512.png" alt="Logo">
         <h1 style="color:var(--g); font-size:24px;">Қарзнома</h1>
     </div>
 
     <div id="app" class="hidden">
-        <!-- Саҳифаи воридшавӣ -->
         <div id="login-view" class="login-view hidden">
             <img src="icon-512.png" alt="Logo">
             <h1>Хуш омадед</h1>
@@ -93,11 +95,10 @@
             </button>
         </div>
 
-        <!-- Саҳифаи асосӣ -->
         <div id="main-view" class="hidden">
             <header style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
                 <h1 style="font-size:24px;">Салом, <span id="user-name">Корбар</span></h1>
-                <button id="btn-logout" style="background:none; border:none; color:var(--r); font-weight:bold;">Баромад</button>
+                <span id="premium-badge" class="hidden" style="background:var(--g); color:#000; padding:4px 10px; border-radius:10px; font-size:12px; font-weight:bold;">Premium</span>
             </header>
 
             <div class="hero">
@@ -109,39 +110,44 @@
                 </div>
             </div>
 
-            <div id="debts-list">
-                <!-- Рӯйхати қарзҳо ин ҷо бор мешавад -->
+            <div id="pending-debts"></div>
+            <div id="debts-list"></div>
+        </div>
+
+        <div id="profile-view" class="hidden" style="text-align:center; padding-top:20px;">
+            <img src="icon-512.png" style="width:100px; border-radius:25px; margin-bottom:15px;">
+            <h2 id="profile-name">Ном</h2>
+            <p id="profile-email" style="color:var(--mute); margin-bottom:20px;">email@example.com</p>
+            
+            <div class="hero" style="text-align:left;">
+                <h3 style="margin-bottom:10px;">Ҳолати обуна</h3>
+                <p id="profile-sub-status" style="font-size:18px; font-weight:bold; margin-bottom:10px;">Ройгон</p>
+                <p style="font-size:13px; color:var(--mute); margin-bottom:15px;">Дар нусхаи ройгон шумо метавонед то 5 қарзи фаъол дошта бошед.</p>
+                <button class="btn" onclick="alert('Барои харидани обуна ба админ муроҷиат кунед.')">Харидани Premium</button>
+                <button class="btn btn-sec" id="btn-logout">Баромад аз аккаунт</button>
             </div>
         </div>
     </div>
 
-    <!-- Менюи поёнӣ -->
     <nav class="bottom-nav hidden" id="bottom-nav">
-        <a href="#" class="nav-item active">
+        <button class="nav-item active" id="nav-home">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
             Асосӣ
-        </a>
+        </button>
         <div class="nav-fab" id="fab-add">+</div>
-        <a href="#" class="nav-item">
+        <button class="nav-item" id="nav-profile">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
             Профил
-        </a>
+        </button>
     </nav>
 
-    <!-- Модали илова кардани қарз -->
     <div class="scrim" id="scrim">
-        <div class="sheet">
-            <h2 style="margin-bottom:15px;">Қарзи нав</h2>
-            <label>Ном</label>
-            <input type="text" id="input-name" placeholder="Номи шахс">
-            <label>Маблағ (сомонӣ)</label>
-            <input type="number" id="input-amount" placeholder="0">
-            <button class="btn" id="btn-save-debt">Сабт кардан</button>
+        <div class="sheet" id="sheet-content">
+            <!-- Модал ин ҷо бор мешавад -->
         </div>
     </div>
 
 <script>
-    // === Танзимоти Firebase ===
     const CFG = {
         apiKey: "AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",
         authDomain: "qarz-7b9e7.firebaseapp.com",
@@ -154,88 +160,206 @@
     const auth = firebase.auth();
     const db = firebase.firestore();
 
-    // Логотипро пинҳон кардан
+    let ME = { uid: '', phone: '', name: '', premiumUntil: 0 };
+    let D = []; // Қарзҳо
+    let debtType = 'lent'; // lent (додам) ё borrowed (гирифтам)
+
+    const $ = id => document.getElementById(id);
+    const fmt = n => Math.round(n).toLocaleString('ru-RU');
+
     setTimeout(() => {
-        document.getElementById('splash').style.opacity = '0';
-        setTimeout(() => document.getElementById('splash').classList.add('hidden'), 500);
-        document.getElementById('app').classList.remove('hidden');
+        $('splash').style.opacity = '0';
+        setTimeout(() => $('splash').classList.add('hidden'), 500);
+        $('app').classList.remove('hidden');
     }, 1500);
 
-    // Воридшавӣ бо Google
-    document.getElementById('btn-google').onclick = () => {
+    $('btn-google').onclick = () => {
         const provider = new firebase.auth.GoogleAuthProvider();
         auth.signInWithPopup(provider).catch(e => alert(e.message));
     };
 
-    document.getElementById('btn-logout').onclick = () => auth.signOut();
+    $('btn-logout').onclick = () => auth.signOut();
 
-    // Тағйири ҳолати корбар
+    // Навигатсия
+    $('nav-home').onclick = () => {
+        $('main-view').classList.remove('hidden');
+        $('profile-view').classList.add('hidden');
+        $('nav-home').classList.add('active');
+        $('nav-profile').classList.remove('active');
+    };
+    $('nav-profile').onclick = () => {
+        $('main-view').classList.add('hidden');
+        $('profile-view').classList.remove('hidden');
+        $('nav-profile').classList.add('active');
+        $('nav-home').classList.remove('active');
+    };
+
     auth.onAuthStateChanged(user => {
         if (user) {
-            document.getElementById('login-view').classList.add('hidden');
-            document.getElementById('main-view').classList.remove('hidden');
-            document.getElementById('bottom-nav').classList.remove('hidden');
-            document.getElementById('user-name').innerText = user.displayName ? user.displayName.split(' ')[0] : 'Корбар';
-            loadDebts(user.uid);
+            ME.uid = user.uid;
+            ME.name = user.displayName || 'Корбар';
+            $('login-view').classList.add('hidden');
+            $('main-view').classList.remove('hidden');
+            $('bottom-nav').classList.remove('hidden');
+            $('user-name').innerText = ME.name.split(' ')[0];
+            $('profile-name').innerText = ME.name;
+            $('profile-email').innerText = user.email || 'Бе Email';
+            
+            // Сохтан ё гирифтани профил
+            const userRef = db.collection('users').doc(user.uid);
+            userRef.onSnapshot(doc => {
+                if (!doc.exists) {
+                    userRef.set({ name: ME.name, email: user.email, premiumUntil: 0 });
+                } else {
+                    ME.premiumUntil = doc.data().premiumUntil || 0;
+                    updatePremiumUI();
+                }
+            });
+
+            // Гирифтани қарзҳо (танҳо онҳое, ки ба ман дахл доранд)
+            // Барои соддагӣ мо ҳамаи қарзҳоро мегирем ва дар фронтенд филтр мекунем
+            // Дар барномаи воқеӣ беҳтар аст, ки бо email/phone филтр кунед.
+            db.collection('debts').onSnapshot(snap => {
+                D = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                      .filter(d => d.userId === ME.uid || d.phone === user.phoneNumber || d.phone === user.email); 
+                      // Барои соддагӣ ҳамаи қарзҳои ин корбарро мегирем
+                renderDebts();
+            });
         } else {
-            document.getElementById('login-view').classList.remove('hidden');
-            document.getElementById('main-view').classList.add('hidden');
-            document.getElementById('bottom-nav').classList.add('hidden');
+            $('login-view').classList.remove('hidden');
+            $('main-view').classList.add('hidden');
+            $('bottom-nav').classList.add('hidden');
         }
     });
 
-    // Модалҳо
-    const scrim = document.getElementById('scrim');
-    document.getElementById('fab-add').onclick = () => scrim.classList.add('on');
-    scrim.onclick = (e) => { if(e.target === scrim) scrim.classList.remove('on'); };
+    function updatePremiumUI() {
+        const isPrem = ME.premiumUntil > Date.now();
+        if(isPrem) {
+            $('premium-badge').classList.remove('hidden');
+            $('profile-sub-status').innerText = 'Premium (Фаъол)';
+            $('profile-sub-status').style.color = 'var(--g)';
+        } else {
+            $('premium-badge').classList.add('hidden');
+            $('profile-sub-status').innerText = 'Ройгон';
+            $('profile-sub-status').style.color = 'var(--mute)';
+        }
+    }
 
-    // Сохтани қарз
-    document.getElementById('btn-save-debt').onclick = async () => {
-        const name = document.getElementById('input-name').value;
-        const amount = parseFloat(document.getElementById('input-amount').value);
-        if(!name || !amount) return alert('Ҳама майдонҳоро пур кунед');
-        
-        await db.collection('debts').add({
-            userId: auth.currentUser.uid,
-            name: name,
-            amount: amount,
-            status: 'pending',
-            createdAt: Date.now()
-        });
-        scrim.classList.remove('on');
-        document.getElementById('input-name').value = '';
-        document.getElementById('input-amount').value = '';
-    };
+    function renderDebts() {
+        let lent = 0, borrowed = 0, html = '', pendingHtml = '';
 
-    // Бор кардани қарзҳо
-    function loadDebts(uid) {
-        db.collection('debts').where('userId', '==', uid).onSnapshot(snapshot => {
-            const list = document.getElementById('debts-list');
-            let lent = 0, borrowed = 0;
-            list.innerHTML = '';
-            
-            snapshot.forEach(doc => {
-                const d = doc.data();
-                // Барои намуна, мо ҳамаро ҳамчун "додаам" ҳисоб мекунем
-                lent += d.amount;
-                
-                list.innerHTML += `
-                    <div class="item">
-                        <div class="av">${d.name.charAt(0).toUpperCase()}</div>
+        D.sort((a,b) => b.createdAt - a.createdAt).forEach(d => {
+            // Тасдиқи қарзҳое, ки дигарон ба мо фиристодаанд
+            if (d.status === 'pending' && d.createdBy !== ME.uid) {
+                pendingHtml += `
+                    <div class="item" style="border-color:var(--r)">
+                        <div class="av" style="background:var(--r); color:#fff">!</div>
                         <div class="mid">
                             <b>${d.name}</b>
-                            <small>${new Date(d.createdAt).toLocaleDateString()}</small>
+                            <small>Дархости қарз: ${fmt(d.amount)} сом.</small>
                         </div>
-                        <div class="amt" style="color:var(--g)">+${d.amount}</div>
+                        <div class="acts">
+                            <button class="btn-ok" onclick="acceptDebt('${d.id}')">Тасдиқ</button>
+                            <button class="btn-no" onclick="rejectDebt('${d.id}')">Рад</button>
+                        </div>
                     </div>
                 `;
-            });
-            
-            document.getElementById('total-balance').innerText = `${lent} сом.`;
-            document.getElementById('lent-amount').innerText = lent;
-            document.getElementById('borrowed-amount').innerText = borrowed;
+                return;
+            }
+
+            if (d.status !== 'confirmed') return;
+
+            const rest = Math.max(0, d.amount - (d.paid || 0));
+            if (rest === 0) return; // Қарзҳои пурра пардохтшударо нишон намедиҳем
+
+            const isLent = d.type === 'lent'; // Агар худи корбар гуфта бошад, ки додааст
+            const amtColor = isLent ? 'var(--g)' : 'var(--r)';
+            const sign = isLent ? '+' : '-';
+
+            if (isLent) lent += rest; else borrowed += rest;
+
+            html += `
+                <div class="item">
+                    <div class="av">${d.name.charAt(0).toUpperCase()}</div>
+                    <div class="mid">
+                        <b>${d.name}</b>
+                        <small>${isLent ? 'Ба ӯ қарз додам' : 'Аз ӯ қарз гирифтам'}</small>
+                    </div>
+                    <div class="amt" style="color:${amtColor}">${sign}${fmt(rest)} сом.</div>
+                </div>
+            `;
         });
+
+        const total = lent - borrowed;
+        $('total-balance').innerText = `${total > 0 ? '+' : total < 0 ? '-' : ''}${fmt(Math.abs(total))} сом.`;
+        $('lent-amount').innerText = fmt(lent);
+        $('borrowed-amount').innerText = fmt(borrowed);
+        $('pending-debts').innerHTML = pendingHtml;
+        $('debts-list').innerHTML = html || '<p style="text-align:center; color:var(--mute); margin-top:30px;">Ҳоло қарз нест.</p>';
     }
+
+    // Модалҳо
+    const scrim = $('scrim');
+    scrim.onclick = (e) => { if(e.target === scrim) scrim.classList.remove('on'); };
+
+    $('fab-add').onclick = () => {
+        $('sheet-content').innerHTML = `
+            <h2 style="margin-bottom:15px;">Қарзи нав</h2>
+            <div class="toggle-group" id="type-toggle">
+                <button class="active" onclick="setDebtType('lent', this)">Ман додам</button>
+                <button onclick="setDebtType('borrowed', this)">Ман гирифтам</button>
+            </div>
+            <label>Ном</label>
+            <input type="text" id="input-name" placeholder="Номи шахс">
+            <label>Email ё Телефони шахс</label>
+            <input type="text" id="input-contact" placeholder="Барои пайвастшавӣ">
+            <label>Маблағ (сомонӣ)</label>
+            <input type="number" id="input-amount" placeholder="0">
+            <button class="btn" onclick="saveDebt()">Сабт кардан</button>
+        `;
+        scrim.classList.add('on');
+    };
+
+    window.setDebtType = (type, btn) => {
+        debtType = type;
+        document.querySelectorAll('#type-toggle button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if(type === 'borrowed') btn.classList.add('red');
+    };
+
+    window.saveDebt = async () => {
+        const name = $('input-name').value.trim();
+        const contact = $('input-contact').value.trim();
+        const amount = parseFloat($('input-amount').value);
+        
+        if (!name || !amount) return alert('Ном ва маблағро ворид кунед!');
+
+        // Маҳдудияти ройгон
+        if (ME.premiumUntil < Date.now() && D.filter(d => d.status === 'confirmed').length >= 5) {
+            return alert('Маҳдудияти ройгон: Шумо танҳо метавонед 5 қарзи фаъол дошта бошед. Барои бештар Premium харед.');
+        }
+
+        await db.collection('debts').add({
+            userId: ME.uid,
+            name: name,
+            contact: contact,
+            amount: amount,
+            paid: 0,
+            type: debtType,
+            status: 'confirmed', // Барои осонӣ, мо онро фавран тасдиқ мекунем
+            createdBy: ME.uid,
+            createdAt: Date.now()
+        });
+        
+        scrim.classList.remove('on');
+    };
+
+    window.acceptDebt = async (id) => {
+        await db.collection('debts').doc(id).update({ status: 'confirmed' });
+    };
+    window.rejectDebt = async (id) => {
+        await db.collection('debts').doc(id).delete(); // Ё метавонед status: 'rejected' гузоред
+    };
 </script>
 </body>
 </html>
