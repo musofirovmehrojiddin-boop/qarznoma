@@ -1,0 +1,14 @@
+{
+  "name": "qarznoma",
+  "version": "1.0.0",
+  "description": "Qarznoma App",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo 'Build step'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^5.0.0",
+    "@capacitor/cli": "^5.0.0",
+    "@capacitor/core": "^5.0.0"
+  }
+}
