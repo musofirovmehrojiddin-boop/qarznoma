@@ -15,18 +15,23 @@
         .stat-box { background: rgba(30,30,50,0.6); padding: 20px; border-radius: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.08); }
         .stat-box h3 { margin: 0; font-size: 32px; color: #4CD3A0; }
         .stat-box p { margin: 5px 0 0; color: #A0A0B0; font-size: 14px; }
-        .user-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        
+        .user-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; gap: 10px;}
         .user-info b { display: block; font-size: 16px; margin-bottom: 4px; }
-        .user-info small { color: #A0A0B0; }
-        button { background: #4D8AF0; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: bold; }
-        button.danger { background: #FF6B6B; color: #fff; margin-left: 10px; }
-        button.logout { background: transparent; color: #FF6B6B; border: 1px solid #FF6B6B; }
+        .user-info small { color: #A0A0B0; display: block; margin-bottom: 5px;}
+        
+        button { background: #4D8AF0; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; }
+        button.danger { background: #FF6B6B; margin-left: 5px; }
+        button.success { background: #4CD3A0; color: #000; }
+        
+        input, textarea, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: #fff; margin-bottom: 10px; font-family: inherit; font-size: 14px;}
+        .notif-box { background: rgba(77, 138, 240, 0.1); border: 1px solid #4D8AF0; padding: 15px; border-radius: 15px; margin-bottom: 20px; }
     </style>
 </head>
 <body>
     <div class="header">
         <h1 style="margin:0;">Панели Админ</h1>
-        <button class="logout" onclick="auth.signOut()">Баромад</button>
+        <button class="danger" onclick="auth.signOut()">Баромад</button>
     </div>
     <div id="app"><p>Бор шуда истодааст...</p></div>
 
@@ -59,10 +64,22 @@
 
     function loadAdminPanel() {
         document.getElementById('app').innerHTML = `
+            <div class="notif-box">
+                <h3 style="margin-top:0; color:#4D8AF0;">🔔 Фиристодани огоҳинома</h3>
+                <p style="font-size:13px; margin-bottom:10px;">Ба корбар паём фиристед. Он дар саҳифаи асосии барнома пайдо мешавад.</p>
+                <select id="notif-target" style="width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.1); background:rgba(0,0,0,0.3); color:#fff; margin-bottom:10px;">
+                    <option value="all">Ба ҲАМАИ корбарон</option>
+                    <!-- Рӯйхати корбарон ин ҷо илова мешавад -->
+                </select>
+                <input type="text" id="notif-msg" placeholder="Матни паём...">
+                <button class="success" onclick="sendNotification()" style="width:100%; padding:12px;">Фиристодан</button>
+            </div>
+
             <div class="stats-grid">
                 <div class="stat-box"><h3 id="stat-users">0</h3><p>Ҳамагӣ корбарон</p></div>
                 <div class="stat-box"><h3 id="stat-prem">0</h3><p>Обуначиён</p></div>
             </div>
+            
             <div class="card">
                 <h2 style="margin-top:0; margin-bottom:15px;">Рӯйхати корбарон</h2>
                 <div id="users-list"></div>
@@ -72,15 +89,21 @@
         db.collection('users').onSnapshot(snapshot => {
             let html = '';
             let activePremiums = 0;
+            let selectOptions = '<option value="all">Ба ҲАМАИ корбарон</option>';
+            
             snapshot.forEach(doc => {
                 const u = doc.data();
                 const isPrem = (u.premiumUntil || 0) > Date.now();
                 if (isPrem) activePremiums++;
+                
+                selectOptions += `<option value="${doc.id}">${u.name || 'Корбар'} (${u.email || u.phone || 'Бе Email'})</option>`;
+                
                 html += `
                     <div class="user-row">
                         <div class="user-info">
                             <b>${u.name || 'Номаълум'}</b>
-                            <small>${u.email || u.phone || 'Бе Email'} ${isPrem ? '| 🌟 Premium' : ''}</small>
+                            <small>Email: ${u.email || '-'} | Тел: ${u.phone || '-'}</small>
+                            <small style="color:${isPrem ? '#4CD3A0' : '#FF6B6B'}">${isPrem ? '👑 Premium' : 'Ройгон'}</small>
                         </div>
                         <div>
                             <button onclick="addPremium('${doc.id}', 1)">+1 Моҳ</button>
@@ -88,11 +111,33 @@
                         </div>
                     </div>`;
             });
+            
             document.getElementById('users-list').innerHTML = html || '<p>Ҳоло корбар нест.</p>';
             document.getElementById('stat-users').innerText = snapshot.size;
             document.getElementById('stat-prem').innerText = activePremiums;
+            document.getElementById('notif-target').innerHTML = selectOptions;
         });
     }
+
+    window.sendNotification = async () => {
+        const target = document.getElementById('notif-target').value;
+        const msg = document.getElementById('notif-msg').value.trim();
+        if(!msg) return alert('Матни паёмро нависед!');
+
+        if(target === 'all') {
+            const users = await db.collection('users').get();
+            const batch = db.batch();
+            users.forEach(u => {
+                const ref = db.collection('notifications').doc();
+                batch.set(ref, { userId: u.id, message: msg, read: false, createdAt: Date.now() });
+            });
+            await batch.commit();
+        } else {
+            await db.collection('notifications').add({ userId: target, message: msg, read: false, createdAt: Date.now() });
+        }
+        document.getElementById('notif-msg').value = '';
+        alert('Огоҳинома фиристода шуд!');
+    };
 
     window.addPremium = async (uid, months) => {
         const userRef = db.collection('users').doc(uid);
