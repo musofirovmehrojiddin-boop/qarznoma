@@ -1,27 +1,116 @@
-<!DOCTYPE html><html lang="tg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Қарзнома — Админ</title>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<style>body{font:15px "Noto Sans",system-ui,sans-serif;max-width:900px;margin:0 auto;padding:20px;background:#F1F5F2;color:#10231F}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.k div{background:#fff;border-radius:16px;padding:14px}.k b{display:block;font-size:24px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}td,th{padding:10px;text-align:left;border-bottom:1px solid #DCE5E0}button{padding:8px 12px;border-radius:10px;border:0;background:#127A55;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:2px}button.x{background:#D8472F}.ov{overflow-x:auto}@media(prefers-color-scheme:dark){body{background:#0C1714;color:#E8F0EC}.k div,table{background:#14241F}td,th{border-color:#233A33}}</style></head><body><h1>Қарзнома — Админ</h1><div id="app"></div>
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Қарзнома — Админ</title>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0C1714; color: #E8F0EC; margin: 0; padding: 20px; }
+        .card { background: #14241F; border-radius: 16px; padding: 20px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        th { color: #8FA39C; font-size: 14px; }
+        button { background: #4CD3A0; color: #000; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button.danger { background: #FF8266; color: #fff; }
+        .stats { display: flex; gap: 20px; }
+        .stat-box { flex: 1; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; text-align: center; }
+        .stat-box h3 { margin: 0; font-size: 24px; color: #4CD3A0; }
+        .stat-box p { margin: 5px 0 0; color: #8FA39C; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>Панели Админ</h1>
+    <div id="app">
+        <p>Бор шуда истодааст...</p>
+    </div>
+
 <script>
-const _m=t=>{var a=document.getElementById('app');if(a)a.innerHTML='<div style="padding:30px 16px;font-family:system-ui;line-height:1.5;text-align:center">'+t+'</div>'};
-if(location.protocol==='file:'){_m('<b>Файл дар худи телефон кушода шудааст.</b><br>Ворид шудан танҳо дар суроғаи https:// кор мекунад. Лутфан <code>firebase deploy</code> кунед ва суроғаи <code>https://ЛОИҲА.web.app</code>-ро кушоед.');throw new Error('file')}
-addEventListener('error',e=>_m('<b>Хато:</b> '+e.message));addEventListener('unhandledrejection',e=>_m('<b>Хато:</b> '+((e.reason&&e.reason.message)||e.reason)));
-setTimeout(()=>{var a=document.getElementById('app');if(a&&/Бор шуда/.test(a.textContent)||a&&!a.innerHTML)_m('<b>Пайвастшавӣ ба Firebase нашуд.</b><br>Интернетро санҷед ва боварӣ ҳосил кунед, ки CFG дуруст аст ва Authentication фаъол шудааст.')},8000);
-const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-if(CFG.apiKey.indexOf('YOUR_')===0){document.getElementById('app').innerHTML='<div style="padding:40px 16px;font-family:system-ui;text-align:center;line-height:1.5"><b>Танзимоти Firebase ворид нашудааст.</b><br>Файли ин саҳифаро кушоед ва CFG-ро бо маълумоти лоиҳаи Firebase-и худ иваз кунед.</div>';throw new Error('CFG');}
-firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
-auth.onAuthStateChanged(u=>{if(!u){$('app').innerHTML='<button id="g">Бо Google ворид шавед</button>';$('g').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());return}
- $('app').innerHTML='<div class="k" id="k"></div><div class="ov"><table id="t"></table></div><p><button class="x" id="o">Баромадан</button></p>';$('o').onclick=()=>auth.signOut();
- let us=[],pay=[],dc=0;const now=()=>Date.now();
- const r=()=>{const pr=us.filter(x=>(x.premiumUntil||0)>now()).length,inc=pay.reduce((s,p)=>s+p.amount,0);
-  $('k').innerHTML=`<div><small>Корбарон</small><b>${us.length}</b></div><div><small>Обуначиён</small><b>${pr}</b></div><div><small>Даромад</small><b>${inc} сом.</b></div><div><small>Қарзҳо</small><b>${dc}</b></div>`;
-  $('t').innerHTML='<tr><th>Ном</th><th>Телефон</th><th>Обуна то</th><th></th></tr>'+us.map(x=>`<tr><td>${x.name||''}</td><td>${x.phone||''}</td><td>${x.premiumUntil>now()?new Date(x.premiumUntil).toLocaleDateString('ru-RU'):'—'}</td><td><button data-id="${x.id}" data-m="1">+1 моҳ</button><button data-id="${x.id}" data-m="12">+12 моҳ</button><button class="x" data-id="${x.id}" data-m="0">Қатъ</button></td></tr>`).join('')};
- const er=e=>$('app').innerHTML='Дастрасӣ нест: '+e.message;
- db.collection('users').onSnapshot(q=>{us=q.docs.map(d=>({id:d.id,...d.data()}));r()},er);
- db.collection('payments').onSnapshot(q=>{pay=q.docs.map(d=>d.data());r()},er);
- db.collection('debts').onSnapshot(q=>{dc=q.size;r()},er);
- $('t').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m,x=us.find(y=>y.id===b.dataset.id);
-  if(!m){await db.collection('users').doc(x.id).update({premiumUntil:0});return}
-  const a=parseFloat(prompt('Маблағи пардохтшуда (сомонӣ):'));if(!(a>=0))return;
-  await db.collection('users').doc(x.id).update({premiumUntil:Math.max(now(),x.premiumUntil||0)+m*30*864e5});
-  await db.collection('payments').add({uid:x.id,phone:x.phone,amount:a,months:m,at:now()})}});
-</script></body></html>
+    const CFG = {
+        apiKey: "AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",
+        authDomain: "qarz-7b9e7.firebaseapp.com",
+        projectId: "qarz-7b9e7",
+        storageBucket: "qarz-7b9e7.firebasestorage.app",
+        messagingSenderId: "1074034171770",
+        appId: "1:1074034171770:web:6653e6e16ccd40fdbf80c3"
+    };
+    firebase.initializeApp(CFG);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    auth.onAuthStateChanged(user => {
+        if (!user) {
+            document.getElementById('app').innerHTML = '<button onclick="login()">Воридшавӣ бо Google (Танҳо барои админ)</button>';
+            return;
+        }
+        
+        // Танҳо почтаи шуморо меписарояд
+        if (user.email !== 'musofirovmehrojiddin@gmail.com') {
+            document.getElementById('app').innerHTML = '<h2>Дастрасӣ нест!</h2><p>Шумо админ нестед.</p><button onclick="auth.signOut()">Баромад</button>';
+            return;
+        }
+
+        loadAdminPanel();
+    });
+
+    window.login = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+
+    function loadAdminPanel() {
+        document.getElementById('app').innerHTML = `
+            <div class="stats" id="stats"></div>
+            <div class="card">
+                <h3>Корбарон</h3>
+                <table id="users-table">
+                    <thead><tr><th>Ном</th><th>Email</th><th>Обуна то</th><th>Амалҳо</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <button class="danger" onclick="auth.signOut()">Баромад</button>
+        `;
+
+        db.collection('users').onSnapshot(snapshot => {
+            let html = '';
+            let activePremiums = 0;
+            
+            snapshot.forEach(doc => {
+                const u = doc.data();
+                const isPrem = (u.premiumUntil || 0) > Date.now();
+                if (isPrem) activePremiums++;
+                
+                html += `
+                    <tr>
+                        <td>${u.name || 'Номаълум'}</td>
+                        <td>${u.email || u.phone || '-'}</td>
+                        <td>${isPrem ? new Date(u.premiumUntil).toLocaleDateString() : 'Не'}</td>
+                        <td>
+                            <button onclick="addPremium('${doc.id}', 1)">+1 Моҳ</button>
+                            <button class="danger" onclick="removePremium('${doc.id}')">Қатъ</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            document.querySelector('#users-table tbody').innerHTML = html;
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-box"><h3>${snapshot.size}</h3><p>Ҳамагӣ корбарон</p></div>
+                <div class="stat-box"><h3>${activePremiums}</h3><p>Обуначиён</p></div>
+            `;
+        });
+    }
+
+    window.addPremium = async (uid, months) => {
+        const userRef = db.collection('users').doc(uid);
+        const doc = await userRef.get();
+        const current = doc.data().premiumUntil || 0;
+        const newDate = Math.max(Date.now(), current) + (months * 30 * 24 * 60 * 60 * 1000);
+        await userRef.update({ premiumUntil: newDate });
+    };
+
+    window.removePremium = async (uid) => {
+        await db.collection('users').doc(uid).update({ premiumUntil: 0 });
+    };
+</script>
+</body>
+</html>
