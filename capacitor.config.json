@@ -1,0 +1,9 @@
+{
+  "appId": "tj.qarznoma.app",
+  "appName": "Қарзнома",
+  "webDir": ".",
+  "server": {
+    "url": "https://musofirovmehrojiddin-boop.github.io/qarznoma/",
+    "cleartext": true
+  }
+}
