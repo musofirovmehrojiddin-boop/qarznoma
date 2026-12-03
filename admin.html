@@ -8,118 +8,104 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #0C1714; color: #E8F0EC; margin: 0; padding: 20px; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .card { background: #14241F; border-radius: 20px; padding: 20px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
-        .stat-box { background: #14241F; padding: 20px; border-radius: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
-        .stat-box h3 { margin: 0; font-size: 32px; color: #4CD3A0; }
-        .stat-box p { margin: 5px 0 0; color: #8FA39C; font-size: 14px; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0C1714 0%, #10231F 100%); color: #E8F0EC; margin: 0; padding: 20px; min-height: 100vh; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        h1 { font-size: 24px; margin: 0; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .stat { background: rgba(20, 36, 31, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; text-align: center; }
+        .stat h3 { margin: 0; font-size: 28px; color: #4CD3A0; }
+        .stat p { margin: 5px 0 0; color: #8FA39C; font-size: 13px; }
         
-        .user-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .user-info b { display: block; font-size: 16px; margin-bottom: 4px; }
-        .user-info small { color: #8FA39C; }
+        .card { background: rgba(20, 36, 31, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 20px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        th { color: #8FA39C; font-size: 13px; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
         
-        button { background: #4CD3A0; color: #000; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        button { background: #4CD3A0; color: #000; border: none; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.2s; }
         button:hover { opacity: 0.8; }
-        button.danger { background: #FF8266; color: #fff; margin-left: 10px; }
-        button.logout { background: transparent; color: #FF8266; border: 1px solid #FF8266; }
+        button.x { background: #FF8266; color: #fff; margin-left: 5px; }
+        button.logout { background: transparent; color: #FF8266; border: 1px solid #FF8266; padding: 8px 16px; border-radius: 12px; }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1 style="margin:0;">Панели Админ</h1>
-        <button class="logout" onclick="auth.signOut()">Баромад</button>
-    </div>
-    
-    <div id="app">
-        <p>Бор шуда истодааст...</p>
+    <div class="container">
+        <div class="top-bar">
+            <h1>Панели Админ</h1>
+            <button class="logout" id="o" style="display:none;">Баромадан</button>
+        </div>
+        
+        <div id="app">
+            <p style="text-align:center; color:#8FA39C;">Бор шуда истодааст...</p>
+        </div>
     </div>
 
 <script>
-    const CFG = {
-        apiKey: "AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",
-        authDomain: "qarz-7b9e7.firebaseapp.com",
-        projectId: "qarz-7b9e7",
-        storageBucket: "qarz-7b9e7.firebasestorage.app",
-        messagingSenderId: "1074034171770",
-        appId: "1:1074034171770:web:6653e6e16ccd40fdbf80c3"
-    };
+    const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
     firebase.initializeApp(CFG);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
+    const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
 
-    auth.onAuthStateChanged(user => {
-        if (!user) {
-            document.getElementById('app').innerHTML = '<button onclick="login()">Воридшавӣ бо Google</button>';
+    auth.onAuthStateChanged(u=>{
+        if(!u){
+            $('o').style.display='none';
+            $('app').innerHTML='<div style="text-align:center; margin-top:50px;"><button id="g" style="padding:15px 30px; font-size:16px;">Бо Google ворид шавед</button></div>';
+            $('g').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
             return;
         }
         
-        if (user.email !== 'musofirovmehrojiddin@gmail.com') {
-            document.getElementById('app').innerHTML = '<div class="card"><h2>Дастрасӣ нест!</h2><p>Шумо админ нестед.</p></div>';
-            return;
-        }
-
-        loadAdminPanel();
-    });
-
-    window.login = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
-
-    function loadAdminPanel() {
-        document.getElementById('app').innerHTML = `
-            <div class="stats-grid">
-                <div class="stat-box"><h3 id="stat-users">0</h3><p>Ҳамагӣ корбарон</p></div>
-                <div class="stat-box"><h3 id="stat-prem">0</h3><p>Обуначиён</p></div>
-            </div>
+        $('o').style.display='block';
+        $('o').onclick=()=>auth.signOut();
+        
+        $('app').innerHTML=`
+            <div class="stats" id="k"></div>
             <div class="card">
-                <h2 style="margin-top:0; margin-bottom:15px;">Рӯйхати корбарон</h2>
-                <div id="users-list"></div>
+                <table id="t">
+                    <thead><tr><th>Ном</th><th>Телефон / Email</th><th>Обуна то</th><th>Амалҳо</th></tr></thead>
+                    <tbody></tbody>
+                </table>
             </div>
         `;
-
-        db.collection('users').onSnapshot(snapshot => {
-            let html = '';
-            let activePremiums = 0;
-            
-            snapshot.forEach(doc => {
-                const u = doc.data();
-                const isPrem = (u.premiumUntil || 0) > Date.now();
-                if (isPrem) activePremiums++;
-                
-                html += `
-                    <div class="user-row">
-                        <div class="user-info">
-                            <b>${u.name || 'Номаълум'}</b>
-                            <small>${u.email || u.phone || 'Бе Email'} ${isPrem ? '| 🌟 Premium' : ''}</small>
-                        </div>
-                        <div>
-                            <button onclick="addPremium('${doc.id}', 1)">+1 Моҳ</button>
-                            <button class="danger" onclick="removePremium('${doc.id}')">Қатъ</button>
-                        </div>
-                    </div>
-                `;
-            });
-            
-            document.getElementById('users-list').innerHTML = html || '<p>Ҳоло корбар нест.</p>';
-            document.getElementById('stat-users').innerText = snapshot.size;
-            document.getElementById('stat-prem').innerText = activePremiums;
-        });
-    }
-
-    window.addPremium = async (uid, months) => {
-        const userRef = db.collection('users').doc(uid);
-        const doc = await userRef.get();
-        if(!doc.exists) return;
-        const current = doc.data().premiumUntil || 0;
-        const newDate = Math.max(Date.now(), current) + (months * 30 * 24 * 60 * 60 * 1000);
-        await userRef.update({ premiumUntil: newDate });
-    };
-
-    window.removePremium = async (uid) => {
-        if(confirm('Оё мутмаин ҳастед, ки обунаро қатъ мекунед?')) {
-            await db.collection('users').doc(uid).update({ premiumUntil: 0 });
-        }
-    };
+        
+        let us=[],pay=[],dc=0;const now=()=>Date.now();
+        
+        const r=()=>{
+            const pr=us.filter(x=>(x.premiumUntil||0)>now()).length,inc=pay.reduce((s,p)=>s+p.amount,0);
+            $('k').innerHTML=`
+                <div class="stat"><h3>${us.length}</h3><p>Корбарон</p></div>
+                <div class="stat"><h3>${pr}</h3><p>Обуначиён</p></div>
+                <div class="stat"><h3>${inc}</h3><p>Даромад (сом.)</p></div>
+                <div class="stat"><h3>${dc}</h3><p>Қарзҳо</p></div>
+            `;
+            document.querySelector('#t tbody').innerHTML=us.map(x=>`
+                <tr>
+                    <td><b>${x.name||'Номаълум'}</b></td>
+                    <td>${x.phone||x.email||''}</td>
+                    <td>${x.premiumUntil>now()?new Date(x.premiumUntil).toLocaleDateString('ru-RU'):'<span style="color:#8FA39C">—</span>'}</td>
+                    <td>
+                        <button data-id="${x.id}" data-m="1">+1 моҳ</button>
+                        <button data-id="${x.id}" data-m="12">+12 моҳ</button>
+                        <button class="x" data-id="${x.id}" data-m="0">Қатъ</button>
+                    </td>
+                </tr>
+            `).join('');
+        };
+        
+        const er=e=>$('app').innerHTML='<p style="color:#FF8266;">Дастрасӣ нест: '+e.message+'</p>';
+        
+        db.collection('users').onSnapshot(q=>{us=q.docs.map(d=>({id:d.id,...d.data()}));r()},er);
+        db.collection('payments').onSnapshot(q=>{pay=q.docs.map(d=>d.data());r()},er);
+        db.collection('debts').onSnapshot(q=>{dc=q.size;r()},er);
+        
+        document.querySelector('#t').onclick=async e=>{
+            const b=e.target.closest('button');if(!b)return;
+            const m=+b.dataset.m,x=us.find(y=>y.id===b.dataset.id);
+            if(!m){await db.collection('users').doc(x.id).update({premiumUntil:0});return}
+            const a=parseFloat(prompt('Маблағи пардохтшуда (сомонӣ):'));if(!(a>=0))return;
+            await db.collection('users').doc(x.id).update({premiumUntil:Math.max(now(),x.premiumUntil||0)+m*30*864e5});
+            await db.collection('payments').add({uid:x.id,phone:x.phone,amount:a,months:m,at:now()});
+        };
+    });
 </script>
 </body>
 </html>
