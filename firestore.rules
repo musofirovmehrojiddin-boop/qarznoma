@@ -4,6 +4,13 @@ service cloud.firestore {
     function signed() { return request.auth != null && request.auth.token.email_verified == true; }
     function me() { return request.auth.token.email.lower(); }
     function admin() { return signed() && me() == 'musofirovmehrojiddin@gmail.com'; }
+    function oldPay() { return resource.data.get('pendingPay', null); }
+    function newPay() { return request.resource.data.get('pendingPay', null); }
+    function base() { return request.resource.data.emails == resource.data.emails && request.resource.data.amount == resource.data.amount; }
+    function answerDebt() { return resource.data.status == 'pending' && resource.data.createdByEmail != me() && request.resource.data.status in ['confirmed','rejected'] && request.resource.data.paid == resource.data.paid && newPay() == oldPay(); }
+    function proposePay() { return resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() == null && newPay() != null && newPay().by == me() && newPay().a > 0 && newPay().a <= resource.data.amount - resource.data.paid && request.resource.data.paid == resource.data.paid; }
+    function acceptPay() { return resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() != null && oldPay().by != me() && newPay() == null && request.resource.data.paid == resource.data.paid + oldPay().a && request.resource.data.paid <= resource.data.amount; }
+    function dropPay() { return oldPay() != null && newPay() == null && request.resource.data.paid == resource.data.paid && request.resource.data.status == resource.data.status; }
     match /users/{u} {
       allow read: if signed() && request.auth.uid == u || admin();
       allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0;
@@ -12,13 +19,7 @@ service cloud.firestore {
     match /debts/{id} {
       allow read: if signed() && me() in resource.data.emails || admin();
       allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.status == 'pending' && request.resource.data.paid == 0 && request.resource.data.amount > 0;
-      allow update: if signed() && me() in resource.data.emails
-        && request.resource.data.emails == resource.data.emails
-        && request.resource.data.amount == resource.data.amount
-        && request.resource.data.paid >= resource.data.paid
-        && request.resource.data.paid <= resource.data.amount
-        && (request.resource.data.status == resource.data.status
-          || (resource.data.status == 'pending' && resource.data.createdByEmail != me() && request.resource.data.status in ['confirmed','rejected']));
+      allow update: if signed() && me() in resource.data.emails && base() && (answerDebt() || proposePay() || acceptPay() || dropPay());
       allow delete: if signed() && resource.data.createdByEmail == me() && resource.data.status == 'pending';
     }
     match /payments/{id} { allow read, write: if admin(); }
