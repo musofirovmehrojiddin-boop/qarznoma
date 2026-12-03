@@ -8,7 +8,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -20,6 +21,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
+
+      - name: Create empty www directory
+        run: mkdir -p www
 
       - name: Install dependencies
         run: npm install
