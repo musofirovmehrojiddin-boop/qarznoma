@@ -19,7 +19,7 @@
 body{
   font:15px "Noto Sans",system-ui,sans-serif;color:var(--tx);
   background:radial-gradient(900px 500px at 50% -5%,#3A3FB0 0,transparent 65%),linear-gradient(180deg,#141C66,#0B1240 55%,#080D30);
-  background-attachment:fixed;min-height:100vh; padding-bottom: 80px; /* Ҷой барои менюи поёнӣ */
+  background-attachment:fixed;min-height:100vh; padding-bottom: 80px;
 }
 .w{max-width:1040px;margin:0 auto;padding:18px 16px 20px}
 header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -29,7 +29,6 @@ header .me{display:flex;align-items:center;gap:8px} header .me img{width:34px;he
 button,input,textarea{font:inherit;color:inherit} button{cursor:pointer;border:0}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
 
-/* Стилҳои тугмаҳо */
 .btn{border-radius:12px;padding:9px 13px;font-weight:700;background:var(--bl);color:#fff;box-shadow:0 3px 0 #1B63C9;margin:2px;font-size:14px}
 .btn:active{transform:translateY(2px);box-shadow:none}
 .btn.x{background:var(--r);box-shadow:0 3px 0 #C4503E}
@@ -37,7 +36,6 @@ button,input,textarea{font:inherit;color:inherit} button{cursor:pointer;border:0
 .btn.y{background:var(--y);color:#3A2A00;box-shadow:0 3px 0 #C99A2B}
 .btn.g{background:var(--g);color:#06301F;box-shadow:0 3px 0 #27A56E}
 
-/* Стилҳои кортҳо */
 .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
 .k div{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:15px;position:relative;overflow:hidden}
 .k div::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:var(--c,var(--bl));opacity:.18}
@@ -82,11 +80,10 @@ button,input,textarea{font:inherit;color:inherit} button{cursor:pointer;border:0
 .qrp img{display:block;max-width:240px;width:100%;margin:12px auto 0;border-radius:14px;background:#fff}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;background:#fff;color:#1E2A4A;padding:12px 18px;border-radius:99px;font-weight:700;z-index:20;font-size:14px;max-width:90%}
 
-/* 🎯 МЕНЮИ ПОЁНӢ (Bottom Navigation) */
+/* 🎯 МЕНЮИ ПОЁНӢ */
 .bottom-nav {
     position: fixed; bottom: 0; left: 0; width: 100%;
-    background: #0F173A; /* Ранги торик барои меню */
-    border-top: 1px solid var(--ln);
+    background: #0F173A; border-top: 1px solid var(--ln);
     display: flex; justify-content: space-around; align-items: center;
     padding: 8px 0 15px 0; z-index: 100;
 }
@@ -99,22 +96,37 @@ button,input,textarea{font:inherit;color:inherit} button{cursor:pointer;border:0
 .bottom-nav .nav-item svg { width: 24px; height: 24px; fill: currentColor; }
 .bottom-nav .nav-item.active svg { fill: var(--bl); }
 
-/* 🎯 ТУГМАИ КАЛОНИ "+" дар мобайн */
+/* 🎯 ТУГМАИ КАЛОНИ "+" */
 .bottom-nav .nav-fab {
     position: relative;
-    top: -20px; /* Боло баромадан */
-    width: 60px; height: 60px;
-    border-radius: 50%;
-    background: var(--bl);
+    top: -20px; width: 60px; height: 60px;
+    border-radius: 50%; background: var(--bl);
     display: flex; justify-content: center; align-items: center;
-    box-shadow: 0 4px 10px rgba(47, 140, 255, 0.4), 0 0 0 4px #0F173A; /* Ҳалқаи торик барои ҷудошавӣ */
-    margin: 0 15px;
-    color: white;
-    font-size: 32px;
+    box-shadow: 0 4px 10px rgba(47, 140, 255, 0.4), 0 0 0 4px #0F173A;
+    margin: 0 15px; color: white; font-size: 32px;
 }
-.bottom-nav .nav-fab:active {
-    transform: scale(0.95);
+.bottom-nav .nav-fab:active { transform: scale(0.95); }
+
+/* 🎯 МОДАЛ (Popup) */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    display: none; justify-content: center; align-items: center; z-index: 200;
+    padding: 20px;
 }
+.modal-overlay.show { display: flex; }
+.modal-content {
+    background: #141C66; border: 1px solid var(--ln); border-radius: 24px;
+    padding: 24px; width: 100%; max-width: 400px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-content h3 { margin-bottom: 15px; font-size: 18px; }
+.modal-content .s { margin-bottom: 15px; }
+.modal-content .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+.modal-content .btn-group .btn { flex: 1; }
+.modal-content .close-modal { position: absolute; top: 15px; right: 15px; color: var(--mu); font-size: 24px; background: none; }
 </style>
 </head>
 <body>
@@ -125,7 +137,6 @@ button,input,textarea{font:inherit;color:inherit} button{cursor:pointer;border:0
     <div class="me" id="me"></div>
     <button class="btn o" id="so" hidden>Баромадан</button>
 </header>
-<!-- Менюи болоӣ хориҷ карда шуд -->
 <main id="main"></main>
 </div>
 
@@ -151,6 +162,26 @@ button,input,textarea{font:inherit;color:inherit} button{cursor:pointer;border:0
         Танзимот
     </button>
 </nav>
+
+<!-- 🎯 МОДАЛИ ИЛОВАКУНӢ -->
+<div class="modal-overlay" id="addModal">
+    <div class="modal-content" style="position: relative;">
+        <button class="close-modal" id="closeModal">✕</button>
+        <h3>➕ Илова кардани обуна</h3>
+        <p class="mu" style="margin-bottom: 15px;">Email-и корбарро нависед ва миқдори моҳро интихоб кунед.</p>
+        <input type="email" id="modalEmail" class="s" placeholder="Email-и корбар...">
+        <select id="modalMonths" class="s" style="appearance: none; background: rgba(255,255,255,.08);">
+            <option value="1">1 моҳ (20 сомонӣ)</option>
+            <option value="3">3 моҳ (60 сомонӣ)</option>
+            <option value="12">12 моҳ (240 сомонӣ)</option>
+        </select>
+        <div class="btn-group">
+            <button class="btn g" id="modalAddBtn">Илова кардан</button>
+            <button class="btn o" id="modalCancelBtn">Бекор</button>
+        </div>
+        <div id="modalStatus" class="st" style="display: none;"></div>
+    </div>
+</div>
 
 <script>
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
@@ -198,7 +229,6 @@ function render(){
     if(shown!==tab){
         M.innerHTML=SH[tab]();
         shown=tab;
-        // Навсозии менюи поёнӣ
         document.querySelectorAll('#bottomNav .nav-item').forEach(b=>{
             if(b.dataset.t === tab) b.classList.add('active');
             else b.classList.remove('active');
@@ -207,17 +237,16 @@ function render(){
     FILL[tab]();
 }
 
-// 🎯 Логикаи менюи поёнӣ
+// 🎯 Логикаи менюи поёнӣ ва FAB
 document.getElementById('bottomNav').onclick = e => {
     const b = e.target.closest('button');
     if(!b) return;
     
     if (b.id === 'fabBtn') {
-        // Амали тугмаи "+"
-        toast('Барои илова кардани корбар, ба бахши "Корбарон" гузаред.');
-        tab = 'users';
-        render();
-        scrollTo(0,0);
+        // Кушодани модал
+        document.getElementById('addModal').classList.add('show');
+        document.getElementById('modalEmail').value = '';
+        document.getElementById('modalStatus').style.display = 'none';
         return;
     }
     
@@ -225,6 +254,79 @@ document.getElementById('bottomNav').onclick = e => {
         tab = b.dataset.t;
         render();
         scrollTo(0,0);
+    }
+};
+
+// 🎯 Модали иловакунӣ
+document.getElementById('closeModal').onclick = () => {
+    document.getElementById('addModal').classList.remove('show');
+};
+document.getElementById('modalCancelBtn').onclick = () => {
+    document.getElementById('addModal').classList.remove('show');
+};
+document.getElementById('addModal').onclick = (e) => {
+    if(e.target === document.getElementById('addModal')) {
+        document.getElementById('addModal').classList.remove('show');
+    }
+};
+
+// 🎯 Логикаи илова кардани обуна аз модал
+document.getElementById('modalAddBtn').onclick = async () => {
+    const email = document.getElementById('modalEmail').value.trim().toLowerCase();
+    const months = parseInt(document.getElementById('modalMonths').value);
+    const statusDiv = document.getElementById('modalStatus');
+    
+    if(!email) {
+        statusDiv.textContent = 'Лутфан email-ро нависед!';
+        statusDiv.style.display = 'block';
+        statusDiv.style.background = 'rgba(255,122,102,.2)';
+        statusDiv.style.borderColor = 'rgba(255,122,102,.4)';
+        statusDiv.style.color = 'var(--r)';
+        return;
+    }
+    
+    const user = us.find(x => (x.email||'').toLowerCase() === email);
+    if(!user) {
+        statusDiv.textContent = 'Корбар бо ин email ёфт нашуд!';
+        statusDiv.style.display = 'block';
+        statusDiv.style.background = 'rgba(255,122,102,.2)';
+        statusDiv.style.borderColor = 'rgba(255,122,102,.4)';
+        statusDiv.style.color = 'var(--r)';
+        return;
+    }
+    
+    statusDiv.textContent = 'Илова карда истодааст...';
+    statusDiv.style.display = 'block';
+    statusDiv.style.background = 'rgba(255,200,87,.2)';
+    statusDiv.style.borderColor = 'rgba(255,200,87,.4)';
+    statusDiv.style.color = 'var(--y)';
+    
+    try {
+        await db.collection('users').doc(user.id).update({
+            premiumUntil: Math.max(Date.now(), user.premiumUntil || 0) + months * 30 * DAY
+        });
+        await db.collection('payments').add({
+            uid: user.id,
+            email: user.email,
+            amount: PRICE * months,
+            months: months,
+            at: Date.now()
+        });
+        
+        statusDiv.textContent = `✅ Обуна барои ${months} моҳ фаъол шуд!`;
+        statusDiv.style.background = 'rgba(61,220,151,.2)';
+        statusDiv.style.borderColor = 'rgba(61,220,151,.4)';
+        statusDiv.style.color = 'var(--g)';
+        
+        setTimeout(() => {
+            document.getElementById('addModal').classList.remove('show');
+        }, 1500);
+        
+    } catch(er) {
+        statusDiv.textContent = 'Хато: ' + er.message;
+        statusDiv.style.background = 'rgba(255,122,102,.2)';
+        statusDiv.style.borderColor = 'rgba(255,122,102,.4)';
+        statusDiv.style.color = 'var(--r)';
     }
 };
 
@@ -249,7 +351,7 @@ M.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)re
 
 auth.onAuthStateChanged(u=>{
  if(!u){
-     $('bottomNav').hidden=true; // Менюи поёнӣ пинҳон
+     $('bottomNav').hidden=true;
      $('so').hidden=true;
      $('me').innerHTML='';
      M.innerHTML='<div class="cd c"><p>Барои идома бо Google ворид шавед</p><button class="wb" id="g">Бо Google ворид шудан</button></div>';
@@ -259,7 +361,7 @@ auth.onAuthStateChanged(u=>{
  $('so').hidden=false;$('so').onclick=()=>auth.signOut().then(()=>location.reload());
  if((u.email||'').toLowerCase()!==ADMIN){M.innerHTML='<div class="cd c">Дастрасӣ нест барои '+esc(u.email)+'</div>';return}
  $('me').innerHTML=u.photoURL?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">`:'';
- $('bottomNav').hidden=false; // Менюи поёнӣ нишон дода мешавад
+ $('bottomNav').hidden=false;
  
  if(ready)return;ready=true;render();
  const er=e=>{M.innerHTML='<div class="cd c">Хато: '+esc(e.message)+'</div>'};
