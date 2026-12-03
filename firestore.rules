@@ -1,29 +1,26 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    
-    // Танҳо шумо админ ҳастед
-    function isAdmin() {
-      return request.auth != null && request.auth.token.email == 'musofirovmehrojiddin@gmail.com';
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null && request.auth.token.email_verified == true; }
+    function me() { return request.auth.token.email.lower(); }
+    function admin() { return signed() && me() == 'musofirovmehrojiddin@gmail.com'; }
+    match /users/{u} {
+      allow read: if signed() && request.auth.uid == u || admin();
+      allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0;
+      allow update: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == resource.data.premiumUntil || admin();
     }
-    
-    // Корбарон метавонанд профили худро хонанд/нависанд, админ ҳамаро
-    match /users/{userId} {
-      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
-      allow create: if request.auth != null && request.auth.uid == userId;
-      allow update: if request.auth != null && (request.auth.uid == userId || isAdmin());
+    match /debts/{id} {
+      allow read: if signed() && me() in resource.data.emails || admin();
+      allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.status == 'pending' && request.resource.data.paid == 0 && request.resource.data.amount > 0;
+      allow update: if signed() && me() in resource.data.emails
+        && request.resource.data.emails == resource.data.emails
+        && request.resource.data.amount == resource.data.amount
+        && request.resource.data.paid >= resource.data.paid
+        && request.resource.data.paid <= resource.data.amount
+        && (request.resource.data.status == resource.data.status
+          || (resource.data.status == 'pending' && resource.data.createdByEmail != me() && request.resource.data.status in ['confirmed','rejected']));
+      allow delete: if signed() && resource.data.createdByEmail == me() && resource.data.status == 'pending';
     }
-    
-    // Қарзҳо
-    match /debts/{debtId} {
-      allow read: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if request.auth != null && (resource.data.userId == request.auth.uid || isAdmin());
-    }
-    
-    // Пардохтҳо (танҳо админ)
-    match /payments/{paymentId} {
-      allow read, write: if isAdmin();
-    }
+    match /payments/{id} { allow read, write: if admin(); }
   }
 }
