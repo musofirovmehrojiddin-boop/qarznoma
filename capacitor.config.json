@@ -10,8 +10,8 @@
   "plugins": {
     "GoogleAuth": {
       "scopes": ["profile", "email"],
-      "clientId": "1074034171770-27373e7q27p9ccufulgsgjr3bgr3i679.apps.googleusercontent.com",
-      "serverClientId": "1074034171770-27373e7q27p9ccufulgsgjr3bgr3i679.apps.googleusercontent.com",
+      "clientId": "1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com",
+      "serverClientId": "1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com",
       "forceCodeForRefreshToken": true
     }
   }
