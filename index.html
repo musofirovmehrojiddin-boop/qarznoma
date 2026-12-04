@@ -151,7 +151,7 @@ function loginView(){$('app').innerHTML='<div class="sun"><img class="logo" src=
      console.log("Воридшавӣ бомуваффақият анҷом ёфт!");
    } catch (error) {
      console.error("Хатогии воридшавӣ:", error);
-     alert("Воридшавӣ ноком шуд: " + (error.message || error));
+     alert("Воридшавӣ ноком шуд: " + JSON.stringify(error));
    }
  };
 }
