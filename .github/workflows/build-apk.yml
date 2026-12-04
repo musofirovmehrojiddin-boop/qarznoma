@@ -42,6 +42,12 @@ jobs:
           printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources>' '    <string name="server_client_id">1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com</string>' '</resources>' > android/app/src/main/res/values/server_client.xml
           cat android/app/src/main/res/values/server_client.xml
 
+      - name: Add camera permission (for QR scan)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q "android.permission.CAMERA" $M || sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />\n    <application#' $M
+          cat $M
+
       - name: Generate App Icons
         run: npx @capacitor/assets generate --android
 
@@ -64,4 +70,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk 
+          path: android/app/build/outputs/apk/debug/app-debug.apk
