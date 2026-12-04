@@ -135,16 +135,28 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.no
 
 /* ---- воридшавӣ ---- */
 function loginView(){$('app').innerHTML='<div class="sun"><img class="logo" src="logo.png" alt=""><h1>Хуш омадед</h1><p>Қарзҳои додашуда ва гирифташударо дар як ҷо назорат кунед</p><button class="wbtn" id="gl"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H42v0H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 1 0 44 24c0-1.3-.1-2.6-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20H42v0H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-4z"/></svg>Бақайдгирӣ бо Google</button><small>Ворид шуда, шумо бо истифодаи барнома розӣ мешавед</small></div>';
- $('gl').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await auth.signInWithRedirect(p)}catch(e){if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')alert('Хато: '+e.message)}}}
+ 
+ $('gl').onclick = async () => {
+   try {
+     // 1. Гирифтани плагин аз объекти глобалӣ
+     const { GoogleAuth } = Capacitor.Plugins;
+     
+     // 2. Иҷрои воридшавии табиӣ
+     const googleUser = await GoogleAuth.signIn();
+     
+     // 3. Додани чипта ба Firebase
+     const credential = firebase.auth.GoogleAuthProvider.credential(googleUser.authentication.idToken);
+     await auth.signInWithCredential(credential);
+     
+     console.log("Воридшавӣ бомуваффақият анҷом ёфт!");
+   } catch (error) {
+     console.error("Хатогии воридшавӣ:", error);
+     alert("Воридшавӣ ноком шуд: " + (error.message || error));
+   }
+ };
+}
+
 auth.onAuthStateChanged(async u=>{
- try {
-    const result = await auth.getRedirectResult();
-    if (result && result.user) {
-      console.log("Воридшавӣ бомуваффақият анҷом ёфт!");
-    }
-  } catch (error) {
-    console.error("Хатогии баргашт аз Google:", error);
-  }
  await new Promise(r=>setTimeout(r,Math.max(0,1700-(Date.now()-T0))));
  if(!u){ME='';loginView();return}
  ME=u.email.toLowerCase();unlock();
@@ -158,7 +170,6 @@ auth.onAuthStateChanged(async u=>{
    if(c.type==='added'&&d.createdByEmail!==ME)notify(d.createdByName+': '+fmt(d.amount)+' сом. — тасдиқ интизор аст');
    if(c.type==='modified'&&d.pendingPay&&d.pendingPay.by!==ME)notify('Пардохти '+fmt(d.pendingPay.a)+' сом. — тасдиқ интизор аст')});
   first=false;D=s.docs.map(x=>({id:x.id,...x.data()}));const nc=D.filter(d=>d.createdByEmail===ME).length;if(nc!==lastNc){lastNc=nc;if(P.nc!==nc)r.update({nc}).catch(()=>{})}draw()},e=>toast('Хато: '+e.message))});
-
 /* ---- ҳисоб ва намоиш ---- */
 function calc(){const act=D.filter(d=>d.status==='confirmed'&&rest(d)>0),pend=D.filter(d=>d.status==='pending'),t=today(),lim=iso(Date.now()+3*864e5);
  S.act=act;S.pend=pend;S.inc=pend.filter(d=>d.createdByEmail!==ME);S.incPay=D.filter(d=>d.status==='confirmed'&&d.pendingPay&&d.pendingPay.by!==ME);
