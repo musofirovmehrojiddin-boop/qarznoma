@@ -4,12 +4,13 @@
   "webDir": "www",
   "server": {
     "url": "https://musofirovmehrojiddin-boop.github.io/qarznoma/",
-    "cleartext": true,
-    "androidScheme": "http"
+    "cleartext": false,
+    "androidScheme": "https"
   },
   "plugins": {
     "GoogleAuth": {
       "scopes": ["profile", "email"],
+      "clientId": "1074034171770-27373e7q27p9ccufulgsgjr3bgr3i679.apps.googleusercontent.com",
       "serverClientId": "1074034171770-27373e7q27p9ccufulgsgjr3bgr3i679.apps.googleusercontent.com",
       "forceCodeForRefreshToken": true
     }
