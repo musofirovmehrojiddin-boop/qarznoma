@@ -39,7 +39,7 @@ jobs:
       - name: Set Google Web Client ID for Android
         run: |
           mkdir -p android/app/src/main/res/values
-          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources>' '    <string name="server_client_id">1074034171770-27373e7q27p9ccufulgsgjr3bgr3i679.apps.googleusercontent.com</string>' '</resources>' > android/app/src/main/res/values/server_client.xml
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<resources>' '    <string name="server_client_id">1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com</string>' '</resources>' > android/app/src/main/res/values/server_client.xml
           cat android/app/src/main/res/values/server_client.xml
 
       - name: Generate App Icons
@@ -54,11 +54,14 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Show SHA-1
-        run: keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|SHA256"
+      - name: Show SHA-1 of the built APK
+        run: |
+          echo "=== SHA-1 дар APK ==="
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA-1" || true
+          keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA1" || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk 
+          path: android/app/build/outputs/apk/debug/app-debug.apk
