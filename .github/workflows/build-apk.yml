@@ -43,8 +43,12 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      # МО ИН ҚИСМРО ИЛОВА КАРДЕМ, ТО SHA-1-РО ГИРЕМ
+      - name: Get SHA-1
+        run: keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk 
+          path: android/app/build/outputs/apk/debug/app-debug.apk
