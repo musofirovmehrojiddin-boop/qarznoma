@@ -151,7 +151,7 @@ function loginView(){$('app').innerHTML='<div class="sun"><img class="logo" src=
      console.log("Воридшавӣ бомуваффақият анҷом ёфт!");
    } catch (error) {
      console.error("Хатогии воридшавӣ:", error);
-     alert("Воридшавӣ ноком шуд: " + JSON.stringify(error));
+     alert("Воридшавӣ ноком шуд: " + (error.message || JSON.stringify(error)));
    }
  };
 }
@@ -242,7 +242,17 @@ function remindSheet(){const l=S.act.filter(d=>mine(d)==='lent');sheetOpen(`<h2>
 async function subSheet(){if(!PY.ok){try{const x=await db.collection('config').doc('pay').get();PY={...(x.data()||{}),ok:1}}catch(e){PY={ok:1}}}
  const tg=(PY.tg||TG||'').replace(/^@/,''),qr=PY.qr||'pay-qr.jpg';
  sheetOpen(`<h2>Обуна шудан 💎</h2><p style="color:var(--mu)">Бо обуна қарзҳои бешумор сабт мекунед.</p>${PLANS.map(p=>`<div class="row"><span>${p[0]}</span><b>${p[1]} сом.</b></div>`).join('')}<h2 style="margin-top:18px;font-size:17px">Тарзи пардохт</h2><div class="qrb"><img id="pq" src="${esc(qr)}" alt="QR-код барои пардохт" style="display:block;width:100%;height:auto;border-radius:12px"></div><button class="b3 p" data-a="qrsave">⬇ Захира кардани QR</button><ol style="color:var(--mu);font-size:14px;line-height:1.6;margin:14px 0 0 18px"><li>QR-ро ба телефон захира кунед.</li><li>Алиф Моби ё DC Wallet-ро кушоед, «Скан» → аксро аз галерея интихоб кунед.</li><li>Маблағи обунаро пардохт кунед.</li><li>Чек ва Gmail-и худро (<b style="color:var(--tx)">${esc(ME)}</b>) ба Telegram-и админ фиристед.</li></ol>${tg?`<button class="b3 s" data-a="tgsend">✈️ Фиристодани чек ба Telegram</button>`:`<a class="b3 s" style="text-decoration:none" href="mailto:${DEV}?subject=${encodeURIComponent('Қарзнома: обуна')}&body=${encodeURIComponent('Email: '+ME)}">Фиристодани чек бо email</a>`}<p style="color:var(--mu);font-size:13px;margin-top:10px">Обуна баъди санҷиши чек дар муддати чанд соат фаъол мешавад.</p><button class="b3 s" data-a="close">Бастан</button>`)}
-async function saveQr(){const src=$('pq').src;try{const b=await(await fetch(src)).blob(),f=new File([b],'qarz-qr.jpg',{type:b.type||'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}const a=document.createElement('a');a.href=src;a.download='qarz-qr.jpg';document.body.appendChild(a);a.click();a.remove();toast('QR захира шуд')}
+async function saveQr(){const src=$('pq').src;
+ try{const P=window.Capacitor&&window.Capacitor.Plugins;
+  if(P&&P.Filesystem&&P.Share){
+   const bl=await(await fetch(src)).blob();
+   const du=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(bl)});
+   const w=await P.Filesystem.writeFile({path:'qarz-qr.jpg',data:String(du).split(',')[1],directory:'CACHE'});
+   await P.Share.share({title:'QR-код',dialogTitle:'Захира кардани QR',files:[w.uri]});
+   return}
+ }catch(e){if(/cancel/i.test(String((e&&e.message)||e)))return;console.error(e)}
+ try{const b=await(await fetch(src)).blob(),f=new File([b],'qarz-qr.jpg',{type:b.type||'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=src;a.download='qarz-qr.jpg';document.body.appendChild(a);a.click();a.remove();toast('Агар захира нашуд, скриншот гиред')}
 function tgSend(){const tg=(PY.tg||TG||'').replace(/^@/,''),t='Салом! Ман дар «Қарзнома» обуна пардохт кардам. Gmail: '+ME+'. Чекро замима мекунам.';try{navigator.clipboard.writeText(t)}catch(e){}toast('Матн нусха шуд, чекро замима кунед');window.open('https://t.me/'+tg,'_blank')}
 function aboutSheet(){sheetOpen(`<div style="text-align:center"><img src="logo.png" style="width:92px;border-radius:22px" alt=""><h2 style="margin-top:12px">Қарзнома</h2><small style="color:var(--mu)">Нусха ${VER}</small></div><p style="margin-top:14px;color:var(--mu);line-height:1.6">Барномаи қарзи додашуда ва гирифташуда. Ҳар қарз ва ҳар пардохт бо розигии ҳарду тараф сабт мешавад, то байни одамон ҳисоби равшан бошад.</p><div class="row"><span>Барномасоз</span><b>${DEV}</b></div><a class="b3 p" style="text-decoration:none" href="mailto:${DEV}?subject=${encodeURIComponent('Қарзнома')}">Ба барномасоз навиштан</a><button class="b3 s" data-a="close">Бастан</button>`)}
 function lockSheet(){const on=!!LS.get('lk_h');sheetOpen(`<h2>Қулфи барнома 🔒</h2><p style="color:var(--mu)">Рамз пеш аз кушодани барнома пурсида мешавад. ${on?'Ҳоло фаъол: '+(LS.get('lk_t')==='pin'?'PIN-код':'рамзи графикӣ'):'Ҳоло хомӯш аст.'}</p><button class="b3 p" data-lk="pin">PIN-код (4 рақам)</button><button class="b3 p" data-lk="pattern">Рамзи графикӣ</button>${on?'<button class="b3 s" data-lk="off">Хомӯш кардан</button>':''}<button class="b3 s" data-a="close">Бастан</button>`)}
