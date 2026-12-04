@@ -6,5 +6,12 @@
     "url": "https://musofirovmehrojiddin-boop.github.io/qarznoma/",
     "cleartext": true,
     "androidScheme": "http"
+  },
+  "plugins": {
+    "GoogleAuth": {
+      "scopes": ["profile", "email"],
+      "serverClientId": "ВАШ_WEB_CLIENT_ID.apps.googleusercontent.com",
+      "forceCodeForRefreshToken": true
+    }
   }
 }
