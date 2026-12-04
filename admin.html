@@ -93,7 +93,19 @@ button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer;b
 .modal-content .btn-group{display:flex;gap:10px;margin-top:20px}
 .modal-content .btn-group .btn{flex:1}
 .modal-content .close-modal{position:absolute;top:15px;right:15px;color:var(--mu);font-size:24px;background:none}
+
+[data-theme=light]{--tx:#161B3D;--mu:#5A6290;--card:#fff;--ln:rgba(22,27,61,.11);--g:#0F9D6B;--r:#E5484D;--y:#F5A300;--bg:#F4F7FF;color-scheme:light}
+[data-theme=light] body{background:radial-gradient(900px 500px at 50% -5%,#C9D4FF 0,transparent 65%),linear-gradient(180deg,#F4F7FF,#EEF2FF 55%,#E6ECFB);background-attachment:fixed}
+[data-theme=light] .k div,[data-theme=light] .cd,[data-theme=light] .ur,[data-theme=light] .s{box-shadow:0 1px 2px rgba(22,27,100,.08),0 4px 14px rgba(22,27,100,.07)}
+[data-theme=light] .bottom-nav{background:#fff}
+[data-theme=light] .bottom-nav .nav-fab{box-shadow:0 4px 10px rgba(47,140,255,.4),0 0 0 4px #fff}
+[data-theme=light] .modal-content{background:#fff}
+[data-theme=light] .f input,[data-theme=light] .f textarea{background:rgba(22,27,61,.06)}
+[data-theme=light] .toast{background:#232A55;color:#fff}
+[data-theme=light] .bd{background:rgba(22,27,61,.08)}
+[data-theme=light] .btn.o{background:#DFE8FA;color:#3F5F88}
 </style>
+<script>(function(){try{var m=localStorage.getItem('th')||'dark',q=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),l=m==='light'||(m==='auto'&&q&&!q.matches);document.documentElement.dataset.theme=l?'light':'dark';var t=document.querySelector('meta[name=theme-color]');if(t)t.content=l?'#F4F7FF':'#0B1240'}catch(e){}})()</script>
 </head>
 <body>
 <div class="w">
@@ -101,6 +113,7 @@ button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer;b
     <img class="lg" src="logo.png" alt="">
     <div class="t"><h1>Қарзнома</h1><small>Админ-панел</small></div>
     <div class="me" id="me"></div>
+    <button class="btn o" id="thb" aria-label="Иваз кардани намуд">🌙</button>
     <button class="btn o" id="so" hidden>Баромадан</button>
 </header>
 <main id="main"></main>
@@ -298,5 +311,8 @@ auth.onAuthStateChanged(u=>{
  setInterval(()=>{if(tab==='ov'||tab==='users')render()},60000)
 });
 </script>
+<script>(function(){var b=document.getElementById('thb');if(!b)return;var r=document.documentElement;
+function sync(){var l=r.dataset.theme==='light';b.textContent=l?'🌙':'☀️';var t=document.querySelector('meta[name=theme-color]');if(t)t.content=l?'#F4F7FF':'#0B1240'}
+b.onclick=function(){var l=r.dataset.theme==='light';r.dataset.theme=l?'dark':'light';try{localStorage.setItem('th',l?'dark':'light')}catch(e){}sync()};sync()})()</script>
 </body>
 </html>
