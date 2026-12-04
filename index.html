@@ -135,8 +135,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.no
 
 /* ---- воридшавӣ ---- */
 function loginView(){$('app').innerHTML='<div class="sun"><img class="logo" src="logo.png" alt=""><h1>Хуш омадед</h1><p>Қарзҳои додашуда ва гирифташударо дар як ҷо назорат кунед</p><button class="wbtn" id="gl"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H42v0H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 1 0 44 24c0-1.3-.1-2.6-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20H42v0H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-4z"/></svg>Бақайдгирӣ бо Google</button><small>Ворид шуда, шумо бо истифодаи барнома розӣ мешавед</small></div>';
- $('gl').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await auth.signInWithPopup(p)}catch(e){if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')alert('Хато: '+e.message)}}}
+ $('gl').onclick=async()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});try{await auth.signInWithRedirect(p)}catch(e){if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')alert('Хато: '+e.message)}}}
 auth.onAuthStateChanged(async u=>{
+ try {
+    const result = await auth.getRedirectResult();
+    if (result && result.user) {
+      console.log("Воридшавӣ бомуваффақият анҷом ёфт!");
+    }
+  } catch (error) {
+    console.error("Хатогии баргашт аз Google:", error);
+  }
  await new Promise(r=>setTimeout(r,Math.max(0,1700-(Date.now()-T0))));
  if(!u){ME='';loginView();return}
  ME=u.email.toLowerCase();unlock();
