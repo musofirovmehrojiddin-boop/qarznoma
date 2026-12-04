@@ -10,7 +10,7 @@
   "plugins": {
     "GoogleAuth": {
       "scopes": ["profile", "email"],
-      "serverClientId": "ВАШ_WEB_CLIENT_ID.apps.googleusercontent.com",
+      "serverClientId": "1074034171770-27373e7q27p9ccufulgsgjr3bgr3i679.apps.googleusercontent.com",
       "forceCodeForRefreshToken": true
     }
   }
