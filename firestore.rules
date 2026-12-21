@@ -9,12 +9,14 @@ service cloud.firestore {
     function base() { return request.resource.data.emails == resource.data.emails && request.resource.data.amount == resource.data.amount; }
     // Танҳо ин майдонҳо иваз шуда метавонанд (номҳо, email-ҳо, мӯҳлат ва ғ. қулфанд).
     // u / ev / evBy — вақт ва навъи амал барои push-огоҳиҳо.
-    function only(ks) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(ks.concat(['u', 'ev', 'evBy'])); }
-    function answerDebt() { return only(['status']) && resource.data.status == 'pending' && resource.data.createdByEmail != me() && request.resource.data.status in ['confirmed','rejected'] && request.resource.data.paid == resource.data.paid && newPay() == oldPay(); }
+    function only(ks) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(ks.concat(['u', 'ev', 'evBy', 'log'])); }
+    // Таърих танҳо илова мешавад (як сабт дар як амал), нест ё иваз намешавад
+    function logOk() { return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['log']) || (request.resource.data.log is list && request.resource.data.log.size() == resource.data.get('log', []).size() + 1); }
+    function answerDebt() { return only(['status']) && resource.data.status == 'pending' && resource.data.createdByEmail != me() && (request.resource.data.status == 'rejected' || (request.resource.data.status == 'confirmed' && canGive())) && request.resource.data.paid == resource.data.paid && newPay() == oldPay(); }
     function proposePay() { return only(['pendingPay']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() == null && newPay() != null && newPay().by == me() && newPay().a > 0 && newPay().a <= resource.data.amount - resource.data.paid && request.resource.data.paid == resource.data.paid; }
     function acceptPay() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() != null && oldPay().by != me() && newPay() == null && request.resource.data.paid == resource.data.paid + oldPay().a && request.resource.data.paid <= resource.data.amount; }
-    // Қарздиҳанда қарзро худаш пурра баста мекунад (пулро гирифт ё бахшид)
-    function lenderSettle() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && resource.data.lenderEmail == me() && resource.data.paid < resource.data.amount && request.resource.data.paid == resource.data.amount && newPay() == null; }
+    // Қарздиҳанда пардохтро худаш бевосита сабт мекунад (қисман ё пурра, ё қарзро мебахшад)
+    function lenderPay() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && resource.data.lenderEmail == me() && request.resource.data.paid > resource.data.paid && request.resource.data.paid <= resource.data.amount && newPay() == null; }
     function dropPay() { return only(['pendingPay']) && oldPay() != null && newPay() == null && request.resource.data.paid == resource.data.paid && request.resource.data.status == resource.data.status; }
     // Қарзи пардохтшударо ҳар тараф танҳо аз рӯйхати худ пинҳон мекунад
     function paidOff() { return resource.data.status == 'confirmed' && resource.data.paid >= resource.data.amount; }
@@ -79,7 +81,7 @@ service cloud.firestore {
     match /debts/{id} {
       allow read: if signed() && me() in resource.data.emails;
       allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && canGive() && request.resource.data.paid == 0 && request.resource.data.amount > 0;
-      allow update: if signed() && me() in resource.data.emails && base() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt() || lenderSettle());
+      allow update: if signed() && me() in resource.data.emails && base() && logOk() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt() || lenderPay());
       allow delete: if signed() && me() in resource.data.emails && canDelete();
     }
 

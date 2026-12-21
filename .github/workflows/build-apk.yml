@@ -54,6 +54,11 @@ jobs:
           grep -E "versionCode|versionName|minifyEnabled|targetSdk|compileSdk" $G android/variables.gradle || true
           echo "VN=$VN" >> $GITHUB_ENV
 
+      - name: Brand from admin panel (name + logo)
+        run: |
+          npm install --no-save --no-audit --no-fund sharp
+          node scripts/brand.mjs
+
       - name: Generate app icons
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#0B1240' --splashBackgroundColor '#0B1240'
 
