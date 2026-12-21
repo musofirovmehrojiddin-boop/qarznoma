@@ -5,14 +5,28 @@
   "server": {
     "url": "https://musofirovmehrojiddin-boop.github.io/qarznoma/",
     "cleartext": false,
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "backgroundColor": "#0B1240"
   },
   "plugins": {
-    "GoogleAuth": {
-      "scopes": ["profile", "email"],
-      "clientId": "1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com",
-      "serverClientId": "1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com",
-      "forceCodeForRefreshToken": true
+    "SocialLogin": {
+      "providers": {
+        "google": true,
+        "facebook": false,
+        "apple": false,
+        "twitter": false
+      },
+      "logLevel": 1
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
     }
   }
 }

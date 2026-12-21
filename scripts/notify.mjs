@@ -1,0 +1,95 @@
+// Қарзнома — фиристодани push-огоҳиҳо (FCM). Ҳар 10 дақиқа аз GitHub Actions иҷро мешавад.
+// Калиди хидматии Firebase аз secret-и FIREBASE_SA (JSON) гирифта мешавад.
+import { initializeApp, cert } from 'firebase-admin/app';
+import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { getMessaging } from 'firebase-admin/messaging';
+
+const SA = process.env.FIREBASE_SA;
+if (process.env.FIRESTORE_EMULATOR_HOST) initializeApp({ projectId: 'qarz-test' }); // санҷиш
+else if (!SA) { console.log('FIREBASE_SA нест — огоҳиҳо фиристода намешаванд.'); process.exit(0); }
+else initializeApp({ credential: cert(JSON.parse(SA)) });
+const db = getFirestore(), fcm = getMessaging();
+const ADMIN = 'musofirovmehrojiddin@gmail.com', SITE = 'https://musofirovmehrojiddin-boop.github.io/qarznoma/';
+const DRY = process.env.DRY_RUN === '1';
+
+const fmt = n => Math.round(n * 100) / 100 + '';
+const nameOf = (d, email) => email === d.lenderEmail ? d.lenderName : d.borrowerName;
+const rest = d => Math.max(0, Math.round((d.amount - (d.paid || 0)) * 100) / 100);
+// Санаи Душанбе (UTC+5)
+const tjDate = ms => new Date(ms + 5 * 3600e3).toISOString().slice(0, 10);
+
+const stateRef = db.collection('config').doc('notify');
+const state = (await stateRef.get()).data() || {};
+const now = Date.now();
+// Бори аввал танҳо 15 дақиқаи охирро мебинем, то огоҳиҳои кӯҳна наоянд
+const last = state.last || now - 15 * 60e3;
+const out = []; // {email, title, body}
+const add = (email, title, body) => { if (email) out.push({ email: email.toLowerCase(), title, body }); };
+
+// 1) Қарзҳои нав → қарзгиранда тасдиқ кунад
+for (const s of (await db.collection('debts').where('createdAt', '>', last).get()).docs) {
+  const d = s.data();
+  if (d.status !== 'pending') continue;
+  const to = d.emails.find(e => e !== d.createdByEmail);
+  add(to, 'Қарзи нав — тасдиқ лозим', `${d.createdByName}: ${fmt(d.amount)} сом. Ворид шуда тасдиқ ё рад кунед.`);
+}
+// 2) Амалҳо дар қарзҳо (тасдиқ, рад, пардохт)
+for (const s of (await db.collection('debts').where('u', '>', last).get()).docs) {
+  const d = s.data(), by = d.evBy, who = nameOf(d, by) || by, to = d.emails.find(e => e !== by);
+  const a = d.pendingPay ? fmt(d.pendingPay.a) : (d.payments && d.payments.length ? fmt(d.payments[d.payments.length - 1].a) : '');
+  const T = {
+    confirmed: ['Қарз тасдиқ шуд ✅', `${who} қарзи ${fmt(d.amount)} сом.-ро тасдиқ кард.`],
+    rejected: ['Қарз рад шуд ❌', `${who} қарзи ${fmt(d.amount)} сом.-ро рад кард.`],
+    pay: ['Пардохт — тасдиқ лозим 💳', `${who} пардохти ${a} сом.-ро хабар дод. Тасдиқ кунед.`],
+    payok: ['Пардохт тасдиқ шуд ✅', `${who} пардохти ${a} сом.-ро тасдиқ кард. Боқӣ: ${fmt(rest(d))} сом.`],
+    payno: ['Пардохт рад шуд', `${who} пардохтро рад кард.`],
+  }[d.ev];
+  if (T && to) add(to, T[0], T[1]);
+}
+// 3) Дархостҳои обуна → админ; тасдиқшуда → корбар
+for (const s of (await db.collection('payreq').where('at', '>', last).get()).docs) {
+  const r = s.data();
+  if (r.status === 'new') add(ADMIN, 'Дархости обуна 🧾', `${r.email}: ${r.months} моҳ, ${fmt(r.amount)} сом.`);
+}
+for (const s of (await db.collection('payreq').where('done', '>', last).get()).docs) {
+  const r = s.data();
+  if (r.status === 'ok') add(r.email, 'Premium фаъол шуд 👑', `Обунаи ${r.months}-моҳа фаъол шуд. Ташаккур!`);
+  if (r.status === 'no') add(r.email, 'Дархости обуна рад шуд', 'Агар хато бошад, ба админ нависед.');
+}
+// 4) Хотиррасонии мӯҳлат — як бор дар рӯз, соати 9:00 Душанбе
+const today = tjDate(now), tomorrow = tjDate(now + 864e5), hourTJ = new Date(now + 5 * 3600e3).getUTCHours();
+let dueDay = state.dueDay;
+if (hourTJ >= 9 && dueDay !== today) {
+  dueDay = today;
+  for (const s of (await db.collection('debts').where('due', 'in', [today, tomorrow]).get()).docs) {
+    const d = s.data();
+    if (d.status !== 'confirmed' || rest(d) <= 0) continue;
+    const when = d.due === today ? 'имрӯз' : 'фардо';
+    add(d.borrowerEmail, 'Мӯҳлати қарз ' + when + ' ⏰', `Шумо ба ${d.lenderName} ${fmt(rest(d))} сом. қарздоред. Мӯҳлат ${when}.`);
+    add(d.lenderEmail, 'Мӯҳлати қарз ' + when + ' ⏰', `${d.borrowerName} бояд ${fmt(rest(d))} сом. ${when} баргардонад.`);
+  }
+}
+
+// Фиристодан
+let sent = 0, dead = 0;
+const byEmail = {};
+for (const m of out) (byEmail[m.email] ||= []).push(m);
+for (const [email, msgs] of Object.entries(byEmail)) {
+  const us = (await db.collection('users').where('email', '==', email).limit(1).get()).docs[0];
+  const tok = us && (us.data().tok || []);
+  if (!tok || !tok.length) continue;
+  for (const m of msgs.slice(0, 5)) {
+    if (DRY) { console.log('[dry]', email, m.title, '—', m.body); continue; }
+    const r = await fcm.sendEachForMulticast({
+      tokens: tok,
+      notification: { title: m.title, body: m.body },
+      android: { priority: 'high', notification: { color: '#2F8CFF' } },
+      webpush: { notification: { icon: SITE + 'icon-192.png', badge: SITE + 'icon-192.png' }, fcmOptions: { link: SITE } },
+    });
+    sent += r.successCount;
+    const bad = r.responses.map((x, i) => !x.success && /registration-token-not-registered|invalid-registration-token|invalid-argument/.test(x.error?.code || '') ? tok[i] : null).filter(Boolean);
+    if (bad.length) { dead += bad.length; await us.ref.update({ tok: FieldValue.arrayRemove(...bad) }); tok.splice(0, tok.length, ...tok.filter(x => !bad.includes(x))); if (!tok.length) break; }
+  }
+}
+if (!DRY) await stateRef.set({ last: now, dueDay: dueDay || null, ran: now }, { merge: true });
+console.log(`Огоҳиҳо: ${out.length}, фиристода: ${sent}, токени кӯҳна: ${dead}`);

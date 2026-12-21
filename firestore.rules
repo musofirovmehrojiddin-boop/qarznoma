@@ -7,15 +7,27 @@ service cloud.firestore {
     function oldPay() { return resource.data.get('pendingPay', null); }
     function newPay() { return request.resource.data.get('pendingPay', null); }
     function base() { return request.resource.data.emails == resource.data.emails && request.resource.data.amount == resource.data.amount; }
-    // Танҳо ин майдонҳо иваз шуда метавонанд (номҳо, email-ҳо, мӯҳлат ва ғ. қулфанд)
-    function only(ks) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(ks); }
+    // Танҳо ин майдонҳо иваз шуда метавонанд (номҳо, email-ҳо, мӯҳлат ва ғ. қулфанд).
+    // u / ev / evBy — вақт ва навъи амал барои push-огоҳиҳо.
+    function only(ks) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(ks.concat(['u', 'ev', 'evBy'])); }
     function answerDebt() { return only(['status']) && resource.data.status == 'pending' && resource.data.createdByEmail != me() && request.resource.data.status in ['confirmed','rejected'] && request.resource.data.paid == resource.data.paid && newPay() == oldPay(); }
     function proposePay() { return only(['pendingPay']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() == null && newPay() != null && newPay().by == me() && newPay().a > 0 && newPay().a <= resource.data.amount - resource.data.paid && request.resource.data.paid == resource.data.paid; }
     function acceptPay() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() != null && oldPay().by != me() && newPay() == null && request.resource.data.paid == resource.data.paid + oldPay().a && request.resource.data.paid <= resource.data.amount; }
     function dropPay() { return only(['pendingPay']) && oldPay() != null && newPay() == null && request.resource.data.paid == resource.data.paid && request.resource.data.status == resource.data.status; }
+    // Қарзи пардохтшударо ҳар тараф танҳо аз рӯйхати худ пинҳон мекунад
+    function paidOff() { return resource.data.status == 'confirmed' && resource.data.paid >= resource.data.amount; }
+    function hideIt() {
+      return only(['hiddenFor']) && paidOff()
+          && !(me() in resource.data.get('hiddenFor', []))
+          && request.resource.data.hiddenFor.toSet() == resource.data.get('hiddenFor', []).toSet().union([me()].toSet());
+    }
+    function otherHid() { return resource.data.get('hiddenFor', []).hasAny(resource.data.emails.removeAll([me()])); }
+
     // Ҳисобкунаки якумрии қарзҳои додашуда: ҳар қарзи нав given-ро +1 мекунад
     function uPath() { return /databases/$(db)/documents/users/$(request.auth.uid); }
     function cfgPath() { return /databases/$(db)/documents/config/app; }
+    function gonePath() { return /databases/$(db)/documents/gone/$(me()); }
+    function debtPath(id) { return /databases/$(db)/documents/debts/$(id); }
     function freeLimit() { return exists(cfgPath()) ? get(cfgPath()).data.get('freeLimit', 5) : 5; }
     function canGive() {
       let before = get(uPath()).data;
@@ -23,20 +35,41 @@ service cloud.firestore {
       return after.get('given', 0) == before.get('given', 0) + 1
           && (after.get('premiumUntil', 0) > request.time.toMillis() || after.get('given', 0) <= freeLimit());
     }
+    // Қарзи радшуда ё бекоршуда ҷойи ройгонро бармегардонад (ҳамзамон бо нест кардани ҳамон қарз)
+    function refundOk() {
+      let id = request.resource.data.get('refund', '');
+      return id is string && id != ''
+          && resource.data.get('refund', '') != id
+          && resource.data.get('given', 0) >= 1
+          && request.resource.data.get('given', 0) == resource.data.get('given', 0) - 1
+          && exists(debtPath(id))
+          && get(debtPath(id)).data.createdByEmail == me()
+          && get(debtPath(id)).data.status in ['pending', 'rejected']
+          && !existsAfter(debtPath(id));
+    }
     function canDelete() {
-      return (resource.data.status == 'pending' && resource.data.createdByEmail == me())
-          || (resource.data.status == 'confirmed' && resource.data.paid >= resource.data.amount)
-          || resource.data.status == 'rejected';
+      return (resource.data.status in ['pending', 'rejected'] && resource.data.createdByEmail == me())
+          || (paidOff() && otherHid());
     }
 
     match /users/{u} {
       allow read: if signed() && request.auth.uid == u || admin();
-      allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0 && request.resource.data.get('given', 0) == 0;
+      allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0
+                    && request.resource.data.get('given', 0) == (exists(gonePath()) ? get(gonePath()).data.get('given', 0) : 0);
       allow update: if signed() && request.auth.uid == u
                     && request.resource.data.premiumUntil == resource.data.premiumUntil
                     && request.resource.data.get('blocked', false) == resource.data.get('blocked', false)
-                    && request.resource.data.get('given', 0) >= resource.data.get('given', 0)
+                    && (request.resource.data.get('given', 0) >= resource.data.get('given', 0) || refundOk())
                     || admin();
+      // Корбар ҳисобашро худаш нест мекунад; шумораи қарзҳои ройгон дар gone/{email} мемонад
+      allow delete: if admin() || (signed() && request.auth.uid == u
+                    && getAfter(gonePath()).data.get('given', -1) == resource.data.get('given', 0));
+    }
+
+    match /gone/{e} {
+      allow read: if signed() && me() == e || admin();
+      allow create: if signed() && me() == e && request.resource.data.given is int && request.resource.data.given >= 0;
+      allow update: if signed() && me() == e && request.resource.data.given is int && request.resource.data.given >= resource.data.given;
       allow delete: if admin();
     }
 
@@ -44,8 +77,27 @@ service cloud.firestore {
     match /debts/{id} {
       allow read: if signed() && me() in resource.data.emails;
       allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && canGive() && request.resource.data.paid == 0 && request.resource.data.amount > 0;
-      allow update: if signed() && me() in resource.data.emails && base() && (answerDebt() || proposePay() || acceptPay() || dropPay());
+      allow update: if signed() && me() in resource.data.emails && base() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt());
       allow delete: if signed() && me() in resource.data.emails && canDelete();
+    }
+
+    // Дархости обуна: корбар чек мефиристад, админ тасдиқ мекунад
+    match /payreq/{id} {
+      allow read: if admin() || (signed() && resource.data.uid == request.auth.uid);
+      allow create: if signed() && request.resource.data.uid == request.auth.uid && request.resource.data.email == me()
+                    && request.resource.data.status == 'new' && request.resource.data.months in [1, 3, 12]
+                    && request.resource.data.get('img', '').size() < 800000;
+      allow update: if admin();
+      allow delete: if admin() || (signed() && resource.data.uid == request.auth.uid && resource.data.status == 'new');
+    }
+
+    // Хатогиҳои барнома (барои админ)
+    match /errs/{id} {
+      allow create: if signed() && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['m', 's', 'v', 'ua', 't', 'uid', 'p'])
+                    && request.resource.data.m is string && request.resource.data.m.size() <= 600
+                    && request.resource.data.get('s', '').size() <= 2000;
+      allow read, delete: if admin();
     }
 
     match /payments/{id} { allow read, write: if admin(); }

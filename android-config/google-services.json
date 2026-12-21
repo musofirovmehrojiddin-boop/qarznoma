@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "1074034171770",
+    "project_id": "qarz-7b9e7",
+    "storage_bucket": "qarz-7b9e7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1074034171770:android:b72a9de66be98ab8bf80c3",
+        "android_client_info": {
+          "package_name": "tj.qarznoma.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1074034171770-94b9om5hqob1gm2u25ar94qfehaqg0ks.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tj.qarznoma.app",
+            "certificate_hash": "45602879ca6df30ea1bfe49918ef37bef451a3e3"
+          }
+        },
+        {
+          "client_id": "1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDw_YbbpqnDwfEKHh76LGW_f1TmxBptjho"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
