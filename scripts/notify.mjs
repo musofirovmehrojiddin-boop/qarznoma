@@ -15,6 +15,7 @@ const DRY = process.env.DRY_RUN === '1';
 const AND = { priority: 'high', ttl: 3 * 864e5, notification: { color: '#2F8CFF', channelId: 'qarz', sound: 'default', defaultVibrateTimings: true, visibility: 'public', notificationPriority: 'PRIORITY_MAX' } };
 
 const fmt = n => Math.round(n * 100) / 100 + '';
+const UN = { usd: '$', eur: '€', rub: '₽' }, un = d => UN[d.cur] || 'сом.';
 const nameOf = (d, email) => email === d.lenderEmail ? d.lenderName : d.borrowerName;
 const rest = d => Math.max(0, Math.round((d.amount - (d.paid || 0)) * 100) / 100);
 // Санаи Душанбе (UTC+5)
@@ -33,7 +34,7 @@ for (const s of (await db.collection('debts').where('createdAt', '>', last).get(
   const d = s.data();
   if (d.status !== 'pending' || d.nf === 'c' + d.createdAt) continue; // Worker аллакай фиристод
   const to = d.emails.find(e => e !== d.createdByEmail);
-  add(to, 'Қарзи нав — тасдиқ лозим', `${d.createdByName}: ${fmt(d.amount)} сом. Ворид шуда тасдиқ ё рад кунед.`);
+  add(to, 'Қарзи нав — тасдиқ лозим', `${d.createdByName}: ${fmt(d.amount)} ${un(d)} Ворид шуда тасдиқ ё рад кунед.`);
 }
 // 2) Амалҳо дар қарзҳо (тасдиқ, рад, пардохт)
 for (const s of (await db.collection('debts').where('u', '>', last).get()).docs) {
@@ -41,13 +42,13 @@ for (const s of (await db.collection('debts').where('u', '>', last).get()).docs)
   const d = s.data(), by = d.evBy, who = nameOf(d, by) || by, to = d.emails.find(e => e !== by);
   const a = d.pendingPay ? fmt(d.pendingPay.a) : (d.payments && d.payments.length ? fmt(d.payments[d.payments.length - 1].a) : '');
   const T = {
-    confirmed: ['Қарз тасдиқ шуд ✅', `${who} қарзи ${fmt(d.amount)} сом.-ро тасдиқ кард.`],
-    rejected: ['Қарз рад шуд ❌', `${who} қарзи ${fmt(d.amount)} сом.-ро рад кард.`],
-    pay: ['Пардохт — тасдиқ лозим 💳', `${who} пардохти ${a} сом.-ро хабар дод. Тасдиқ кунед.`],
-    payok: ['Пардохт тасдиқ шуд ✅', `${who} пардохти ${a} сом.-ро тасдиқ кард. Боқӣ: ${fmt(rest(d))} сом.`],
+    confirmed: ['Қарз тасдиқ шуд ✅', `${who} қарзи ${fmt(d.amount)} ${un(d)}-ро тасдиқ кард.`],
+    rejected: ['Қарз рад шуд ❌', `${who} қарзи ${fmt(d.amount)} ${un(d)}-ро рад кард.`],
+    pay: ['Пардохт — тасдиқ лозим 💳', `${who} пардохти ${a} ${un(d)}-ро хабар дод. Тасдиқ кунед.`],
+    payok: ['Пардохт тасдиқ шуд ✅', `${who} пардохти ${a} ${un(d)}-ро тасдиқ кард. Боқӣ: ${fmt(rest(d))} ${un(d)}`],
     payno: ['Пардохт рад шуд', `${who} пардохтро рад кард.`],
-    recv: ['Пардохт сабт шуд 💵', `${who} пардохти ${a} сом.-и шуморо гирифт. Боқӣ: ${fmt(rest(d))} сом.`],
-    settled: ['Қарз баста шуд ✅', `${who} қарзи ${fmt(d.amount)} сом.-ро пурра баста кард. Боқӣ: 0 сом.`],
+    recv: ['Пардохт сабт шуд 💵', `${who} пардохти ${a} ${un(d)}-и шуморо гирифт. Боқӣ: ${fmt(rest(d))} ${un(d)}`],
+    settled: ['Қарз баста шуд ✅', `${who} қарзи ${fmt(d.amount)} ${un(d)}-ро пурра баста кард. Боқӣ: 0 ${un(d)}`],
   }[d.ev];
   if (T && to) add(to, T[0], T[1]);
 }
@@ -71,8 +72,21 @@ if (hourTJ >= 9 && dueDay !== today) {
     const d = s.data();
     if (d.status !== 'confirmed' || rest(d) <= 0) continue;
     const when = d.due === today ? 'имрӯз' : 'фардо';
-    add(d.borrowerEmail, 'Мӯҳлати қарз ' + when + ' ⏰', `Шумо ба ${d.lenderName} ${fmt(rest(d))} сом. қарздоред. Мӯҳлат ${when}.`);
-    add(d.lenderEmail, 'Мӯҳлати қарз ' + when + ' ⏰', `${d.borrowerName} бояд ${fmt(rest(d))} сом. ${when} баргардонад.`);
+    add(d.borrowerEmail, 'Мӯҳлати қарз ' + when + ' ⏰', `Шумо ба ${d.lenderName} ${fmt(rest(d))} ${un(d)} қарздоред. Мӯҳлат ${when}.`);
+    add(d.lenderEmail, 'Мӯҳлати қарз ' + when + ' ⏰', `${d.borrowerName} бояд ${fmt(rest(d))} ${un(d)} ${when} баргардонад.`);
+  }
+  // Қисмҳои графики пардохт (pd — санаҳои ҳар қисм). Қисми охирин бо мӯҳлати умумӣ дар боло фиристода мешавад.
+  for (const s of (await db.collection('debts').where('pd', 'array-contains-any', [today, tomorrow]).get()).docs) {
+    const d = s.data(), n = d.plan && d.plan.n, pd = d.pd || [];
+    if (d.status !== 'confirmed' || rest(d) <= 0 || !(n > 1)) continue;
+    for (let i = 0; i < pd.length; i++) {
+      if ((pd[i] !== today && pd[i] !== tomorrow) || pd[i] === d.due) continue;
+      const cum = i >= n - 1 ? d.amount : Math.round(d.amount * (i + 1) / n * 100) / 100, left = Math.round((cum - (d.paid || 0)) * 100) / 100;
+      if (left <= 0) continue;
+      const when = pd[i] === today ? 'имрӯз' : 'фардо', q = `қисми ${i + 1}/${n}`;
+      add(d.borrowerEmail, `Пардохти ${q} ${when} 🗓️`, `Ба ${d.lenderName} ${fmt(left)} ${un(d)} ${when} баргардонед (${q}).`);
+      add(d.lenderEmail, `Пардохти ${q} ${when} 🗓️`, `${d.borrowerName} бояд ${fmt(left)} ${un(d)} ${when} баргардонад (${q}).`);
+    }
   }
 }
 

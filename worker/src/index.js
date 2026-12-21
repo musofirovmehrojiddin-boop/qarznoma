@@ -101,6 +101,7 @@ async function push(t, env, email, title, body, k) {
 }
 
 const fmt = n => Math.round(n * 100) / 100 + '';
+const UN = { usd: '$', eur: '€', rub: '₽' }, un = d => UN[d.cur] || 'сом.';
 const rest = d => Math.max(0, Math.round((d.amount - (d.paid || 0)) * 100) / 100);
 
 async function onDebt(t, env, me, id) {
@@ -112,20 +113,20 @@ async function onDebt(t, env, me, id) {
   if (!d.ev && d.status === 'pending') { // қарзи нав
     if (d.createdByEmail !== me || now - d.createdAt > FRESH) return { skip: 'old' };
     nf = 'c' + d.createdAt; to = d.emails.find(e => e !== me);
-    title = 'Қарзи нав — тасдиқ лозим'; body = `${d.createdByName}: ${fmt(d.amount)} сом. Ворид шуда тасдиқ ё рад кунед.`;
+    title = 'Қарзи нав — тасдиқ лозим'; body = `${d.createdByName}: ${fmt(d.amount)} ${un(d)} Ворид шуда тасдиқ ё рад кунед.`;
   } else {
     if (d.evBy !== me || now - (d.u || 0) > FRESH) return { skip: 'old' };
     nf = 'e' + d.u; to = d.emails.find(e => e !== me);
     const who = me === d.lenderEmail ? d.lenderName : d.borrowerName;
     const a = d.pendingPay ? fmt(d.pendingPay.a) : (d.payments && d.payments.length ? fmt(d.payments[d.payments.length - 1].a) : '');
     const T = {
-      confirmed: ['Қарз тасдиқ шуд ✅', `${who} қарзи ${fmt(d.amount)} сом.-ро тасдиқ кард.`],
-      rejected: ['Қарз рад шуд ❌', `${who} қарзи ${fmt(d.amount)} сом.-ро рад кард.`],
-      pay: ['Пардохт — тасдиқ лозим 💳', `${who} пардохти ${a} сом.-ро хабар дод. Тасдиқ кунед.`],
-      payok: ['Пардохт тасдиқ шуд ✅', `${who} пардохти ${a} сом.-ро тасдиқ кард. Боқӣ: ${fmt(rest(d))} сом.`],
+      confirmed: ['Қарз тасдиқ шуд ✅', `${who} қарзи ${fmt(d.amount)} ${un(d)}-ро тасдиқ кард.`],
+      rejected: ['Қарз рад шуд ❌', `${who} қарзи ${fmt(d.amount)} ${un(d)}-ро рад кард.`],
+      pay: ['Пардохт — тасдиқ лозим 💳', `${who} пардохти ${a} ${un(d)}-ро хабар дод. Тасдиқ кунед.`],
+      payok: ['Пардохт тасдиқ шуд ✅', `${who} пардохти ${a} ${un(d)}-ро тасдиқ кард. Боқӣ: ${fmt(rest(d))} ${un(d)}`],
       payno: ['Пардохт рад шуд', `${who} пардохтро рад кард.`],
-      recv: ['Пардохт сабт шуд 💵', `${who} пардохти ${a} сом.-и шуморо гирифт. Боқӣ: ${fmt(rest(d))} сом.`],
-      settled: ['Қарз баста шуд ✅', `${who} қарзи ${fmt(d.amount)} сом.-ро пурра баста кард. Боқӣ: 0 сом.`],
+      recv: ['Пардохт сабт шуд 💵', `${who} пардохти ${a} ${un(d)}-и шуморо гирифт. Боқӣ: ${fmt(rest(d))} ${un(d)}`],
+      settled: ['Қарз баста шуд ✅', `${who} қарзи ${fmt(d.amount)} ${un(d)}-ро пурра баста кард. Боқӣ: 0 ${un(d)}`],
     }[d.ev];
     if (!T) return { skip: 'no event' };
     [title, body] = T;
@@ -166,7 +167,7 @@ async function onRemind(t, env, me, id) {
   });
   if (!w.ok) return { skip: 'race' };
   const due = d.due ? ` Мӯҳлат: ${String(d.due).split('-').reverse().join('.')}.` : '';
-  return { sent: await push(t, env, d.borrowerEmail, 'Ёдоварӣ дар бораи қарз 🔔', `${d.lenderName || me}: шумо ${fmt(rest(d))} сом. қарздоред.${due}`, 'remind') };
+  return { sent: await push(t, env, d.borrowerEmail, 'Ёдоварӣ дар бораи қарз 🔔', `${d.lenderName || me}: шумо ${fmt(rest(d))} ${un(d)} қарздоред.${due}`, 'remind') };
 }
 
 export default {
