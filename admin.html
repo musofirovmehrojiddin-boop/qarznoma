@@ -96,6 +96,8 @@ button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer;b
 .bk{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--ln);color:inherit;text-decoration:none;font-size:20px}
 .fl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fl button{min-width:48px}.fl b{font-size:28px;min-width:44px;text-align:center}
 @media(max-width:760px){body,[data-theme=light] body{background-attachment:scroll!important}}
+input[type=file]{width:100%;color:var(--mu);font:inherit;font-size:13px}input[type=file]::file-selector-button{border:0;border-radius:12px;padding:10px 14px;margin-right:10px;background:#1F74E0;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:760px){.w{padding-top:0}header{position:sticky;top:0;z-index:60;margin:0 -14px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:rgba(11,18,64,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}[data-theme=light] header{background:rgba(244,247,255,.92)}.bk{min-width:40px;min-height:40px}.nav-item{min-height:48px}}
 @media(max-width:560px){.ac{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ac .btn{margin:0;padding:10px 4px;font-size:13px}.rg{display:inline-block;margin-top:6px}header{gap:8px}header h1{font-size:17px}header img.lg{width:38px;height:38px;border-radius:12px}header .me img{width:30px;height:30px}#so{padding:9px 10px;font-size:13px}
  .k{grid-template-columns:repeat(2,1fr);gap:10px}.k b{font-size:21px}.g2{grid-template-columns:1fr}.ac{justify-content:flex-start}.ac .btn{flex:1 1 auto}
  .bottom-nav .nav-fab{margin:0 6px}}
@@ -351,7 +353,18 @@ auth.onAuthStateChanged(u=>{
  setInterval(()=>{if(tab==='ov'||tab==='users')render()},60000)
 });
 </script>
-<script>(function(){var A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(!A)return;A.addListener('backButton',function(){var v=document.getElementById('iv');if(v&&v.classList.contains('show')){v.classList.remove('show');return}var m=document.getElementById('addModal');if(m&&m.classList.contains('show')){m.classList.remove('show');return}location.href='./'})})()</script>
+<script>(function(){
+/* Тугмаи «Назад»: тасвир/равзанаро мепӯшад → ба «Асосӣ» бармегардад → ба барнома мебарад */
+function back(){var v=document.getElementById('iv');if(v&&v.classList.contains('show')){v.classList.remove('show');return true}
+ var m=document.getElementById('addModal');if(m&&m.classList.contains('show')){m.classList.remove('show');return true}
+ if(typeof tab!=='undefined'&&tab!=='ov'&&!document.getElementById('bottomNav').hidden){tab='ov';render();scrollTo(0,0);return true}
+ location.href='./';return false}
+window.adminBack=back;
+var A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
+if(A){A.addListener('backButton',back);return}
+try{history.replaceState({q:0},'');history.pushState({q:1},'')}catch(e){}
+addEventListener('popstate',function(){if(back())try{history.pushState({q:1},'')}catch(e){}});
+})()</script>
 <script>(function(){var b=document.getElementById('thb');if(!b)return;var r=document.documentElement;
 function sync(){var l=r.dataset.theme==='light';b.textContent=l?'🌙':'☀️';var t=document.querySelector('meta[name=theme-color]');if(t)t.content=l?'#F4F7FF':'#0B1240'}
 b.onclick=function(){var l=r.dataset.theme==='light';r.dataset.theme=l?'dark':'light';try{localStorage.setItem('th',l?'dark':'light')}catch(e){}sync()};sync()})()</script>
