@@ -157,6 +157,18 @@ nav.go button[aria-current=true]::before{animation:pillin .35s cubic-bezier(.2,1
 .bk-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:13px;letter-spacing:.08em}
 .bk-foot b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;opacity:.92}
 .bk-foot span{flex:none;font-weight:700;opacity:.92}
+/* кашидан барои нав кардан */
+html,body{overscroll-behavior-y:contain}
+#ptr{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;z-index:8;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--sheet);border:1px solid var(--ln);box-shadow:0 6px 18px rgba(0,0,0,.3);display:grid;place-items:center;transform:translateY(-70px);opacity:0;pointer-events:none}
+#ptr svg{width:30px;height:30px;transform:rotate(-90deg)}#ptr .tr{fill:none;stroke:var(--ln);stroke-width:3}#ptr .pr{fill:none;stroke:var(--bl);stroke-width:3;stroke-linecap:round;stroke-dasharray:75.4;stroke-dashoffset:75.4}
+#ptr i{position:absolute;font-style:normal;font-size:15px;color:var(--bl);font-weight:800;transition:transform .2s}
+#ptr.go{transition:transform .25s,opacity .25s}#ptr.spin svg{animation:ptrs .8s linear infinite}#ptr.spin .pr{stroke-dashoffset:50}
+@keyframes ptrs{to{transform:rotate(270deg)}}
+/* экрани навсозӣ */
+#uo{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg3));display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#uo .c{width:100%;max-width:340px}#uo img{width:84px;border-radius:22px;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}#uo h2{margin-top:16px;font-size:21px}
+#uo .pb{height:12px;border-radius:99px;background:var(--ln);overflow:hidden;margin:22px 0 10px}#uo .pb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--bl),#8A5CF6);transition:width .35s ease-out}
+#uo .n{font-size:30px;font-weight:800}#uo small{display:block;color:var(--mu);min-height:20px;margin-top:4px}
 </style><script>
 /* ---- ном ва логотипи барнома (админ иваз мекунад) ---- */
 const AN=()=>{try{return localStorage.getItem('br_n')||'Қарзнома'}catch(e){return 'Қарзнома'}},LOGO=()=>{try{return localStorage.getItem('br_l')||'logo.png'}catch(e){return 'logo.png'}};
@@ -179,7 +191,7 @@ applyTheme();
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='2.2',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='2.3',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -234,7 +246,7 @@ async function unlock(){const t=LS.get('lk_t'),h=LS.get('lk_h');if(!t||!h||locki
  for(;;){const c=await askCode('Рамзро ворид кунед',t,m,'unlock');if(c&&await H(c)===h)break;m='Рамз нодуруст аст'}locking=false}
 async function setLock(type){const a=await askCode('Рамзи нав',type,'','set');if(!a)return;const b=await askCode('Рамзро такрор кунед',type,'','set');if(!b)return;
  if(a!==b){toast('Рамзҳо мувофиқ набуданд');return}LS.set('lk_t',type);LS.set('lk_h',await H(a));toast('Қулф фаъол шуд')}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(ME&&hid&&Date.now()-hid>30000)unlock()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{if(ME&&hid&&Date.now()-hid>30000)unlock();if(ME&&typeof checkVer==='function')checkVer()}});
 
 /* ---- воридшавӣ ---- */
 let slInit=null;
@@ -266,7 +278,7 @@ auth.onAuthStateChanged(async u=>{
  const r=db.collection('users').doc(u.uid),base={name:u.displayName||ME.split('@')[0],email:ME,photo:u.photoURL||'',lastSeen:Date.now(),ver:VER};UR=r;
  try{const s=await r.get();if(s.exists)r.update(base).catch(()=>{});else{let g=0;try{const x=await db.collection('gone').doc(ME).get();if(x.exists)g=x.data().given||0}catch(e){}await r.set({...base,premiumUntil:0,joined:Date.now(),given:g})}}catch(e){if(online())toast('Хато: '+e.message)}
  let pk='';r.onSnapshot(x=>{P=x.data()||{};const pu=P.premiumUntil||0;if(prevPrem!==null&&pu>prevPrem&&pu>Date.now()){toast('👑 Premium фаъол шуд то '+dfmt(iso(pu)));notify('👑 Обуна фаъол шуд то '+dfmt(iso(pu)))}prevPrem=pu;const k=JSON.stringify({...P,lastSeen:0,ver:0});if(k===pk)return;pk=k;draw()},e=>toast('Хато: '+e.message));
- setTimeout(()=>{const f=!LS.get('pq');LS.set('pq','1');pushInit(f)},2500);
+ setTimeout(()=>{const f=!LS.get('pq');LS.set('pq','1');pushInit(f)},2500);setTimeout(checkVer,4000);
  if(!window._pi)window._pi=setInterval(()=>{if(!document.hidden&&UR)UR.update({lastSeen:Date.now(),ver:VER}).catch(()=>{})},60000);
  db.collection('debts').where('emails','array-contains',ME).onSnapshot(s=>{
   s.docChanges().forEach(c=>{const d=c.doc.data();if(first)return;
@@ -278,7 +290,7 @@ auth.onAuthStateChanged(async u=>{
 function saveTok(t){if(!UR||!t)return;const L=(P.tok||[]).filter(x=>x!==t);if((P.tok||[]).includes(t))return;L.push(t);UR.update({tok:L.slice(-5)}).catch(()=>{})}
 async function pushInit(ask){try{const PN=CP().PushNotifications;
  if(PN){let st=await PN.checkPermissions();if(st.receive!=='granted'&&ask)st=await PN.requestPermissions();if(st.receive!=='granted')return false;
-  if(!window._pnl){window._pnl=1;PN.addListener('registration',t=>saveTok(t.value));PN.addListener('registrationError',e=>logErr('push register: '+(e&&e.error||JSON.stringify(e))));PN.addListener('pushNotificationReceived',n=>toast((n.title?n.title+': ':'')+(n.body||'')));PN.addListener('pushNotificationActionPerformed',()=>{tab='alerts';draw()})}
+  if(!window._pnl){window._pnl=1;PN.addListener('registration',t=>saveTok(t.value));PN.addListener('registrationError',e=>logErr('push register: '+(e&&e.error||JSON.stringify(e))));PN.addListener('pushNotificationReceived',n=>toast((n.title?n.title+': ':'')+(n.body||'')));PN.addListener('pushNotificationActionPerformed',a=>{const k=a&&a.notification&&a.notification.data&&a.notification.data.k;tab=k?'home':'alerts';draw()})}
   await PN.register();return true}
  if(!(window.Notification&&firebase.messaging&&firebase.messaging.isSupported&&firebase.messaging.isSupported()&&navigator.serviceWorker))return false;
  let pm=Notification.permission;if(pm==='default'&&ask)pm=await Notification.requestPermission();if(pm!=='granted')return false;
@@ -333,9 +345,48 @@ const row=(i,l,a)=>`<button class="mn" data-a="${a}"><span>${i}</span>${l}<em>�
 const profile=()=>`<div class="head">${avH()}<div class="t"><b>${esc(P.name||ME)}</b><small style="color:var(--mu)">${esc(ME)}</small></div></div><section class="card hero"><h3>${prem()?'Premium фаъол':'Нусхаи ройгон'}</h3><div class="net" style="font-size:26px">${prem()?'то '+dfmt(iso(P.premiumUntil)):Math.min(S.used,free())+' / '+free()+' қарзи ройгон'}</div><small>${prem()?'Қарзҳои бешумор сабт мекунед':'Бо обуна қарзҳои бешумор сабт мекунед'}</small></section>${row('💎','Обуна шудан','sub')}${row('🎨','Намуди зоҳирӣ','look')}${row('🖼️','Акси корт','cardimg')}${row('🔒','Қулфи барнома','lock')}${row('📱','QR-коди ман','qr')}${row('🔔','Огоҳиҳо','push')}${row('ℹ️','Дар бораи барнома','about')}${ME===ADMIN?'<a class="mn" href="admin.html" style="text-decoration:none;color:inherit"><span>🛠️</span>Админ-панел<em>›</em></a>':''}${row('🚪','Баромадан','out')}<button class="mn dg" data-a="delacc"><span>🗑</span>Нест кардани ҳисоб<em>›</em></button>`;
 const vnum=s=>String(s||'0').split('.').map(x=>parseInt(x)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<4;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
-const banner=()=>{let h=online()?'':'<div class="off">📡 Интернет нест. Маълумоти охирин нишон дода мешавад; сабт ва тасдиқ баъди пайвастшавӣ.</div>';if(AC.latest&&newer(AC.latest,VER))h+=`<div class="upd"><div><b>Нусхаи нав ${esc(AC.latest)} омад</b><small>Барои навсозӣ тугмаро пахш кунед</small></div><button data-a="upd">Нав кардан</button></div>`;
+const banner=()=>{let h=online()?'':'<div class="off">📡 Интернет нест. Маълумоти охирин нишон дода мешавад; сабт ва тасдиқ баъди пайвастшавӣ.</div>';const nv=[AC.latest,srvVer].filter(x=>x&&newer(x,VER)).sort((a,b)=>newer(a,b)?-1:1)[0];if(nv)h+=`<div class="upd"><div><b>Нусхаи нав ${esc(nv)} омад</b><small>Барои навсозӣ тугмаро пахш кунед</small></div><button data-a="upd">Нав кардан</button></div>`;
  if(AC.notice&&LS.get('nz')!==String(AC.noticeId))h+=`<div class="upd nt"><div><b>📢 Эълон</b><small>${esc(AC.notice)}</small></div><button data-a="nz" aria-label="Пӯшидан">✕</button></div>`;return h};
-async function upd(){try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.replace(location.pathname+'?u='+Date.now())}
+/* навсозӣ бо навори пуршавӣ: кеш тоза → файлҳои нав бор → аз нав кушодан */
+let updOn=false;
+async function upd(){if(updOn)return;if(needNet())return;updOn=true;
+ const o=document.createElement('div');o.id='uo';o.setAttribute('role','status');
+ o.innerHTML=`<div class="c"><img data-br src="${esc(LOGO())}" alt=""><h2>Навсозии барнома</h2><div class="pb"><i></i></div><div class="n">0%</div><small></small></div>`;document.body.appendChild(o);
+ const bar=o.querySelector('.pb i'),num=o.querySelector('.n'),st=o.querySelector('small');let cur=0;
+ const set=(p,t)=>{cur=Math.max(cur,Math.round(p));bar.style.width=cur+'%';num.textContent=cur+'%';if(t)st.textContent=t};
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ set(3,'Тайёрӣ…');await wait(250);
+ try{st.textContent='Тоза кардани нусхаи кӯҳна…';const R=navigator.serviceWorker?await navigator.serviceWorker.getRegistrations():[];for(const r of R)await r.unregister();set(12);
+  const K=window.caches?await caches.keys():[];for(let i=0;i<K.length;i++){await caches.delete(K[i]);set(12+(i+1)/K.length*13)}}catch(e){}
+ set(25,'Боргирии нусхаи нав…');
+ const F=['index.html','sw.js','manifest.json','logo.png','icon-192.png','privacy.html','admin.html'],v=Date.now();let dn=0;
+ await Promise.all(F.map(f=>fetch(f+'?u='+v,{cache:'reload'}).then(r=>r.blob()).catch(()=>{}).then(()=>{dn++;set(25+dn/F.length*65,'Боргирӣ: '+dn+' / '+F.length)})));
+ set(96,'Насб…');await wait(300);set(100,'Тайёр ✅');buzz(20);await wait(450);
+ location.replace(location.pathname+'?u='+v)}
+/* санҷиши нусхаи нав дар сервер (бе админ ҳам) */
+let srvVer='';
+async function checkVer(){if(!online())return;try{const t=await(await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text(),m=t.match(/VER='([0-9.]+)'/);if(m&&newer(m[1],VER)&&m[1]!==srvVer){srvVer=m[1];draw()}}catch(e){}}
+/* кашидан аз боло → маълумот аз сервер нав мешавад */
+let ptrBusy=false;
+async function refresh(){if(ptrBusy)return;ptrBusy=true;const t0=Date.now();
+ try{if(!online()){toast('Интернет нест');return}
+  const g=[db.collection('config').doc('app').get({source:'server'}).then(x=>{AC=x.data()||{};brandSync()}),checkVer()];
+  if(UR)g.push(UR.get({source:'server'}).then(x=>{P=x.data()||P}));
+  if(ME)g.push(db.collection('debts').where('emails','array-contains',ME).get({source:'server'}).then(s=>{D=s.docs.map(x=>({id:x.id,...x.data()})).filter(d=>!(d.hiddenFor||[]).includes(ME))}));
+  await Promise.all(g.map(p=>p.catch(()=>{})));await new Promise(r=>setTimeout(r,Math.max(0,650-(Date.now()-t0))));
+  animT=Date.now();draw();toast('Нав шуд ✅')}
+ finally{ptrBusy=false}}
+(()=>{const P0=document.createElement('div');P0.id='ptr';P0.innerHTML='<svg viewBox="0 0 30 30"><circle class="tr" cx="15" cy="15" r="12"/><circle class="pr" cx="15" cy="15" r="12"/></svg><i>↓</i>';document.body.appendChild(P0);
+ const pr=P0.querySelector('.pr'),ar=P0.querySelector('i'),MAX=90;let y0=null,dy=0;
+ const can=()=>ME&&!$('sc').classList.contains('on')&&$('lk').className!=='on'&&!SC&&!$('uo')&&(window.scrollY||document.documentElement.scrollTop)<=0;
+ const show=d=>{const k=Math.min(1,d/MAX);P0.style.transform=`translateY(${Math.min(d,MAX+20)*.8-10}px)`;P0.style.opacity=Math.min(1,d/30);pr.style.strokeDashoffset=75.4*(1-k);ar.style.transform=`rotate(${k>=1?180:0}deg)`};
+ const reset=()=>{P0.className='go';P0.style.transform='';P0.style.opacity='';setTimeout(()=>{if(!P0.classList.contains('spin'))P0.className=''},260)};
+ addEventListener('touchstart',e=>{if(ptrBusy||e.touches.length>1||!can()||e.target.closest('.flip,input,textarea'))return;y0=e.touches[0].clientY;dy=0;P0.className=''},{passive:true});
+ addEventListener('touchmove',e=>{if(y0===null)return;dy=(e.touches[0].clientY-y0)*.55;if(dy<=0||(window.scrollY||0)>0){if(dy<0)y0=null;show(0);return}show(dy);if(dy>=MAX&&!P0.dataset.b){P0.dataset.b=1;buzz(8)}else if(dy<MAX)delete P0.dataset.b},{passive:true});
+ addEventListener('touchend',async()=>{if(y0===null)return;y0=null;delete P0.dataset.b;
+  if(dy<MAX){reset();return}P0.className='go spin';P0.style.transform='translateY(62px)';P0.style.opacity=1;ar.style.transform='';
+  await refresh();P0.className='go';reset()});
+})();
 function draw(){if(!ME)return;if(P.blocked){$('app').innerHTML='<div class="sun"><img class="logo" data-br src="'+esc(LOGO())+'" alt=""><h1>Ҳисоб баста шудааст</h1><p>Барои маълумот бо барномасоз тамос гиред: '+esc(DEV)+'</p><button class="wbtn" data-a="out">Баромадан</button></div>';return}
  const fq=document.activeElement&&document.activeElement.id==='q'?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
  calc();const v={home,debts,alerts,me:profile}[tab](),go=Date.now()-animT<900;

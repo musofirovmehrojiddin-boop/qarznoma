@@ -72,8 +72,42 @@ if (hourTJ >= 9 && dueDay !== today) {
   }
 }
 
+// 5) Эълони админ ва нусхаи нав → ба ҳамаи корбарон (як бор барои ҳар эълон/нусха)
+const app = (await db.collection('config').doc('app').get()).data() || {};
+const appName = (app.appName || '').trim() || 'Қарзнома';
+const bcast = []; // {title, body, k}
+let noticeSent = state.noticeSent, latestSent = state.latestSent;
+if (app.notice && app.noticeId && app.noticeId !== noticeSent) {
+  // бори аввал (state холӣ) эълони кӯҳнаро намефиристем
+  if (noticeSent !== undefined || now - app.noticeId < 30 * 60e3) bcast.push({ title: '📢 Эълон — ' + appName, body: String(app.notice).slice(0, 180), k: 'notice' });
+  noticeSent = app.noticeId;
+}
+if (app.latest && app.latest !== latestSent) {
+  if (latestSent !== undefined) bcast.push({ title: '🚀 Нусхаи нав ' + app.latest, body: `${appName}-ро кушоед ва «Нав кардан»-ро пахш кунед.`, k: 'upd' });
+  latestSent = app.latest;
+}
+
 // Фиристодан
 let sent = 0, dead = 0;
+if (bcast.length) {
+  const all = (await db.collection('users').get()).docs.filter(u => (u.data().tok || []).length);
+  const toks = all.flatMap(u => u.data().tok.map(t => [t, u]));
+  for (const m of bcast) {
+    if (DRY) { console.log('[dry] ҳама:', toks.length, 'токен —', m.title, '—', m.body); continue; }
+    for (let i = 0; i < toks.length; i += 500) {
+      const part = toks.slice(i, i + 500);
+      const r = await fcm.sendEachForMulticast({
+        tokens: part.map(x => x[0]),
+        notification: { title: m.title, body: m.body },
+        data: { k: m.k },
+        android: { priority: 'high', notification: { color: '#2F8CFF' } },
+        webpush: { notification: { icon: SITE + 'icon-192.png', badge: SITE + 'icon-192.png' }, fcmOptions: { link: SITE } },
+      });
+      sent += r.successCount;
+      for (const [j, x] of r.responses.entries()) if (!x.success && /registration-token-not-registered|invalid-registration-token|invalid-argument/.test(x.error?.code || '')) { dead++; await part[j][1].ref.update({ tok: FieldValue.arrayRemove(part[j][0]) }).catch(() => {}); }
+    }
+  }
+}
 const byEmail = {};
 for (const m of out) (byEmail[m.email] ||= []).push(m);
 for (const [email, msgs] of Object.entries(byEmail)) {
@@ -93,5 +127,5 @@ for (const [email, msgs] of Object.entries(byEmail)) {
     if (bad.length) { dead += bad.length; await us.ref.update({ tok: FieldValue.arrayRemove(...bad) }); tok.splice(0, tok.length, ...tok.filter(x => !bad.includes(x))); if (!tok.length) break; }
   }
 }
-if (!DRY) await stateRef.set({ last: now, dueDay: dueDay || null, ran: now }, { merge: true });
+if (!DRY) await stateRef.set({ last: now, dueDay: dueDay || null, ran: now, noticeSent: noticeSent ?? null, latestSent: latestSent ?? null }, { merge: true });
 console.log(`Огоҳиҳо: ${out.length}, фиристода: ${sent}, токени кӯҳна: ${dead}`);

@@ -119,8 +119,43 @@ input[type=file]{width:100%;color:var(--mu);font:inherit;font-size:13px}input[ty
 [data-theme=light] .toast{background:#232A55;color:#fff}
 [data-theme=light] .bd{background:rgba(22,27,61,.08)}
 [data-theme=light] .btn.o{background:#DFE8FA;color:#3F5F88}
+/* ---- ҳамон намуди барномаи корбар ---- */
+:root{--bl:#1F74E0;--bl2:#1557B0;--bla:#1F74E038;--nav:rgba(8,13,48,.92);--sheet:#141C5E;--chip:rgba(255,255,255,.1);--inp:rgba(255,255,255,.08)}
+[data-theme=light]{--nav:rgba(255,255,255,.94);--sheet:#fff;--chip:rgba(22,27,61,.07);--inp:rgba(22,27,61,.06)}
+.btn{box-shadow:0 3px 0 var(--bl2)}.btn.o{box-shadow:0 3px 0 #A9C3E0}
+.bc i{background:linear-gradient(180deg,#5AA8FF,var(--bl))}
+input[type=file]::file-selector-button{background:var(--bl)}
+.k div,.cd,.ur{border-radius:22px}
+.bottom-nav{left:50%;transform:translateX(-50%);max-width:520px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+[data-theme=light] .bottom-nav{background:var(--nav)}
+.bottom-nav .nav-item{display:grid;justify-items:center;gap:3px;font-size:11.5px;padding:6px;min-height:48px}
+.bottom-nav .nav-item svg{position:relative;z-index:1;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav .nav-item.active svg{fill:none}
+.bottom-nav .nav-item.active::before{content:"";position:absolute;top:2px;left:50%;width:58px;height:32px;margin-left:-29px;border-radius:16px;background:var(--bla);animation:pillin .35s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes pillin{from{transform:scaleX(.3);opacity:0}}
+.bottom-nav .nav-fab,[data-theme=light] .bottom-nav .nav-fab{position:static;align-self:end;justify-self:center;margin:-30px 0 0;width:58px;height:58px;background:var(--bl);box-shadow:0 5px 0 var(--bl2),0 12px 22px var(--bla)}
+.bottom-nav .nav-fab:active{transform:translateY(3px);box-shadow:none}
+.nb{right:24%;top:2px;z-index:2}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+main.go>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}main.go>:nth-child(2){animation-delay:.05s}main.go>:nth-child(3){animation-delay:.1s}main.go>:nth-child(4){animation-delay:.15s}
+.btn,.chips button,.nav-item,.wb{position:relative;overflow:hidden}
+.rpl{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}@keyframes rp{to{transform:scale(1);opacity:0}}
+@media(max-width:760px){
+ body{max-width:520px;margin:0 auto}
+ .w{padding:0 16px 20px}
+ header{margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--nav)}
+ [data-theme=light] header{background:var(--nav)}
+ .bk,.btn.o#thb,#so{border-radius:99px}
+ .modal-overlay{align-items:flex-end;padding:0}
+ .modal-content{max-width:520px;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));background:var(--sheet);animation:sheetup .32s cubic-bezier(.2,.9,.3,1)}
+ .modal-content::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:var(--mu);opacity:.35;margin:-8px auto 14px}
+ .modal-content .btn{padding:14px;border-radius:99px;font-size:15px}
+ .ur{padding:14px}.ac .btn{border-radius:12px}
+}
+@keyframes sheetup{from{transform:translateY(45%);opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-<script>(function(){try{var m=localStorage.getItem('th')||'dark',q=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),l=m==='light'||(m==='auto'&&q&&!q.matches);document.documentElement.dataset.theme=l?'light':'dark';var t=document.querySelector('meta[name=theme-color]');if(t)t.content=l?'#F4F7FF':'#0B1240'}catch(e){}})()</script>
+<script>(function(){try{var m=localStorage.getItem('th')||'dark',q=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),l=m==='light'||(m==='auto'&&q&&!q.matches);document.documentElement.dataset.theme=l?'light':'dark';var A={green:['#0E7F4B','#0A5E37'],purple:['#6D3FF0','#4C25C0'],orange:['#C2410C','#8F2F08'],pink:['#DB2777','#9D174D']}[localStorage.getItem('ac')];if(A){var R=document.documentElement.style;R.setProperty('--bl',A[0]);R.setProperty('--bl2',A[1]);R.setProperty('--bla',A[0]+'38')}var t=document.querySelector('meta[name=theme-color]');if(t)t.content=l?'#F4F7FF':'#0B1240'}catch(e){}})()</script>
 </head>
 <body>
 <div class="w">
@@ -135,11 +170,11 @@ input[type=file]{width:100%;color:var(--mu);font:inherit;font-size:13px}input[ty
 <main id="main"></main>
 </div>
 <nav class="bottom-nav" id="bottomNav" hidden>
-    <button class="nav-item active" data-t="ov"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Асосӣ</button>
-    <button class="nav-item" data-t="users"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>Корбарон</button>
-    <button class="nav-fab" id="fabBtn"><svg viewBox="0 0 24 24" style="width:32px;height:32px;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-    <button class="nav-item" data-t="pay"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>Пардохтҳо</button>
-    <button class="nav-item" data-t="cfg"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Танзимот</button>
+    <button class="nav-item active" data-t="ov"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Асосӣ</button>
+    <button class="nav-item" data-t="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Корбарон</button>
+    <button class="nav-fab" id="fabBtn" aria-label="Илова кардани обуна"><svg viewBox="0 0 24 24" style="width:32px;height:32px;fill:#fff"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+    <button class="nav-item" data-t="pay"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg>Пардохтҳо</button>
+    <button class="nav-item" data-t="cfg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Танзимот</button>
 </nav>
 <div id="iv"><img alt="Чек"></div>
 <div class="modal-overlay" id="addModal">
@@ -207,7 +242,7 @@ function badge(){const b=document.querySelector('#bottomNav [data-t=pay]');if(!b
 function render(){badge();
     if(shown!==tab){
         M.innerHTML=SH[tab]();
-        shown=tab;
+        shown=tab;M.classList.remove('go');void M.offsetWidth;M.classList.add('go');clearTimeout(window._gt);window._gt=setTimeout(()=>M.classList.remove('go'),800);
         document.querySelectorAll('#bottomNav .nav-item').forEach(b=>{
             if(b.dataset.t === tab) b.classList.add('active');
             else b.classList.remove('active');
@@ -352,6 +387,8 @@ auth.onAuthStateChanged(u=>{
  db.collection('errs').orderBy('t','desc').limit(50).onSnapshot(q=>{errs=q.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
  setInterval(()=>{if(tab==='ov'||tab==='users')render()},60000)
 });
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('.btn,.chips button,.nav-item,.wb');if(!t||t.disabled)return;try{if(localStorage.getItem('hp')!=='0'&&navigator.vibrate)navigator.vibrate(6)}catch(x){}
+ const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,o=document.createElement('span');o.className='rpl';o.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;t.appendChild(o);setTimeout(()=>o.remove(),650)},{passive:true});
 </script>
 <script>(function(){
 /* Тугмаи «Назад»: тасвир/равзанаро мепӯшад → ба «Асосӣ» бармегардад → ба барнома мебарад */
