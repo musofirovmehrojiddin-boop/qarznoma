@@ -1,4 +1,4 @@
-const C='qarz-v7';
+const C='qarz-v8';
 const FB='https://www.gstatic.com/firebasejs/10.12.2/';
 const CDN=[FB+'firebase-app-compat.js',FB+'firebase-auth-compat.js',FB+'firebase-firestore-compat.js',FB+'firebase-messaging-compat.js',
   'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js','https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'];

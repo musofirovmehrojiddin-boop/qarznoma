@@ -87,6 +87,10 @@ if (app.latest && app.latest !== latestSent) {
   latestSent = app.latest;
 }
 
+// 6) Огоҳии санҷишӣ аз админ-панел
+let testSent = state.testSent;
+if (app.testPush && app.testPush > (testSent || 0)) { add(ADMIN, '🔔 Санҷиши огоҳӣ', 'Огоҳиҳо ба телефони шумо мерасанд ✅'); testSent = now; }
+
 // Фиристодан
 let sent = 0, dead = 0;
 if (bcast.length) {
@@ -127,5 +131,5 @@ for (const [email, msgs] of Object.entries(byEmail)) {
     if (bad.length) { dead += bad.length; await us.ref.update({ tok: FieldValue.arrayRemove(...bad) }); tok.splice(0, tok.length, ...tok.filter(x => !bad.includes(x))); if (!tok.length) break; }
   }
 }
-if (!DRY) await stateRef.set({ last: now, dueDay: dueDay || null, ran: now, noticeSent: noticeSent ?? null, latestSent: latestSent ?? null }, { merge: true });
+if (!DRY) await stateRef.set({ last: now, dueDay: dueDay || null, ran: now, noticeSent: noticeSent ?? null, latestSent: latestSent ?? null, testSent: testSent ?? null, tokUsers: (await db.collection('users').get()).docs.filter(u => (u.data().tok || []).length).length }, { merge: true });
 console.log(`Огоҳиҳо: ${out.length}, фиристода: ${sent}, токени кӯҳна: ${dead}`);

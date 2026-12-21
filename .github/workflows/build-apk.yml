@@ -42,6 +42,7 @@ jobs:
       - name: Permissions (camera for QR)
         run: |
           M=android/app/src/main/AndroidManifest.xml
+          grep -q "POST_NOTIFICATIONS" $M || sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' $M
           grep -q "android.permission.CAMERA" $M || sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application#' $M
           cat $M
 
