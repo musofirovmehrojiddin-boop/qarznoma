@@ -15,7 +15,7 @@ service cloud.firestore {
     function answerDebt() { return only(['status']) && resource.data.status == 'pending' && resource.data.createdByEmail != me() && (request.resource.data.status == 'rejected' || (request.resource.data.status == 'confirmed' && canGive())) && request.resource.data.paid == resource.data.paid && newPay() == oldPay(); }
     function proposePay() { return only(['pendingPay']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() == null && newPay() != null && newPay().by == me() && newPay().a > 0 && newPay().a <= resource.data.amount - resource.data.paid && request.resource.data.paid == resource.data.paid; }
     function acceptPay() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() != null && oldPay().by != me() && newPay() == null && request.resource.data.paid == resource.data.paid + oldPay().a && request.resource.data.paid <= resource.data.amount; }
-    // Қарздиҳанда пардохтро худаш бевосита сабт мекунад (қисман ё пурра, ё қарзро мебахшад)
+    // (аз v3.1 истифода намешавад: ҳар пардохт — ҳатто аз қарздиҳанда — тасдиқи тарафи дигарро талаб мекунад)
     function lenderPay() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && resource.data.lenderEmail == me() && request.resource.data.paid > resource.data.paid && request.resource.data.paid <= resource.data.amount && newPay() == null; }
     function dropPay() { return only(['pendingPay']) && oldPay() != null && newPay() == null && request.resource.data.paid == resource.data.paid && request.resource.data.status == resource.data.status; }
     // Қарзи пардохтшударо ҳар тараф танҳо аз рӯйхати худ пинҳон мекунад
@@ -81,7 +81,7 @@ service cloud.firestore {
     match /debts/{id} {
       allow read: if signed() && me() in resource.data.emails;
       allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && canGive() && request.resource.data.paid == 0 && request.resource.data.amount > 0;
-      allow update: if signed() && me() in resource.data.emails && base() && logOk() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt() || lenderPay());
+      allow update: if signed() && me() in resource.data.emails && base() && logOk() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt());
       allow delete: if signed() && me() in resource.data.emails && canDelete();
     }
 
