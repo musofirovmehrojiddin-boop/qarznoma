@@ -32,7 +32,7 @@ service cloud.firestore {
     // Админ қарзҳоро НАМЕБИНАД (на маблағ, на номҳо)
     match /debts/{id} {
       allow read: if signed() && me() in resource.data.emails;
-      allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && request.resource.data.paid == 0 && request.resource.data.amount > 0;
+      allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && request.resource.data.paid == 0 && request.resource.data.amount > 0;
       allow update: if signed() && me() in resource.data.emails && base() && (answerDebt() || proposePay() || acceptPay() || dropPay());
       allow delete: if signed() && me() in resource.data.emails && canDelete();
     }
