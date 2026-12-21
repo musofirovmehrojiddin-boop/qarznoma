@@ -106,7 +106,7 @@ service cloud.firestore {
 
     // Нусхаи охирин ва эълон барои ҳама корбарон
     match /config/{id} {
-      allow read: if signed();
+      allow read: if id == 'app' || signed();
       allow write: if admin();
     }
   }
