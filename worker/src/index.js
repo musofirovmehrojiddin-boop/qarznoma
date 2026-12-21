@@ -150,6 +150,25 @@ async function onReq(t, env, me, id) {
   return { sent: await push(t, env, to, title, body) };
 }
 
+// ---- ёдоварӣ: қарздиҳанда ба қарзгиранда огоҳӣ мефиристад (на зиёда аз 1 бор дар соат барои ҳар қарз) ----
+const REM_GAP = 3600e3;
+async function onRemind(t, env, me, id) {
+  const r = await fetch(`${FS}/debts/${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return { skip: 'no doc' };
+  const raw = await r.json(), d = obj(raw.fields), now = Date.now();
+  if (d.lenderEmail !== me || !d.borrowerEmail) return { skip: 'not lender' };
+  if (d.status !== 'confirmed' || rest(d) <= 0) return { skip: 'closed' };
+  if (now - (d.rm || 0) < REM_GAP) return { wait: Math.ceil((REM_GAP - (now - d.rm)) / 60e3) };
+  const name = `projects/${PROJECT}/databases/(default)/documents/debts/${id}`;
+  const w = await fetch(`${FS.replace(/\/documents$/, '')}/documents:commit`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ writes: [{ update: { name, fields: { rm: { integerValue: String(now) } } }, updateMask: { fieldPaths: ['rm'] }, currentDocument: { updateTime: raw.updateTime } }] }),
+  });
+  if (!w.ok) return { skip: 'race' };
+  const due = d.due ? ` Мӯҳлат: ${String(d.due).split('-').reverse().join('.')}.` : '';
+  return { sent: await push(t, env, d.borrowerEmail, 'Ёдоварӣ дар бораи қарз 🔔', `${d.lenderName || me}: шумо ${fmt(rest(d))} сом. қарздоред.${due}`, 'remind') };
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -157,10 +176,10 @@ export default {
     let me;
     try { me = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
     try {
-      const b = await req.json(), id = String(b.d || b.r || '');
+      const b = await req.json(), id = String(b.d || b.r || b.m || '');
       if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return res({ error: 'id' }, 400);
       const t = await access(env);
-      return res(b.d ? await onDebt(t, env, me, id) : await onReq(t, env, me, id));
+      return res(b.m ? await onRemind(t, env, me, id) : b.d ? await onDebt(t, env, me, id) : await onReq(t, env, me, id));
     } catch (e) { return res({ error: String(e.message || e).slice(0, 200) }, 500); }
   },
 };

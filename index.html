@@ -80,7 +80,7 @@ nav .fb:active span{transform:translateY(3px);box-shadow:none}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cg span{font-size:12px;color:var(--mu);padding:4px 0}
 .dy{position:relative;height:38px;border-radius:12px;font-size:14px;color:var(--tx)}.dy:disabled{color:var(--mu);opacity:.8}.dy.tdy{background:var(--bl);color:#fff;font-weight:800}
 .dy u{position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--y)}.dy u.l{background:var(--r)}
-.mn{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:15px;margin-top:10px;text-align:left;font-weight:600}.mn span{font-size:20px}.mn em{margin-left:auto;color:var(--mu);font-style:normal;font-size:20px}
+.mn{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:15px;margin-top:10px;text-align:left;font-weight:600}.mn span{font-size:20px}.mn em{margin-left:auto;color:var(--mu);font-style:normal;font-size:20px}.mn small+em{margin-left:6px}
 #lk{display:none;position:fixed;inset:0;z-index:30;background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg3));align-items:center;justify-content:center;text-align:center;padding:24px}#lk.on{display:flex}
 .lkc{width:100%;max-width:340px;margin:0 auto}.lkc .lg{width:72px;border-radius:20px;margin-bottom:14px}.lkc h2{font-size:21px}.lkc p{color:var(--r);min-height:22px;margin:6px 0 16px;font-size:14px}
 .pd{display:flex;gap:14px;justify-content:center;margin-bottom:22px}.pd i{width:16px;height:16px;border-radius:50%;border:2px solid var(--dotb)}.pd i.f{background:var(--tx);border-color:var(--tx)}
@@ -92,6 +92,7 @@ nav .fb:active span{transform:translateY(3px);box-shadow:none}
 #qs{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;color:#fff}#qs video{width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:28px;border:3px solid var(--y)}#qs p{color:#ddd}#qs button{background:#fff;color:#1E2A4A;font-weight:800;border-radius:99px;padding:14px 26px}
 .dg{color:var(--r)!important}
 html.tt,html.tt *{transition:background-color .35s,color .35s,border-color .35s!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .it,.mn,.stats,.req,.srch,.clk{box-shadow:var(--elev)}
 [data-theme=light] .hero{background:linear-gradient(135deg,#4F6BFF,#8A5CF6);border-color:transparent;color:#fff;box-shadow:0 12px 28px rgba(79,107,255,.32)}
 [data-theme=light] .hero .two span,[data-theme=light] .hero small{color:rgba(255,255,255,.82)}
@@ -112,7 +113,7 @@ nav.go button[aria-current=true]::before{animation:pillin .35s cubic-bezier(.2,1
 @keyframes sheetup{from{transform:translateY(45%);opacity:.3}}
 .sh::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:var(--mu);opacity:.35;margin:-8px auto 14px}
 .scrim.on{animation:sfade .22s}@keyframes sfade{from{opacity:0}}
-.seg.s3{grid-template-columns:repeat(3,1fr)}
+.seg.s3{grid-template-columns:repeat(3,1fr)}.seg.s4{grid-template-columns:repeat(4,1fr)}.seg.s4 button{padding-left:2px;padding-right:2px}
 .seg [aria-pressed=true]:not(.l):not(.b){background:var(--bl);color:#fff}
 .sw{display:flex;gap:14px;flex-wrap:wrap;padding:4px 0 8px}
 .sw button{width:44px;height:44px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-size:20px;font-weight:800;transition:box-shadow .2s}
@@ -331,7 +332,7 @@ trNode(document.body);
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='2.8',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='2.9',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -494,7 +495,7 @@ const debts=()=>`<h2 class="sec">Қарзҳо</h2><input class="srch" id="q" pla
 const alerts=()=>{const tx=d=>mine(d)==='lent'?L(`${esc(oth(d))} ба шумо ${fmt(rest(d))} сом. қарздор аст`,`${esc(oth(d))} должен вам ${fmt(rest(d))} сом.`):L(`Шумо ба ${esc(oth(d))} ${fmt(rest(d))} сом. қарздоред`,`Вы должны ${esc(oth(d))} ${fmt(rest(d))} сом.`);
  return `<h2 class="sec">Огоҳиҳо</h2>${S.inc.map(reqH).join('')}${S.incPay.map(payReqH).join('')}${S.late.map(d=>`<div class="al">⚠️ ${tx(d)} · мӯҳлат гузашт (${dfmt(d.due)})</div>`).join('')}${S.soon.map(d=>`<div class="al">⏰ ${tx(d)} · ${L('то','до')} ${dfmt(d.due)}</div>`).join('')}${S.nb?'':'<div class="empty">Огоҳии нав нест</div>'}`};
 const row=(i,l,a)=>`<button class="mn" data-a="${a}"><span>${i}</span>${l}<em>›</em></button>`;
-const profile=()=>`<div class="head">${avH()}<div class="t"><b>${esc(P.name||ME)}</b><small style="color:var(--mu)">${esc(ME)}</small></div></div><section class="card hero"><h3>${prem()?'Premium фаъол':'Нусхаи ройгон'}</h3><div class="net" style="font-size:26px">${prem()?'то '+dfmt(iso(P.premiumUntil)):Math.min(S.used,free())+' / '+free()+' қарзи ройгон'}</div><small>${prem()?'Қарзҳои бешумор сабт мекунед':'Бо обуна қарзҳои бешумор сабт мекунед'}</small></section>${row('💎','Обуна шудан','sub')}${row('🎨','Намуди зоҳирӣ','look')}${row('🖼️','Акси корт','cardimg')}${row('🔒','Қулфи барнома','lock')}${row('📱','QR-коди ман','qr')}${row('🔔','Огоҳиҳо','push')}${row('🌐',L('Забон · Язык','Язык · Забон'),'lang')}${row('🌦️',L('Обу ҳаво','Погода'),'wx')}${row('💱',L('Қурби асъор','Курс валют'),'fx')}${row('📤',L('Ҳисоботи қарзҳо','Отчёт по долгам'),'report')}${row('ℹ️','Дар бораи барнома','about')}${ME===ADMIN?row('🛠️','Админ-панел','admin'):''}${row('🚪','Баромадан','out')}<button class="mn dg" data-a="delacc"><span>🗑</span>Нест кардани ҳисоб<em>›</em></button>`;
+const profile=()=>`<div class="head">${avH()}<div class="t"><b>${esc(P.name||ME)}</b><small style="color:var(--mu)">${esc(ME)}</small></div></div><section class="card hero"><h3>${prem()?'Premium фаъол':'Нусхаи ройгон'}</h3><div class="net" style="font-size:26px">${prem()?'то '+dfmt(iso(P.premiumUntil)):Math.min(S.used,free())+' / '+free()+' қарзи ройгон'}</div><small>${prem()?'Қарзҳои бешумор сабт мекунед':'Бо обуна қарзҳои бешумор сабт мекунед'}</small></section>${row('💎','Обуна шудан','sub')}${row('🎨','Намуди зоҳирӣ','look')}${row('🖼️','Акси корт','cardimg')}${row('🔒','Қулфи барнома','lock')}${row('📱','QR-коди ман','qr')}${row('🔔','Огоҳиҳо','push')}${row('🌐',L('Забон · Язык','Язык · Забон'),'lang')}${row('🌦️',L('Обу ҳаво','Погода'),'wx')}${row('🌨️',L('Барф, борон ва туман','Снег, дождь и туман')+` <small style="color:var(--mu);margin-left:auto">${_g('wxfx')==='0'?L('Хомӯш','Выкл.'):L('Фаъол','Вкл.')}</small>`,'wfxt')}${row('💱',L('Қурби асъор','Курс валют'),'fx')}${row('📤',L('Ҳисоботи қарзҳо','Отчёт по долгам'),'report')}${row('ℹ️','Дар бораи барнома','about')}${ME===ADMIN?row('🛠️','Админ-панел','admin'):''}${row('🚪','Баромадан','out')}<button class="mn dg" data-a="delacc"><span>🗑</span>Нест кардани ҳисоб<em>›</em></button>`;
 const vnum=s=>String(s||'0').split('.').map(x=>parseInt(x)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<4;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const banner=()=>{let h=online()?'':'<div class="off">📡 Интернет нест. Маълумоти охирин нишон дода мешавад; сабт ва тасдиқ баъди пайвастшавӣ.</div>';const nv=[AC.latest,srvVer].filter(x=>x&&newer(x,VER)).sort((a,b)=>newer(a,b)?-1:1)[0];if(nv)h+=`<div class="upd"><div><b>Нусхаи нав ${esc(nv)} омад</b><small>Барои навсозӣ тугмаро пахш кунед</small></div><button data-a="upd">Нав кардан</button></div>`;
@@ -582,9 +583,19 @@ async function save(){const nm=$('n').value.trim(),em=$('e').value.trim().toLowe
  sheetOpen(`<h2>Дархост фиристода шуд ✅</h2><p style="color:var(--mu)">Тарафи дигар баъди воридшавӣ бо Google дархостро мебинад ва тасдиқ мекунад. Ба ӯ пайванд фиристед:</p><button class="b3 p" data-a="sharelast">Фиристодани даъват</button><button class="b3 s" data-a="close">Баъдтар</button>`)}
 function detail(id){const d=D.find(x=>x.id===id);if(!d)return;const r=rest(d),t=mine(d),pc=Math.min(100,(d.paid||0)/d.amount*100),pp=d.pendingPay;
  const payUI=!(d.status==='confirmed'&&r)?'':pp?(pp.by===ME?`<div class="al">Пардохти ${fmt(pp.a)} сом. — интизори тасдиқи тарафи дигар</div><button class="b3 s" data-pa="rej" data-id="${id}">Бекор кардани дархост</button>`:`<div class="al">Тарафи дигар ${fmt(pp.a)} сом. пардохтро хабар дод</div><div class="acts"><button class="ok" data-pa="acc" data-id="${id}">Тасдиқ</button><button class="no" data-pa="rej" data-id="${id}">Рад</button></div>`):t==='lent'?`<label for="pp">Чанд сомонӣ баргардонид?</label><input id="pp" type="number" inputmode="decimal" placeholder="Масалан 50"><button class="b3 p" data-recv="${id}">💵 Пардохт гирифтам</button><small style="color:var(--mu)">Дарҳол сабт мешавад ва ба қарзгиранда хабар меравад</small>`:`<label for="pp">Чанд сомонӣ баргардондед?</label><input id="pp" type="number" inputmode="decimal" placeholder="Масалан 50"><button class="b3 p" data-pay="${id}">💳 Хабари пардохт</button><small style="color:var(--mu)">Пардохт баъди тасдиқи қарздиҳанда ҳисоб мешавад</small>`;
- sheetOpen(`<h2>${esc(oth(d))}</h2><small style="color:var(--mu)">${t==='lent'?'Ба ӯ додаам':'Аз ӯ гирифтаам'} · ${fmt(d.amount)} сом. · ${dfmt(iso(d.createdAt))}</small><div class="big" style="color:var(--${t==='lent'?'g':'r'})">${fmt(r)} сом.</div><div class="bar" style="--c:var(--${t==='lent'?'g':'r'})"><i style="width:${pc}%"></i></div><small style="color:var(--mu)">${d.status==='rejected'?'Тарафи дигар рад кард':d.status==='pending'?'Интизори тасдиқ':r?'боқӣ мондааст':'пурра пардохт шудааст'}</small>${d.note?`<div class="row"><span>Эзоҳ</span><b>${esc(d.note)}</b></div>`:''}${d.due?`<div class="row"><span>Мӯҳлат</span><b>${dfmt(d.due)}</b></div>`:''}${payUI}<div class="hist"><h3>📜 Таърих</h3>${evs(d).slice().reverse().map(x=>evH(d,x)).join('')}</div>${t==='lent'&&d.status==='confirmed'&&r?`<button class="b3 s" data-rm="${id}">Хотиррасонӣ</button><button class="b3 s" data-settle="${id}">✅ Қарз пурра баргардонида шуд (0 кардан)</button>`:''}${d.status==='pending'&&d.createdByEmail===ME?`<button class="b3 s" data-del="${id}">Бекор кардани дархост</button>`:''}${(d.status==='confirmed'&&r===0)||d.status==='rejected'?`<button class="b3 s dg" data-del="${id}">🗑 Нест кардан</button>`:''}<button class="b3 s" data-a="close">Бастан</button>`)}
+ sheetOpen(`<h2>${esc(oth(d))}</h2><small style="color:var(--mu)">${t==='lent'?'Ба ӯ додаам':'Аз ӯ гирифтаам'} · ${fmt(d.amount)} сом. · ${dfmt(iso(d.createdAt))}</small><div class="big" style="color:var(--${t==='lent'?'g':'r'})">${fmt(r)} сом.</div><div class="bar" style="--c:var(--${t==='lent'?'g':'r'})"><i style="width:${pc}%"></i></div><small style="color:var(--mu)">${d.status==='rejected'?'Тарафи дигар рад кард':d.status==='pending'?'Интизори тасдиқ':r?'боқӣ мондааст':'пурра пардохт шудааст'}</small>${d.note?`<div class="row"><span>Эзоҳ</span><b>${esc(d.note)}</b></div>`:''}${d.due?`<div class="row"><span>Мӯҳлат</span><b>${dfmt(d.due)}</b></div>`:''}${payUI}<div class="hist"><h3>📜 Таърих</h3>${evs(d).slice().reverse().map(x=>evH(d,x)).join('')}</div>${t==='lent'&&d.status==='confirmed'&&r?`<button class="b3 s" data-rm="${id}">🔔 Хотиррасонӣ</button><button class="b3 s" data-settle="${id}">✅ Қарз пурра баргардонида шуд (0 кардан)</button>`:''}${d.status==='pending'&&d.createdByEmail===ME?`<button class="b3 s" data-del="${id}">Бекор кардани дархост</button>`:''}${(d.status==='confirmed'&&r===0)||d.status==='rejected'?`<button class="b3 s dg" data-del="${id}">🗑 Нест кардан</button>`:''}<button class="b3 s" data-a="close">Бастан</button>`)}
 const remText=d=>L(`Салом ${d.borrowerName}! Ёдоварӣ: шумо ба ман ${fmt(rest(d))} сом. қарздоред${d.due?' (то '+dfmt(d.due)+')':''}. — ${AN()}`,`Привет, ${d.borrowerName}! Напоминание: вы должны мне ${fmt(rest(d))} сом.${d.due?' (до '+dfmt(d.due)+')':''}. — ${AN()}`);
-function remindSheet(){const l=S.act.filter(d=>mine(d)==='lent');sheetOpen(`<h2>Хотиррасонӣ</h2>${l.length?l.map(d=>`<div class="row"><span>${esc(d.borrowerName)}<br><small>${fmt(rest(d))} сом.</small></span><button class="pill" data-rm="${d.id}">Фиристодан</button></div>`).join(''):'<p class="empty">Ҳоло қарздор нест</p>'}<button class="b3 s" data-a="close">Бастан</button>`)}
+/* ёдоварӣ тавассути худи барнома: Worker ба телефони қарзгиранда огоҳӣ мефиристад */
+async function remindPush(id){const d=D.find(x=>x.id===id),u=auth.currentUser;if(!d||!u||needNet())return;
+ toast(L('Ёдоварӣ фиристода мешавад…','Отправляем напоминание…'));
+ const alt=m=>sheetOpen(`<h2>🔔 ${L('Хотиррасонӣ','Напоминание')}</h2><p style="color:var(--mu);line-height:1.55">${m}</p><button class="b3" data-rms="${id}">📤 ${L('Тавассути Telegram ва ғ. фиристодан','Отправить через Telegram и др.')}</button><button class="b3 s" data-a="close">${L('Бастан','Закрыть')}</button>`);
+ try{const r=await fetch(PUSH,{method:'POST',headers:{Authorization:'Bearer '+await u.getIdToken(),'Content-Type':'application/json'},body:JSON.stringify({m:id})}),j=await r.json();
+  if(j.sent>0){buzz(12);toast(L(`✅ Ёдоварӣ ба ${d.borrowerName} фиристода шуд`,`✅ Напоминание отправлено: ${d.borrowerName}`))}
+  else if(j.wait)toast(L(`Ёдоварӣ аллакай фиристода шуд. Баъд аз ${j.wait} дақ. дубора кӯшиш кунед`,`Напоминание уже отправлено. Повторить можно через ${j.wait} мин.`));
+  else if(j.sent===0)alt(L(`${esc(d.borrowerName)} огоҳиҳоро дар барнома фаъол накардааст, бинобар ин огоҳӣ ба ӯ намерасад. Ёдовариро ҳамчун паём фиристед.`,`${esc(d.borrowerName)} не включил(а) уведомления в приложении, поэтому напоминание не дойдёт. Отправьте его сообщением.`));
+  else throw 0}
+ catch(e){alt(L('Ёдовариро фиристода нашуд. Онро ҳамчун паём фиристед.','Не удалось отправить напоминание. Отправьте его сообщением.'))}}
+function remindSheet(){const l=S.act.filter(d=>mine(d)==='lent');sheetOpen(`<h2>Хотиррасонӣ</h2>${l.length?l.map(d=>`<div class="row"><span>${esc(d.borrowerName)}<br><small>${fmt(rest(d))} сом.</small></span><span style="display:flex;gap:6px"><button class="pill" data-rm="${d.id}">🔔 Фиристодан</button><button class="pill" data-rms="${d.id}" aria-label="Мубодила" title="Мубодила">📤</button></span></div>`).join(''):'<p class="empty">Ҳоло қарздор нест</p>'}<button class="b3 s" data-a="close">Бастан</button>`)}
 async function myReq(){try{const q=await db.collection('payreq').where('uid','==',auth.currentUser.uid).get();RQ=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.at-a.at)[0]||null}catch(e){RQ=null}}
 function shrinkImg(f,mx){return new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=u})}
 async function sendReq(){if(needNet())return;const pl=PLANS[[1,3,12].indexOf(PL)];
@@ -637,8 +648,15 @@ function lockSheet(){const on=!!LS.get('lk_h');sheetOpen(`<h2>Қулфи бар�
 
 /* ---- намуд: рӯшан/торик, ранг, эффектҳо ---- */
 const buzz=ms=>{if(_g('hp')!=='0'&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}};
-function setTheme(m){_s('th',m);applyTheme(true);lookSheet();if(ME)draw()}
-function toggleTheme(){_s('th',isLight()?'dark':'light');applyTheme(true);buzz(12);draw()}
+/* ивази мавзӯъ: доира аз ҷои пахш васеъ мешавад (View Transitions); дар браузерҳои кӯҳна — гузариши нарми рангҳо */
+let LPT=null;document.addEventListener('pointerdown',e=>{LPT={x:e.clientX,y:e.clientY,t:Date.now()}},true);
+function themeSwap(fn){const d=document,was=isLight(),rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!d.startViewTransition||rm||d.hidden){fn(true);return}
+ const p=LPT&&Date.now()-LPT.t<1500?LPT:{x:innerWidth/2,y:innerHeight/2},R=Math.hypot(Math.max(p.x,innerWidth-p.x),Math.max(p.y,innerHeight-p.y));
+ let ch=true;const v=d.startViewTransition(()=>{fn(false);ch=isLight()!==was});
+ v.ready.then(()=>{if(ch)d.documentElement.animate({clipPath:[`circle(0px at ${p.x}px ${p.y}px)`,`circle(${R}px at ${p.x}px ${p.y}px)`]},{duration:550,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{})}
+function setTheme(m){themeSwap(an=>{_s('th',m);applyTheme(an);lookSheet();if(ME)draw()})}
+function toggleTheme(){buzz(12);themeSwap(an=>{_s('th',isLight()?'dark':'light');applyTheme(an);draw()})}
 function setAccent(k){_s('ac',k);applyTheme();lookSheet();if(ME)draw()}
 function lookSheet(){const m=thMode(),ac=_g('ac')||'blue',hp=_g('hp')!=='0';
  sheetOpen(`<h2>Намуди зоҳирӣ 🎨</h2><label>Ҳолат</label><div class="seg s3">${[['light','☀️ Рӯшан'],['dark','🌙 Торик'],['auto','🌓 Худкор']].map(x=>`<button data-th="${x[0]}" aria-pressed="${m===x[0]}">${x[1]}</button>`).join('')}</div><label>Ранги асосӣ</label><div class="sw">${Object.keys(ACC).map(k=>`<button data-ac="${k}" style="--c:${ACC[k][0]}" aria-label="${ACC[k][2]}" aria-pressed="${ac===k}"></button>`).join('')}</div><label>Ларзиш ҳангоми пахш</label><div class="seg"><button data-hp="1" aria-pressed="${hp}">${L('Фаъол','Вкл.')}</button><button data-hp="0" aria-pressed="${!hp}">${L('Хомӯш','Выкл.')}</button></div><button class="b3 s" data-a="close">Бастан</button>`)}
@@ -692,7 +710,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(s.settle){if(needNet())return;const d=D.find(x=>x.id===s.settle);if(!d||mine(d)!=='lent')return;const r=rest(d);
    if(!confirm(oth(d)+' — '+fmt(r)+' сом. Қарз пурра баргардонида шуд ё мебахшед? Боқимонда 0 мешавад.'))return;
    await col(d.id).update({paid:d.amount,pendingPay:null,payments:FV.arrayUnion({a:r,t:Date.now(),by:ME,s:1}),log:LG('settle',r),u:Date.now(),ev:'settled',evBy:ME});sheetClose();toast('Қарз баста шуд ✅')}
-  else if(s.rm){share(remText(D.find(x=>x.id===s.rm)))}
+  else if(s.rm){remindPush(s.rm)}else if(s.rms){const d=D.find(x=>x.id===s.rms);if(d)share(remText(d))}
   else if(s.del){if(needNet())return;const d=D.find(x=>x.id===s.del);if(!d)return;if(d.status==='confirmed'&&!confirm('Ин қарз аз рӯйхати шумо нест мешавад. Дар рӯйхати тарафи дигар мемонад. Идома медиҳед?'))return;await removeDebt(d);sheetClose();toast('Нест шуд')}
   else if(b.classList.contains('it')||b.classList.contains('evb'))detail(s.id);
  }catch(err){toast('Хато: '+err.message);if(err.code!=='permission-denied')logErr('click '+(s.a||b.id||Object.keys(s)[0]||'')+': '+err.message,err.stack)}});
@@ -725,7 +743,7 @@ function wmo(c,day){
  if(c===0)return[day===0?'🌙':'☀️',L('Соф','Ясно'),''];
  if(c<=2)return[day===0?'☁️':'🌤️',L('Қисман абрнок','Переменная облачность'),''];
  if(c===3)return['☁️',L('Абрнок','Пасмурно'),''];
- if(c===45||c===48)return['🌫️',L('Туман','Туман'),''];
+ if(c===45||c===48)return['🌫️',L('Туман','Туман'),'fog'];
  if(c>=51&&c<=57)return['🌦️',L('Борони майда','Морось'),'drizzle'];
  if((c>=61&&c<=67)||(c>=80&&c<=82))return['🌧️',c===65||c===67||c===82?L('Борони сахт','Сильный дождь'):L('Борон','Дождь'),c===65||c===67||c===82?'storm0':'rain'];
  if((c>=71&&c<=77)||c===85||c===86)return['🌨️',c===75||c===86?L('Барфи сахт','Сильный снег'):L('Барф','Снег'),c===75||c===86?'snowh':'snow'];
@@ -768,7 +786,7 @@ function wxSheet(){const w=wxNow(),c=wxCity(),on=_g('wxfx')!=='0';let h=`<h2 id=
  else h+=loadP();
  h+=`<label>${L('Шаҳр','Город')}</label><div class="plg c3">${CITIES.map(x=>`<button data-wc="${x[0]}" aria-pressed="${c===x[0]}">${L(x[1],x[2])}</button>`).join('')}<button data-wc="gps" aria-pressed="${c==='gps'}">📍 ${L('Ҷойи ман','Моё место')}</button></div>`;
  h+=`<label>${L('Барф ва борон дар экран','Снег и дождь на экране')}</label><div class="seg"><button data-wfx="1" aria-pressed="${on}">${L('Фаъол','Вкл.')}</button><button data-wfx="0" aria-pressed="${!on}">${L('Хомӯш','Выкл.')}</button></div>`;
- h+=`<label>${L('Пешнамоиш (8 сония)','Предпросмотр (8 секунд)')}</label><div class="seg s3"><button data-pv="snowh">❄️ ${L('Барф','Снег')}</button><button data-pv="rain">🌧️ ${L('Борон','Дождь')}</button><button data-pv="storm">⛈️ ${L('Раъд','Гроза')}</button></div>${closeB()}`;
+ h+=`<label>${L('Пешнамоиш (8 сония)','Предпросмотр (8 секунд)')}</label><div class="seg s4"><button data-pv="snowh">❄️ ${L('Барф','Снег')}</button><button data-pv="rain">🌧️ ${L('Борон','Дождь')}</button><button data-pv="storm">⛈️ ${L('Раъд','Гроза')}</button><button data-pv="fog">🌫️ ${L('Туман','Туман')}</button></div>${closeB()}`;
  sheetOpen(h);if(!w)wxLoad(true)}
 function setCity(id){if(id!=='gps'){_s('wxc',id);wxSheet();wxLoad(true);if(ME)draw();return}
  if(!navigator.geolocation){toast(L('Ҷойгиршавӣ дастрас нест','Геолокация недоступна'));return}
@@ -810,11 +828,15 @@ function wxFx(){const k=fxKind();if(k===FX.k)return;FX.k=k;
 function fxSize(){const d=Math.min(2,window.devicePixelRatio||1);FX.w=innerWidth;FX.h=innerHeight;FX.c.width=Math.round(FX.w*d);FX.c.height=Math.round(FX.h*d);FX.x.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',()=>{if(FX.c){fxSize();fxSeed()}});
 const isSnow=k=>/^snow/.test(k);
-function fxSeed(){const k=FX.k,a=FX.w*FX.h,s=isSnow(k);const n=Math.min(s?170:230,Math.round(a/(s?(k==='snowh'?4200:8500):(k==='drizzle'?16000:k==='rain'?7000:4200))));FX.p=Array.from({length:n},()=>fxP(s,1))}
+const isFog=k=>k==='fog';
+function fxSeed(){if(isFog(FX.k)){const m=Math.max(FX.w,FX.h);FX.p=Array.from({length:7},()=>({x:Math.random()*FX.w,y:FX.h*(.1+Math.random()*.9),r:m*(.3+Math.random()*.3),v:(.15+Math.random()*.3)*(Math.random()<.5?-1:1),o:.55+Math.random()*.45}));return}
+ const k=FX.k,a=FX.w*FX.h,s=isSnow(k);const n=Math.min(s?170:230,Math.round(a/(s?(k==='snowh'?4200:8500):(k==='drizzle'?16000:k==='rain'?7000:4200))));FX.p=Array.from({length:n},()=>fxP(s,1))}
 function fxP(s,any){return s?{x:Math.random()*FX.w,y:any?Math.random()*FX.h:-6,r:1+Math.random()*2.8,v:.35+Math.random()*.8,ph:Math.random()*6.28,o:.45+Math.random()*.5}
  :{x:Math.random()*(FX.w+120)-20,y:any?Math.random()*FX.h:-20-Math.random()*80,l:10+Math.random()*16,v:9+Math.random()*7,o:.22+Math.random()*.35}}
 function fxLoop(t){FX.raf=0;if(!FX.c)return;const dt=Math.min(3,(t-FX.t)/16.7),x=FX.x,k=FX.k,lt=isLight();FX.t=t;x.clearRect(0,0,FX.w,FX.h);
- if(isSnow(k)){x.fillStyle=lt?'#8EA6D4':'#fff';for(const p of FX.p){p.y+=p.v*dt*(1+p.r/4);p.ph+=.015*dt;p.x+=Math.sin(p.ph)*.45*dt;if(p.y>FX.h+6)Object.assign(p,fxP(1,0));if(p.x<-6)p.x=FX.w+6;else if(p.x>FX.w+6)p.x=-6;x.globalAlpha=p.o;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}}
+ if(isFog(k)){const c=lt?'140,152,170':'200,208,222';for(const p of FX.p){p.x+=p.v*dt;if(p.x-p.r>FX.w)p.x=-p.r;else if(p.x+p.r<0)p.x=FX.w+p.r;
+  const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,`rgba(${c},${(lt?.2:.16)*p.o})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2)}}
+ else if(isSnow(k)){x.fillStyle=lt?'#8EA6D4':'#fff';for(const p of FX.p){p.y+=p.v*dt*(1+p.r/4);p.ph+=.015*dt;p.x+=Math.sin(p.ph)*.45*dt;if(p.y>FX.h+6)Object.assign(p,fxP(1,0));if(p.x<-6)p.x=FX.w+6;else if(p.x>FX.w+6)p.x=-6;x.globalAlpha=p.o;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}}
  else{const sl=.18;x.strokeStyle=lt?'#4A6AB0':'#C8D8FF';x.lineWidth=1.2;x.lineCap='round';
   for(const p of FX.p){p.y+=p.v*dt;p.x-=p.v*sl*dt;if(p.y>FX.h+20)Object.assign(p,fxP(0,0));x.globalAlpha=p.o;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+p.l*sl,p.y-p.l);x.stroke()}
   if(k==='storm'){if(FX.fl<.02&&Math.random()<.004*dt)FX.fl=1;if(FX.fl>=.02){x.globalAlpha=FX.fl*.28;x.fillStyle='#fff';x.fillRect(0,0,FX.w,FX.h);FX.fl*=Math.pow(.88,dt)}}}
@@ -823,6 +845,7 @@ function fxLoop(t){FX.raf=0;if(!FX.c)return;const dt=Math.min(3,(t-FX.t)/16.7),x
  FX.raf=requestAnimationFrame(fxLoop)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.a==='lang')langSheet();else if(s.lg)setLang(s.lg);else if(s.a==='wx')wxSheet();else if(s.a==='fx')fxSheet();else if(s.a==='report')report();
+ else if(s.a==='wfxt'){const on=_g('wxfx')==='0';_s('wxfx',on?'1':'0');wxFx();buzz(10);if(ME)draw();toast(on?L('Барф, борон ва туман фаъол шуд','Снег, дождь и туман включены'):L('Барф, борон ва туман хомӯш шуд','Снег, дождь и туман выключены'))}
  else if(s.wc)setCity(s.wc);else if(s.wfx){_s('wxfx',s.wfx);wxFx();wxSheet()}
  else if(s.pv){if(rmo()){toast(L('Дар телефон «кам кардани ҳаракат» фаъол аст','На телефоне включено «уменьшение движения»'));return}FX.pv=Date.now()+8000;FX.pvk=s.pv;wxFx();sheetClose()}
  else if(s.a==='cvsw'){[CVF,CVT]=[CVT,CVF];$('cvf').value=CVF;$('cvt').value=CVT;cvCalc()}});
