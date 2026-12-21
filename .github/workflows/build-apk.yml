@@ -39,6 +39,15 @@ jobs:
       - name: Firebase config (push notifications)
         run: cp android-config/google-services.json android/app/google-services.json
 
+      - name: Home screen widget
+        run: |
+          J=android/app/src/main/java/tj/qarznoma/app
+          cp android-config/widget/java/*.java $J/
+          cp -r android-config/widget/res/* android/app/src/main/res/
+          M=android/app/src/main/AndroidManifest.xml
+          grep -q "QarzWidget" $M || sed -i 's#</application>#    <receiver android:name=".QarzWidget" android:exported="false" android:label="@string/app_name"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/qarz_widget_info" /></receiver>\n    </application>#' $M
+          ls $J
+
       - name: Permissions (camera for QR)
         run: |
           M=android/app/src/main/AndroidManifest.xml

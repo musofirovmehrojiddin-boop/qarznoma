@@ -6,6 +6,8 @@ service cloud.firestore {
     function admin() { return signed() && me() == 'musofirovmehrojiddin@gmail.com'; }
     function oldPay() { return resource.data.get('pendingPay', null); }
     function newPay() { return request.resource.data.get('pendingPay', null); }
+    function oldEd() { return resource.data.get('pendingEdit', null); }
+    function newEd() { return request.resource.data.get('pendingEdit', null); }
     function base() { return request.resource.data.emails == resource.data.emails && request.resource.data.amount == resource.data.amount; }
     // Танҳо ин майдонҳо иваз шуда метавонанд (номҳо, email-ҳо, мӯҳлат ва ғ. қулфанд).
     // u / ev / evBy — вақт ва навъи амал барои push-огоҳиҳо.
@@ -17,6 +19,16 @@ service cloud.firestore {
     function acceptPay() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() != null && oldPay().by != me() && newPay() == null && request.resource.data.paid == resource.data.paid + oldPay().a && request.resource.data.paid <= resource.data.amount; }
     // (аз v3.1 истифода намешавад: ҳар пардохт — ҳатто аз қарздиҳанда — тасдиқи тарафи дигарро талаб мекунад)
     function lenderPay() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && resource.data.lenderEmail == me() && request.resource.data.paid > resource.data.paid && request.resource.data.paid <= resource.data.amount && newPay() == null; }
+    // Тағйири қарз (маблағ ё мӯҳлат): як тараф пешниҳод мекунад, тарафи дигар тасдиқ мекунад
+    function proposeEdit() { return only(['pendingEdit']) && resource.data.status == 'confirmed' && oldEd() == null && newEd() != null && newEd().by == me() && newEd().get('amount', resource.data.amount) > 0 && newEd().get('amount', resource.data.amount) >= resource.data.paid && request.resource.data.paid == resource.data.paid && newPay() == oldPay(); }
+    function dropEdit() { return only(['pendingEdit']) && oldEd() != null && newEd() == null && request.resource.data.paid == resource.data.paid && newPay() == oldPay(); }
+    function acceptEdit() {
+      return only(['pendingEdit', 'amount', 'due']) && resource.data.status == 'confirmed' && oldEd() != null && oldEd().by != me() && newEd() == null && oldPay() == null && newPay() == null
+          && request.resource.data.emails == resource.data.emails && request.resource.data.paid == resource.data.paid
+          && request.resource.data.amount == oldEd().get('amount', resource.data.amount)
+          && request.resource.data.get('due', '') == oldEd().get('due', resource.data.get('due', ''))
+          && request.resource.data.amount > 0 && request.resource.data.amount >= resource.data.paid;
+    }
     function dropPay() { return only(['pendingPay']) && oldPay() != null && newPay() == null && request.resource.data.paid == resource.data.paid && request.resource.data.status == resource.data.status; }
     // Қарзи пардохтшударо ҳар тараф танҳо аз рӯйхати худ пинҳон мекунад
     function paidOff() { return resource.data.status == 'confirmed' && resource.data.paid >= resource.data.amount; }
@@ -81,8 +93,18 @@ service cloud.firestore {
     match /debts/{id} {
       allow read: if signed() && me() in resource.data.emails;
       allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && canGive() && request.resource.data.paid == 0 && request.resource.data.amount > 0;
-      allow update: if signed() && me() in resource.data.emails && base() && logOk() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt());
+      allow update: if signed() && me() in resource.data.emails && logOk() && ((base() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt() || proposeEdit() || dropEdit())) || acceptEdit());
       allow delete: if signed() && me() in resource.data.emails && canDelete();
+    }
+
+    // Сурати расид/тилхат ба қарз: танҳо ду тарафи қарз мебинанд; ҳар кас акси худашро нест мекунад
+    match /att/{id} {
+      allow read: if signed() && me() in resource.data.emails;
+      allow create: if signed() && request.resource.data.by == me() && exists(debtPath(request.resource.data.d))
+                    && request.resource.data.emails == get(debtPath(request.resource.data.d)).data.emails
+                    && me() in request.resource.data.emails
+                    && request.resource.data.img is string && request.resource.data.img.size() < 700000;
+      allow delete: if signed() && resource.data.by == me();
     }
 
     // Дархости обуна: корбар чек мефиристад, админ тасдиқ мекунад
