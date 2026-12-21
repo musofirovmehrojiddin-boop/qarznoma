@@ -98,7 +98,7 @@ html.tt,html.tt *{transition:background-color .35s,color .35s,border-color .35s!
 [data-theme=light] .hero .two .g b{color:#8CF5C8}[data-theme=light] .hero .two .r b{color:#FFC0B5}
 [data-theme=light] .b3.s{background:#DFE8FA;color:#3F5F88}
 [data-theme=light] .seg [aria-pressed=true].b{color:#fff}
-.b3,.it,.mn,.pill,.wbtn,.acts button,.seg button,.chips button,.kp button,.ch button,.upd button,.dy{position:relative;overflow:hidden}
+.b3,.it,.mn,.pill,.wbtn,.acts button,.seg button,.chips button,.kp button,.ch button,.upd button,.dy,.wt{position:relative;overflow:hidden}
 .rpl{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
 @keyframes rp{to{transform:scale(1);opacity:0}}
 nav button svg{position:relative;z-index:1}
@@ -175,6 +175,23 @@ html,body{overscroll-behavior-y:contain}
 #uo .c{width:100%;max-width:340px}#uo img{width:84px;border-radius:22px;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}#uo h2{margin-top:16px;font-size:21px}
 #uo .pb{height:12px;border-radius:99px;background:var(--ln);overflow:hidden;margin:22px 0 10px}#uo .pb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--bl),#8A5CF6);transition:width .35s ease-out}
 #uo .n{font-size:30px;font-weight:800}#uo small{display:block;color:var(--mu);min-height:20px;margin-top:4px}
+/* обу ҳаво ва қурби асъор */
+.wr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wt{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:118px;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:14px;box-shadow:var(--elev)}
+.wt h4{font-size:12.5px;font-weight:600;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt .tp{display:flex;align-items:center;gap:8px}.wt .tp i{font-style:normal;font-size:32px;line-height:1}.wt .tp b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.wt small{display:block;color:var(--mu);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt .sk{height:14px;border-radius:7px;background:var(--chip);margin-top:6px}
+.fxl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:14px;padding:1px 0}.fxl span{color:var(--mu);font-size:13px}.fxl b{font-weight:800;font-variant-numeric:tabular-nums}
+.up{color:var(--g)}.dn{color:var(--r)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.wbig{display:flex;align-items:center;gap:14px;margin:4px 0 10px}.wbig i{font-style:normal;font-size:58px;line-height:1}.wbig b{display:block;font-size:44px;font-weight:800;line-height:1}.wbig small{color:var(--mu)}
+.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px;text-align:center}.fc div{background:var(--inp);border-radius:14px;padding:10px 2px;font-size:13px}.fc i{display:block;font-style:normal;font-size:22px;margin:4px 0}.fc span{color:var(--mu);display:block}.fc em{font-style:normal;color:var(--bl);font-size:11.5px;display:block;margin-top:2px}
+.sh select{width:100%;background:var(--inp);border:2px solid transparent;border-radius:14px;padding:12px 10px;color:var(--tx);font:inherit;font-weight:700}.sh select:focus{border-color:var(--bl);outline:0}.sh select option{background:var(--sheet);color:var(--tx)}
+.cv{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:8px}.cv button{width:44px;height:44px;border-radius:50%;background:var(--chip);font-size:18px}
+.cres{font-size:30px;font-weight:800;margin:14px 0 2px;overflow-wrap:anywhere}
+.lg2{display:grid;gap:10px;margin-top:6px}.lg2 button{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:var(--inp);font-weight:700;font-size:17px;text-align:left}.lg2 button span{font-size:28px;line-height:1}.lg2 [aria-pressed=true]{background:var(--bl);color:#fff}
+.plg.c3 button{font-size:13.5px;padding:11px 4px}
 </style><script>
 /* ---- ном ва логотипи барнома (админ иваз мекунад) ---- */
 const AN=()=>{try{return localStorage.getItem('br_n')||'Қарзнома'}catch(e){return 'Қарзнома'}},LOGO=()=>{try{return localStorage.getItem('br_l')||'logo.png'}catch(e){return 'logo.png'}};
@@ -190,18 +207,135 @@ function applyTheme(an){const m=thMode(),l=m==='light'||(m==='auto'&&MQ&&!MQ.mat
  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=l?'#F4F7FF':'#0B1240';
  const a=ACC[_g('ac')]||ACC.blue;r.style.setProperty('--bl',a[0]);r.style.setProperty('--bl2',a[1]);r.style.setProperty('--bla',a[0]+'38')}
 applyTheme();
+/* ---- забон: тоҷикӣ (асосӣ) ё русӣ ---- */
+const LANG=()=>_g('lang')==='ru'?'ru':'tg',L=(tg,ru)=>LANG()==='ru'?ru:tg;
+document.documentElement.lang=LANG();
 </script></head><body>
 <div id="app"><div class="sun"><img class="logo" data-br src="logo.png" alt=""><h1 data-brn>Қарзнома</h1><p>Қарзҳои худро осон назорат кунед</p><div class="dots"><i></i><i></i><i></i></div></div></div>
 <script>applyBrand()</script><div id="lk"></div><div class="scrim" id="sc"><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
 <script>
+/* ---- тарҷумаи русӣ: ҳар матни тоҷикии экран ҳангоми пайдо шудан ба русӣ иваз мешавад ---- */
+const TR_SUB=[
+['Қарзҳои худро осон назорат кунед','Легко контролируйте свои долги'],
+['Файл дар худи телефон кушода шудааст.','Файл открыт прямо на телефоне.'],['Лутфан сайтро бо суроғаи https:// кушоед.','Пожалуйста, откройте сайт по адресу https://.'],
+['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Душа верующего остаётся в подвешенном состоянии, пока его долг не будет погашен.'],
+['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Затягивание с возвратом долга тем, кто в состоянии его вернуть, — несправедливость.'],
+['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Кто даст отсрочку нуждающемуся должнику или простит ему долг, того Бог укроет в Своей тени.'],
+['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Возвращай долг вовремя: доверие дороже золота.'],
+['Ҳисоби равшан — дӯстии дароз.','Счёт дружбы не портит.'],
+['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Даже маленький долг — это долг: запиши его, чтобы не забыть.'],
+['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Взять в долг легко, вернуть — дело чести.'],
+['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Жить без долгов — настоящая свобода.'],
+['Барои ин амал интернет лозим аст','Для этого действия нужен интернет'],
+['Матн нусха шуд, чекро замима кунед','Текст скопирован, приложите чек'],['Матн нусха шуд','Текст скопирован'],['Нусха кунед:','Скопируйте:'],
+['Рамзро фаромӯш кардед? Баромадан','Забыли код? Выйти'],['Рамзро ворид кунед','Введите код'],['Рамз нодуруст аст','Неверный код'],['Рамзро такрор кунед','Повторите код'],['Рамзи нав','Новый код'],
+['Ҳадди ақал 4 нуқтаро пайваст кунед','Соедините минимум 4 точки'],['Рамзҳо мувофиқ набуданд','Коды не совпали'],['Қулф фаъол шуд','Блокировка включена'],['Қулф хомӯш шуд','Блокировка выключена'],
+['Хуш омадед','Добро пожаловать'],['Қарзҳои додашуда ва гирифташударо дар як ҷо назорат кунед','Выданные и полученные долги — в одном месте'],
+['Бақайдгирӣ бо Google','Войти через Google'],['Ворид шуда, шумо бо истифодаи барнома ва','Входя, вы соглашаетесь с условиями использования приложения и'],['сиёсати махфият','политикой конфиденциальности'],['розӣ мешавед',''],
+['Воридшавӣ ноком шуд:','Ошибка входа:'],['Хато:','Ошибка:'],
+['👑 Premium фаъол шуд то','👑 Premium активен до'],['👑 Обуна фаъол шуд то','👑 Подписка активна до'],['Premium · то','Premium · до'],['Premium фаъол','Premium активен'],
+['сом. — тасдиқ интизор аст','сом. — ожидает подтверждения'],[' — интизори тасдиқи тарафи дигар',' — ожидает подтверждения другой стороны'],
+['қарзро тасдиқ кард ✅','подтвердил(а) долг ✅'],['қарзро рад кард ❌','отклонил(а) долг ❌'],
+['🔔 Огоҳиҳо фаъол шуданд','🔔 Уведомления включены'],
+['Огоҳиҳо дар телефон манъ шудаанд.\n\nБарои фаъол кардан:\nТанзимот → Барномаҳо →','Уведомления запрещены на телефоне.\n\nЧтобы включить:\nНастройки → Приложения →'],
+['→ Огоҳиҳо → Фаъол\n\nБаъд ба барнома баргардед.','→ Уведомления → Включить\n\nЗатем вернитесь в приложение.'],
+['Ҳоло сабт нест','Пока нет записей'],['Нусхаи ройгон','Бесплатная версия'],['Иваз кардани намуд','Сменить тему'],
+['⚠️ Ҳадди ройгон тамом шуд — барои қабул обуна лозим','⚠️ Бесплатный лимит исчерпан — для принятия нужна подписка'],
+['мегӯяд, ки аз шумо қарз гирифтааст','говорит, что взял(а) у вас в долг'],['мегӯяд, ки ба шумо қарз додааст','говорит, что дал(а) вам в долг'],
+['· Тасдиқ мекунед?','· Подтверждаете?'],['Интизори тасдиқ…','Ожидает подтверждения…'],['Интизори тасдиқ','Ожидает подтверждения'],
+['Мӯҳлат гузашт ·','Просрочен ·'],['· мӯҳлат гузашт','· просрочен'],['Ба ман қарздор аст','Должен мне'],['Ба ман қарздоранд','Мне должны'],['Ман қарздорам','Я должен'],['· 💳 тасдиқ интизор','· 💳 ждёт подтверждения'],
+['Қарз ёфт нашуд','Долги не найдены'],['Қарзҳои фаъол','Активные долги'],['↻ пахш кунед','↻ нажмите'],['Гардонидани корт','Перевернуть карту'],
+['Ҷустуҷӯ аз рӯи ном…','Поиск по имени…'],['Пардохтшуда','Оплаченные'],['📜 Таърих','📜 История'],['🗑 Ҳамаи пардохтшударо нест кардан','🗑 Удалить все оплаченные'],
+['Огоҳии нав нест','Новых уведомлений нет'],['қарзи ройгон','бесплатных долгов'],
+['Бо обуна қарзҳои бешумор сабт мекунед','С подпиской — неограниченное число долгов'],['Қарзҳои бешумор сабт мекунед','Неограниченное число долгов'],
+['Обуна шудан','Оформить подписку'],['Намуди зоҳирӣ','Оформление'],['Акси корт','Фото карты'],['Қулфи барнома','Блокировка приложения'],['QR-коди ман','Мой QR-код'],
+['Дар бораи барнома','О приложении'],['Нест кардани ҳисоб','Удаление аккаунта'],
+['📡 Интернет нест. Маълумоти охирин нишон дода мешавад; сабт ва тасдиқ баъди пайвастшавӣ.','📡 Нет интернета. Показаны последние данные; запись и подтверждение — после подключения.'],
+['Барои навсозӣ тугмаро пахш кунед','Нажмите кнопку, чтобы обновить'],['Нав кардан','Обновить'],['🔔 Огоҳиҳо хомӯшанд','🔔 Уведомления выключены'],
+['Бе онҳо дар бораи қарзи нав ва пардохт хабар намегиред','Без них вы не узнаете о новых долгах и платежах'],['Фаъол кардан','Включить'],['📢 Эълон','📢 Объявление'],['Пӯшидан','Закрыть'],
+['Навсозии барнома','Обновление приложения'],['Тайёрӣ…','Подготовка…'],['Тоза кардани нусхаи кӯҳна…','Очистка старой версии…'],['Боргирии нусхаи нав…','Загрузка новой версии…'],['Боргирӣ:','Загрузка:'],['Насб…','Установка…'],['Тайёр ✅','Готово ✅'],
+['Интернет нест','Нет интернета'],['Нав шуд ✅','Обновлено ✅'],
+['Ҳисоб баста шудааст','Аккаунт заблокирован'],['Барои маълумот бо барномасоз тамос гиред:','Для информации свяжитесь с разработчиком:'],
+['Асосӣ','Главная'],['Хотиррасонӣ','Напомнить'],['Қарзи нав','Новый долг'],['Маҳдудияти ройгон','Бесплатный лимит'],
+['Қарзеро сабт кунед, ки шумо додаед. Қарзгиранда онро тасдиқ мекунад.','Запишите долг, который вы дали. Заёмщик его подтвердит.'],
+['📷 Скани QR-коди қарзгиранда','📷 Сканировать QR-код заёмщика'],['ё Gmail-ро дастӣ нависед','или введите Gmail вручную'],['Gmail-и қарзгиранда','Gmail заёмщика'],['Номи қарзгиранда','Имя заёмщика'],
+['Маблағ (сомонӣ)','Сумма (сомони)'],['Ихтиёрӣ','Необязательно'],['Фиристодан барои тасдиқ','Отправить на подтверждение'],
+['QR сохта нашуд: интернетро санҷед','Не удалось создать QR: проверьте интернет'],
+['Дӯстатон ҳангоми сабти қарз ин рамзро скан мекунад ва Gmail-и шумо худаш пур мешавад.','Друг сканирует этот код при записи долга, и ваш Gmail заполнится сам.'],
+['Камера дастрас нест','Камера недоступна'],['Иҷозати камера лозим аст','Нужен доступ к камере'],['QR-коди дӯстатонро ба камера нишон диҳед','Наведите камеру на QR-код друга'],
+['Ин Gmail-и худатон аст','Это ваш собственный Gmail'],['Gmail пур шуд ✅','Gmail заполнен ✅'],
+['Дар рӯйхати тарафи дигар мемонад.','У другой стороны запись сохранится.'],['Ин қарз аз рӯйхати шумо нест мешавад.','Этот долг будет удалён из вашего списка.'],['Идома медиҳед?','Продолжить?'],
+['Нест шуд','Удалено'],['Дар ин браузер дастрас нест','Недоступно в этом браузере'],['Дар ин контакт email нест, дастӣ нависед','В этом контакте нет email, введите вручную'],
+['Ном, email ва маблағро дуруст ворид кунед','Введите корректно имя, email и сумму'],['Email-и худатонро нанависед','Не вводите свой собственный email'],
+['Дархост фиристода шуд','Запрос отправлен'],['Тарафи дигар баъди воридшавӣ бо Google дархостро мебинад ва тасдиқ мекунад. Ба ӯ пайванд фиристед:','Другая сторона увидит запрос после входа через Google и подтвердит его. Отправьте ссылку:'],
+['Фиристодани даъват','Отправить приглашение'],['Баъдтар','Позже'],['Бекор кардани дархост','Отменить запрос'],['Тарафи дигар рад кард','Другая сторона отклонила'],
+['Чанд сомонӣ баргардонид?','Сколько сомони вернули?'],['Чанд сомонӣ баргардондед?','Сколько сомони вы вернули?'],['Масалан 50','Например 50'],
+['💵 Пардохт гирифтам','💵 Получил(а) оплату'],['Дарҳол сабт мешавад ва ба қарзгиранда хабар меравад','Записывается сразу, заёмщик получит уведомление'],
+['💳 Хабари пардохт','💳 Сообщить об оплате'],['Пардохт баъди тасдиқи қарздиҳанда ҳисоб мешавад','Платёж засчитывается после подтверждения кредитора'],
+['Ба ӯ додаам','Я дал(а)'],['Аз ӯ гирифтаам','Я взял(а)'],['боқӣ мондааст','осталось'],['пурра пардохт шудааст','полностью оплачен'],
+['✅ Қарз пурра баргардонида шуд (0 кардан)','✅ Долг полностью возвращён (обнулить)'],['🗑 Нест кардан','🗑 Удалить'],['Ҳоло қарздор нест','Пока нет должников'],
+['Дархост ба админ фиристода шуд ✅','Запрос отправлен админу ✅'],['Тарзи пардохт','Способ оплаты'],['⬇ Захира кардани QR','⬇ Сохранить QR'],
+['QR-ро ба телефон захира кунед.','Сохраните QR на телефон.'],['Алиф Моби ё DC Wallet-ро кушоед, «Скан» → аксро аз галерея интихоб кунед.','Откройте Алиф Моби или DC Wallet, «Скан» → выберите фото из галереи.'],
+['Маблағи обунаро пардохт кунед.','Оплатите сумму подписки.'],['Дар поён нақшаро интихоб кунед, акси чекро замима кунед ва «Ман пардохт кардам»-ро пахш кунед.','Ниже выберите тариф, приложите фото чека и нажмите «Я оплатил(а)».'],
+['❌ Дархости охирин рад шуд. Агар хато бошад, ба админ нависед.','❌ Последний запрос отклонён. Если это ошибка, напишите админу.'],
+['Акси чек (скриншот)','Фото чека (скриншот)'],['✅ Ман пардохт кардам','✅ Я оплатил(а)'],
+['Обуна баъди санҷиши чек аз ҷониби админ фаъол мешавад. Шумо огоҳӣ мегиред.','Подписка активируется после проверки чека админом. Вы получите уведомление.'],
+['Агар захира нашуд, скриншот гиред','Если не сохранилось, сделайте скриншот'],
+['Профил, қарзҳои пардохтшуда, дархостҳои тасдиқнашуда ва токенҳои огоҳӣ нест мешаванд. Шумо аз барнома мебароед.','Профиль, оплаченные долги, неподтверждённые запросы и токены уведомлений будут удалены. Вы выйдете из приложения.'],
+['Шумораи қарзҳои ройгони истифодашуда нигоҳ дошта мешавад: бо бақайдгирии нав аз нав сар намешавад.','Количество использованных бесплатных долгов сохраняется: при новой регистрации оно не обнуляется.'],
+['Ҳа, ҳисобро нест кун','Да, удалить аккаунт'],
+['Браузер равзанаи Google-ро манъ кард. Равзанаҳои попапро барои ин сайт иҷозат диҳед ва аз нав кӯшиш кунед.','Браузер заблокировал окно Google. Разрешите всплывающие окна для этого сайта и попробуйте снова.'],
+['Нест карда истодааст…','Удаление…'],['Лутфан интизор шавед.','Пожалуйста, подождите.'],['Ҳисоби шумо нест карда шуд.','Ваш аккаунт удалён.'],
+['Рӯи корт','Лицевая сторона'],['Пушти корт','Обратная сторона'],['📷 Аз галерея интихоб кунед','📷 Выбрать из галереи'],['👤 Акси профили Google','👤 Фото профиля Google'],['✖ Бе акс','✖ Без фото'],
+['Акс танҳо дар ҳамин телефон нигоҳ дошта мешавад ва ба касе фиристода намешавад.','Фото хранится только на этом телефоне и никому не отправляется.'],['Акс хеле калон аст','Фото слишком большое'],['Акс хонда нашуд','Не удалось прочитать фото'],
+['Барномаи қарзи додашуда ва гирифташуда. Ҳар қарз ва ҳар пардохт бо розигии ҳарду тараф сабт мешавад, то байни одамон ҳисоби равшан бошад.','Приложение для учёта выданных и полученных долгов. Каждый долг и каждый платёж записываются с согласия обеих сторон, чтобы расчёты между людьми были прозрачными.'],
+['Ба барномасоз навиштан','Написать разработчику'],['Сиёсати махфият','Политика конфиденциальности'],
+['Рамз пеш аз кушодани барнома пурсида мешавад.','Код запрашивается перед открытием приложения.'],['Ҳоло фаъол:','Сейчас включено:'],['PIN-код (4 рақам)','PIN-код (4 цифры)'],['Рамзи графикӣ','Графический ключ'],['рамзи графикӣ','графический ключ'],['Ҳоло хомӯш аст.','Сейчас выключено.'],['Хомӯш кардан','Выключить'],
+['☀️ Рӯшан','☀️ Светлая'],['🌙 Торик','🌙 Тёмная'],['🌓 Худкор','🌓 Авто'],['Ранги асосӣ','Основной цвет'],['Ларзиш ҳангоми пахш','Вибрация при нажатии'],
+['Бекор шуд','Отменено'],['Тасдиқ шуд','Подтверждено'],['Рад шуд','Отклонено'],['Маблағро дуруст ворид кунед','Введите корректную сумму'],['сом. сабт шуд. Боқӣ:','сом. записано. Остаток:'],
+['Пардохт тасдиқ шуд','Платёж подтверждён'],['сом. Қарз пурра баргардонида шуд ё мебахшед? Боқимонда 0 мешавад.','сом. Долг полностью возвращён или вы его прощаете? Остаток станет 0.'],['Қарз баста шуд ✅','Долг закрыт ✅'],
+['Аз барнома мебароед?','Выйти из приложения?'],['пурра баста мешавад.','будет полностью закрыто.'],['Ҳа, баромадан','Да, выйти'],['Бекор кардан','Отмена']
+].sort((a,b)=>b[0].length-a[0].length);
+const TR_EX={'Тасдиқ':'Подтвердить','Рад':'Отклонить','Не':'Нет','Фаъол':'Активные','Хомӯш':'Выкл.','Пардохт':'Оплачено','Интизор':'Ожидают','Гузашта':'Просрочено','Ҳама':'Все','Ройгон':'Бесплатно','Мӯҳлат':'Срок','Эзоҳ':'Примечание','Нақша':'Тариф','Ҳолат':'Режим','Қарзҳо':'Долги','Огоҳиҳо':'Уведомления','Фиристодан':'Отправить','Барномасоз':'Разработчик','Додаам':'Дал(а)','Гирифтаам':'Взял(а)','Мӯҳлат гузашт':'Просрочено','Пардохт шуд':'Оплачен','Баромадан':'Выйти','Бастан':'Закрыть','Ҳадис':'Хадис','Ҳикмат':'Мудрость','Маслиҳат':'Совет','Кабуд':'Синий','Сабз':'Зелёный','Бунафш':'Фиолетовый','Норинҷӣ':'Оранжевый','Гулобӣ':'Розовый','Дш':'Пн','Сш':'Вт','Чш':'Ср','Пш':'Чт','Ҷм':'Пт','Шн':'Сб','Яш':'Вс'};
+const MTG=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],MRU=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],MRG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const DTG=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'],DRU=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],MRX=MTG.join('|'),N='([\\d\\s.,]+)';
+const TR_RX=[
+[new RegExp('Пардохти '+N+' сом\\.','g'),'Платёж $1 сом.'],
+[new RegExp('мегӯяд, ки '+N+' сом\\. баргардонд','g'),'говорит, что вернул(а) $1 сом.'],
+[new RegExp('мегӯяд, ки '+N+' сом\\. аз шумо гирифт','g'),'говорит, что получил(а) от вас $1 сом.'],
+[new RegExp('Тарафи дигар '+N+' сом\\. пардохтро хабар дод','g'),'Другая сторона сообщила об оплате $1 сом.'],
+[/Нусхаи нав (\S+) омад/g,'Вышла новая версия $1'],
+[/Ҳамаи (\d+) қарзи пардохтшуда аз рӯйхати шумо нест шавад\?/g,'Удалить из вашего списка все оплаченные долги ($1)?'],
+[/⚠️ Шумо (\d+) қарзи фаъол доред\. Онҳо дар рӯйхати тарафи дигар мемонанд, то ҳисоби ӯ гум нашавад\./g,'⚠️ Активных долгов: $1. Они останутся в списке другой стороны, чтобы её расчёты не потерялись.'],
+[new RegExp('⏳ Дархости шумо \\((\\d+) моҳ, '+N+' сом\\.\\) интизори тасдиқи админ аст\\.','g'),'⏳ Ваш запрос ($1 мес., $2 сом.) ожидает подтверждения админа.'],
+[/(\d+) моҳ/g,'$1 мес.'],[/(^|[\s(])то (?=\d)/g,'$1до '],[/^Нусха (?=\d)/,'Версия '],[/Профил(?!ь)/g,'Профиль'],[/Админ-панел(?!ь)/g,'Админ-панель'],
+[new RegExp('^('+DTG.join('|')+'), (?=\\d)'),(m,d)=>DRU[DTG.indexOf(d)]+', '],
+[new RegExp('(\\d+) ('+MRX+')(?![а-яё])','g'),(m,n,x)=>n+' '+MRG[MTG.indexOf(x)]],
+[new RegExp('^('+MRX+')(?![а-яё])'),(m,x)=>MRU[MTG.indexOf(x)]]];
+function trS(s){if(LANG()!=='ru'||!s||!/[А-Яа-яҲҳҚқҶҷӮӯӢӣҒғ]/.test(s))return s;
+ const t=s.trim();if(TR_EX[t])return s.replace(t,TR_EX[t]);
+ for(const [k,v] of TR_SUB)if(s.includes(k))s=s.split(k).join(v);
+ for(const [r,v] of TR_RX)s=s.replace(r,v);return s}
+const TR_AT=['placeholder','aria-label','title','alt'];
+function trNode(n){if(LANG()!=='ru')return;
+ if(n.nodeType===3){const v=trS(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+ if(n.nodeType!==1||/^(SCRIPT|STYLE|IFRAME|TEXTAREA)$/.test(n.tagName))return;
+ const at=e=>TR_AT.forEach(a=>{const v=e.getAttribute(a);if(v){const t=trS(v);if(t!==v)e.setAttribute(a,t)}});at(n);n.querySelectorAll('*').forEach(at);
+ const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const v=trS(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v}}
+new MutationObserver(ms=>{if(LANG()!=='ru')return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target);else m.addedNodes.forEach(trNode)}})
+ .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TR_AT});
+trNode(document.body);
+['alert','confirm','prompt'].forEach(k=>{const f=window[k].bind(window);window[k]=(m,...a)=>f(trS(String(m==null?'':m)),...a)});
+</script>
+<script>
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='2.7',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='2.8',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
-firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore();auth.languageCode='tg';
+firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore();auth.languageCode=LANG();
 try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
 const CP=()=>(window.Capacitor&&window.Capacitor.Plugins)||{},FV=firebase.firestore.FieldValue;
 /* ---- 11: сабти хатогиҳо барои админ ---- */
@@ -223,9 +357,9 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 /* огоҳии фаврӣ ба телефони тарафи дигар (Cloudflare Worker) */
 const PUSH='https://qarznoma-push.qarznoma.workers.dev/';const ping=o=>{try{const u=auth.currentUser;if(!PUSH||!u||!online())return;u.getIdToken().then(t=>fetch(PUSH,{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true})).catch(()=>{})}catch(e){}};
 const dref=id=>{const r=db.collection('debts').doc(id),f=r.update.bind(r);r.update=o=>f(o).then(x=>{if(o&&o.ev)ping({d:id});return x});return r};
-const notify=t=>{try{const LN=CP().LocalNotifications;if(LN){LN.schedule({notifications:[{id:Math.floor(Math.random()*2e9),title:AN(),body:t,channelId:'qarz'}]}).catch(()=>{});return}if(!(window.Notification&&Notification.permission==='granted'))return;const o={body:t,icon:'icon-192.png',badge:'icon-192.png'};
+const notify=t=>{t=trS(t);try{const LN=CP().LocalNotifications;if(LN){LN.schedule({notifications:[{id:Math.floor(Math.random()*2e9),title:AN(),body:t,channelId:'qarz'}]}).catch(()=>{});return}if(!(window.Notification&&Notification.permission==='granted'))return;const o={body:t,icon:'icon-192.png',badge:'icon-192.png'};
  if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(AN(),o)).catch(()=>{});else new Notification(AN(),o)}catch(e){}};
-async function share(t){const SH=CP().Share;if(SH){try{await SH.share({text:t,dialogTitle:AN()});return}catch(e){if(/cancel/i.test(String(e&&e.message||e)))return}}
+async function share(t){t=trS(t);const SH=CP().Share;if(SH){try{await SH.share({text:t,dialogTitle:AN()});return}catch(e){if(/cancel/i.test(String(e&&e.message||e)))return}}
  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Матн нусха шуд')}catch(e){prompt('Нусха кунед:',t)}}
 /* тугмаи «ба қафо»: дар браузер/PWA бо history, дар APK бо плагини App */
 const arm=()=>{try{if(!CP().App&&!(history.state&&history.state.q==='app'))history.pushState({q:'app'},'')}catch(e){}};
@@ -257,7 +391,7 @@ async function unlock(){const t=LS.get('lk_t'),h=LS.get('lk_h');if(!t||!h||locki
  for(;;){const c=await askCode('Рамзро ворид кунед',t,m,'unlock');if(c&&await H(c)===h)break;m='Рамз нодуруст аст'}locking=false}
 async function setLock(type){const a=await askCode('Рамзи нав',type,'','set');if(!a)return;const b=await askCode('Рамзро такрор кунед',type,'','set');if(!b)return;
  if(a!==b){toast('Рамзҳо мувофиқ набуданд');return}LS.set('lk_t',type);LS.set('lk_h',await H(a));toast('Қулф фаъол шуд')}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{if(ME&&hid&&Date.now()-hid>30000)unlock();if(ME&&typeof checkVer==='function')checkVer()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else{if(ME&&hid&&Date.now()-hid>30000)unlock();if(ME&&typeof checkVer==='function')checkVer();if(window.infoLoad)infoLoad(false)}});
 
 /* ---- воридшавӣ ---- */
 let slInit=null;
@@ -269,7 +403,7 @@ async function gCred(){const p=CP();
  return null}
 async function gSignOut(){const p=CP();try{if(p.SocialLogin)await p.SocialLogin.logout({provider:'google'});else if(p.GoogleAuth)await p.GoogleAuth.signOut()}catch(e){}}
 const cancelled=e=>e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'||/cancel/i.test(String(e.message||e)));
-function loginView(){$('app').innerHTML='<div class="sun"><img class="logo" data-br src="'+esc(LOGO())+'" alt=""><h1>Хуш омадед</h1><p>Қарзҳои додашуда ва гирифташударо дар як ҷо назорат кунед</p><button class="wbtn" id="gl"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H42v0H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 1 0 44 24c0-1.3-.1-2.6-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20H42v0H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-4z"/></svg>Бақайдгирӣ бо Google</button><small>Ворид шуда, шумо бо истифодаи барнома ва <a href="privacy.html" style="color:#fff">сиёсати махфият</a> розӣ мешавед</small></div>';
+function loginView(){$('app').innerHTML='<div class="sun"><img class="logo" data-br src="'+esc(LOGO())+'" alt=""><h1>Хуш омадед</h1><p>Қарзҳои додашуда ва гирифташударо дар як ҷо назорат кунед</p><button class="wbtn" id="gl"><svg width="22" height="22" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H42v0H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 1 0 44 24c0-1.3-.1-2.6-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20H42v0H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-4z"/></svg>Бақайдгирӣ бо Google</button><small>Ворид шуда, шумо бо истифодаи барнома ва <a href="privacy.html" style="color:#fff">сиёсати махфият</a> розӣ мешавед</small><button class="lnk" data-a="lang" style="color:#fff">🌐 Тоҷикӣ · Русский</button></div>';
  
  $('gl').onclick=async()=>{try{const c=await gCred();
    if(c)await auth.signInWithCredential(c);
@@ -316,12 +450,13 @@ async function pushAsk(){const ok=await pushChk(true);if(ok){toast('🔔 Ого�
  alert('Огоҳиҳо дар телефон манъ шудаанд.\n\nБарои фаъол кардан:\nТанзимот → Барномаҳо → '+AN()+' → Огоҳиҳо → Фаъол\n\nБаъд ба барнома баргардед.')}
 /* ---- таърихи қарз ---- */
 const LG=(e,a)=>FV.arrayUnion({e,a:a||0,t:Date.now(),by:ME});
-const whoN=(d,em)=>em===ME?'Шумо':(em===d.lenderEmail?d.lenderName:em===d.borrowerEmail?d.borrowerName:em)||'';
+const whoN=(d,em)=>em===ME?L('Шумо','Вы'):(em===d.lenderEmail?d.lenderName:em===d.borrowerEmail?d.borrowerName:em)||'';
 function evs(d){let L=(d.log||[]).slice();
  if(!L.length){L.push({e:'create',a:d.amount,t:d.createdAt,by:d.createdByEmail});(d.payments||[]).forEach(p=>L.push({e:p.s?'settle':'payok',a:p.a,t:p.t,by:p.by}))}
  return L.sort((a,b)=>a.t-b.t)}
-const EVT={create:['📝','қарз сабт кард'],confirmed:['✅','қарзро тасдиқ кард'],rejected:['❌','қарзро рад кард'],pay:['💳','пардохтро хабар дод'],payok:['✅','пардохтро тасдиқ кард'],payno:['↩️','пардохтро рад кард'],paycancel:['↩️','дархости пардохтро бекор кард'],recv:['💵','пардохтро гирифт'],settle:['🏁','қарзро пурра баст']};
-const evH=(d,x,nm)=>{const e=EVT[x.e]||['•',x.e];return `<div class="ev"><span class="evi">${e[0]}</span><div><b>${esc(whoN(d,x.by))} ${e[1]}${x.by===ME?'ед':''}${x.a&&x.e!=='confirmed'&&x.e!=='rejected'?' · '+fmt(x.a)+' сом.':''}</b><small>${nm?esc(oth(d))+' · ':''}${dfmt(iso(x.t))} ${p2(new Date(x.t).getHours())}:${p2(new Date(x.t).getMinutes())}</small></div></div>`};
+const EVT={create:['📝','қарз сабт кард','записал(а) долг','записали долг'],confirmed:['✅','қарзро тасдиқ кард','подтвердил(а) долг','подтвердили долг'],rejected:['❌','қарзро рад кард','отклонил(а) долг','отклонили долг'],pay:['💳','пардохтро хабар дод','сообщил(а) об оплате','сообщили об оплате'],payok:['✅','пардохтро тасдиқ кард','подтвердил(а) оплату','подтвердили оплату'],payno:['↩️','пардохтро рад кард','отклонил(а) оплату','отклонили оплату'],paycancel:['↩️','дархости пардохтро бекор кард','отменил(а) запрос оплаты','отменили запрос оплаты'],recv:['💵','пардохтро гирифт','получил(а) оплату','получили оплату'],settle:['🏁','қарзро пурра баст','полностью закрыл(а) долг','полностью закрыли долг']};
+const evT=(e,me)=>LANG()==='ru'?(me?e[3]:e[2])||e[1]:e[1]+(me?'ед':'');
+const evH=(d,x,nm)=>{const e=EVT[x.e]||['•',x.e];return `<div class="ev"><span class="evi">${e[0]}</span><div><b>${esc(whoN(d,x.by))} ${evT(e,x.by===ME)}${x.a&&x.e!=='confirmed'&&x.e!=='rejected'?' · '+fmt(x.a)+' сом.':''}</b><small>${nm?esc(oth(d))+' · ':''}${dfmt(iso(x.t))} ${p2(new Date(x.t).getHours())}:${p2(new Date(x.t).getMinutes())}</small></div></div>`};
 const histH=()=>{const A=[];D.forEach(d=>evs(d).forEach(x=>A.push([d,x])));A.sort((a,b)=>b[1].t-a[1].t);
  return A.length?A.slice(0,150).map(([d,x])=>`<button class="evb" data-id="${d.id}">${evH(d,x,1)}</button>`).join(''):'<div class="empty">Ҳоло сабт нест</div>'};
 /* ---- ҳисоб ва намоиш ---- */
@@ -354,12 +489,12 @@ const cardFace=(sd,title,amt,sign,id,cnt,late,hint)=>{const d=prem()?new Date(P.
  return `<section class="card hero bank${sd==='b'?' back':''}${bg?' img':''}" style="${bg}"><div class="bk-top"><div class="bk-chip"></div><div class="bk-r"><button class="bk-ph" data-a="cardimg" data-side="${sd}" aria-label="Акси корт"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg></button><svg class="bk-nfc" viewBox="0 0 24 24"><path d="M6 8.5a5.5 5.5 0 0 1 0 7M10 6a9 9 0 0 1 0 12M14 3.5a12.5 12.5 0 0 1 0 17"/></svg></div></div><h3>${title}</h3><div class="net" id="${id}" data-v="${sign*amt}">${amt?(sign>0?'+':'−'):''}${fmt(amt)} сом.</div><div class="two"><div><span>Қарзҳои фаъол</span><b>${cnt}</b></div><div class="${late?'r':''}"><span>Мӯҳлат гузашт</span><b>${late}</b></div></div><div class="bk-foot"><b>${esc((P.name||ME).toUpperCase())}</b><span class="bk-hint">${hint}</span><span>${d?'👑 '+p2(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(2):'Ройгон'}</span></div></section>`};
 const bankH=()=>{const bo=S.act.filter(d=>mine(d)==='borrowed'),le=S.act.filter(d=>mine(d)==='lent'),lt=a=>S.late.filter(d=>a.includes(d)).length;
  return `<div class="bkw"><div class="flip${cardBack?' on':''}" role="button" tabindex="0" aria-label="Гардонидани корт">${cardFace('f','Ман қарздорам',S.tb,-1,'net',bo.length,lt(bo),'↻ пахш кунед')}${cardFace('b','Ба ман қарздоранд',S.tl,1,'net2',le.length,lt(le),'↻ пахш кунед')}</div></div>`};
-const home=()=>`${head()}${bankH()}<div class="stats"><div><b>${S.act.length}</b><span>Фаъол</span></div><div><b>${S.paid}</b><span>Пардохт</span></div><div><b>${S.late.length}</b><span>Гузашта</span></div><div><b>${S.pend.length}</b><span>Интизор</span></div></div>${S.inc.map(reqH).join('')}${S.incPay.map(payReqH).join('')}${quote()}${clockH()}`;
+const home=()=>`${head()}${bankH()}<div class="stats"><div><b>${S.act.length}</b><span>Фаъол</span></div><div><b>${S.paid}</b><span>Пардохт</span></div><div><b>${S.late.length}</b><span>Гузашта</span></div><div><b>${S.pend.length}</b><span>Интизор</span></div></div>${window.infoH?infoH():''}${S.inc.map(reqH).join('')}${S.incPay.map(payReqH).join('')}${quote()}${clockH()}`;
 const debts=()=>`<h2 class="sec">Қарзҳо</h2><input class="srch" id="q" placeholder="Ҷустуҷӯ аз рӯи ном…" value="${esc(q)}"><div class="chips">${[['all','Ҳама'],['lent','Додаам'],['borrowed','Гирифтаам'],['paid','Пардохтшуда'],['hist','📜 Таърих']].map(x=>`<button data-f="${x[0]}" aria-pressed="${flt===x[0]}">${x[1]}</button>`).join('')}</div>${flt==='paid'&&S.paid?`<button class="b3 s dg" data-a="clr">🗑 Ҳамаи пардохтшударо нест кардан (${S.paid})</button>`:''}<div id="lst">${listH()}</div>`;
-const alerts=()=>{const tx=d=>mine(d)==='lent'?`${esc(oth(d))} ба шумо ${fmt(rest(d))} сом. қарздор аст`:`Шумо ба ${esc(oth(d))} ${fmt(rest(d))} сом. қарздоред`;
- return `<h2 class="sec">Огоҳиҳо</h2>${S.inc.map(reqH).join('')}${S.incPay.map(payReqH).join('')}${S.late.map(d=>`<div class="al">⚠️ ${tx(d)} · мӯҳлат гузашт (${dfmt(d.due)})</div>`).join('')}${S.soon.map(d=>`<div class="al">⏰ ${tx(d)} · то ${dfmt(d.due)}</div>`).join('')}${S.nb?'':'<div class="empty">Огоҳии нав нест</div>'}`};
+const alerts=()=>{const tx=d=>mine(d)==='lent'?L(`${esc(oth(d))} ба шумо ${fmt(rest(d))} сом. қарздор аст`,`${esc(oth(d))} должен вам ${fmt(rest(d))} сом.`):L(`Шумо ба ${esc(oth(d))} ${fmt(rest(d))} сом. қарздоред`,`Вы должны ${esc(oth(d))} ${fmt(rest(d))} сом.`);
+ return `<h2 class="sec">Огоҳиҳо</h2>${S.inc.map(reqH).join('')}${S.incPay.map(payReqH).join('')}${S.late.map(d=>`<div class="al">⚠️ ${tx(d)} · мӯҳлат гузашт (${dfmt(d.due)})</div>`).join('')}${S.soon.map(d=>`<div class="al">⏰ ${tx(d)} · ${L('то','до')} ${dfmt(d.due)}</div>`).join('')}${S.nb?'':'<div class="empty">Огоҳии нав нест</div>'}`};
 const row=(i,l,a)=>`<button class="mn" data-a="${a}"><span>${i}</span>${l}<em>›</em></button>`;
-const profile=()=>`<div class="head">${avH()}<div class="t"><b>${esc(P.name||ME)}</b><small style="color:var(--mu)">${esc(ME)}</small></div></div><section class="card hero"><h3>${prem()?'Premium фаъол':'Нусхаи ройгон'}</h3><div class="net" style="font-size:26px">${prem()?'то '+dfmt(iso(P.premiumUntil)):Math.min(S.used,free())+' / '+free()+' қарзи ройгон'}</div><small>${prem()?'Қарзҳои бешумор сабт мекунед':'Бо обуна қарзҳои бешумор сабт мекунед'}</small></section>${row('💎','Обуна шудан','sub')}${row('🎨','Намуди зоҳирӣ','look')}${row('🖼️','Акси корт','cardimg')}${row('🔒','Қулфи барнома','lock')}${row('📱','QR-коди ман','qr')}${row('🔔','Огоҳиҳо','push')}${row('ℹ️','Дар бораи барнома','about')}${ME===ADMIN?row('🛠️','Админ-панел','admin'):''}${row('🚪','Баромадан','out')}<button class="mn dg" data-a="delacc"><span>🗑</span>Нест кардани ҳисоб<em>›</em></button>`;
+const profile=()=>`<div class="head">${avH()}<div class="t"><b>${esc(P.name||ME)}</b><small style="color:var(--mu)">${esc(ME)}</small></div></div><section class="card hero"><h3>${prem()?'Premium фаъол':'Нусхаи ройгон'}</h3><div class="net" style="font-size:26px">${prem()?'то '+dfmt(iso(P.premiumUntil)):Math.min(S.used,free())+' / '+free()+' қарзи ройгон'}</div><small>${prem()?'Қарзҳои бешумор сабт мекунед':'Бо обуна қарзҳои бешумор сабт мекунед'}</small></section>${row('💎','Обуна шудан','sub')}${row('🎨','Намуди зоҳирӣ','look')}${row('🖼️','Акси корт','cardimg')}${row('🔒','Қулфи барнома','lock')}${row('📱','QR-коди ман','qr')}${row('🔔','Огоҳиҳо','push')}${row('🌐',L('Забон · Язык','Язык · Забон'),'lang')}${row('🌦️',L('Обу ҳаво','Погода'),'wx')}${row('💱',L('Қурби асъор','Курс валют'),'fx')}${row('📤',L('Ҳисоботи қарзҳо','Отчёт по долгам'),'report')}${row('ℹ️','Дар бораи барнома','about')}${ME===ADMIN?row('🛠️','Админ-панел','admin'):''}${row('🚪','Баромадан','out')}<button class="mn dg" data-a="delacc"><span>🗑</span>Нест кардани ҳисоб<em>›</em></button>`;
 const vnum=s=>String(s||'0').split('.').map(x=>parseInt(x)||0);
 const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<4;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const banner=()=>{let h=online()?'':'<div class="off">📡 Интернет нест. Маълумоти охирин нишон дода мешавад; сабт ва тасдиқ баъди пайвастшавӣ.</div>';const nv=[AC.latest,srvVer].filter(x=>x&&newer(x,VER)).sort((a,b)=>newer(a,b)?-1:1)[0];if(nv)h+=`<div class="upd"><div><b>Нусхаи нав ${esc(nv)} омад</b><small>Барои навсозӣ тугмаро пахш кунед</small></div><button data-a="upd">Нав кардан</button></div>`;
@@ -388,7 +523,7 @@ async function checkVer(){if(!online())return;try{const t=await(await fetch('ind
 let ptrBusy=false;
 async function refresh(){if(ptrBusy)return;ptrBusy=true;const t0=Date.now();
  try{if(!online()){toast('Интернет нест');return}
-  const g=[db.collection('config').doc('app').get({source:'server'}).then(x=>{AC=x.data()||{};brandSync()}),checkVer()];
+  if(window.infoLoad)infoLoad(true);const g=[db.collection('config').doc('app').get({source:'server'}).then(x=>{AC=x.data()||{};brandSync()}),checkVer()];
   if(UR)g.push(UR.get({source:'server'}).then(x=>{P=x.data()||P}));
   if(ME)g.push(db.collection('debts').where('emails','array-contains',ME).get({source:'server'}).then(s=>{D=s.docs.map(x=>({id:x.id,...x.data()})).filter(d=>!(d.hiddenFor||[]).includes(ME))}));
   await Promise.all(g.map(p=>p.catch(()=>{})));await new Promise(r=>setTimeout(r,Math.max(0,650-(Date.now()-t0))));
@@ -412,10 +547,10 @@ function draw(){if(!ME)return;if(P.blocked){$('app').innerHTML='<div class="sun"
  if(fq&&$('q')){const x=$('q');x.focus();try{x.setSelectionRange(fq[0],fq[1])}catch(e){}}}
 
 /* ---- варақаҳо ---- */
-function limitSheet(){sheetOpen(`<h2>Маҳдудияти ройгон</h2><p style="color:var(--mu);line-height:1.55">Дар нусхаи ройгон ҳамагӣ ${free()} қарз (додан ё қабул кардан) мумкин аст. Шумо ${S.used} қарз истифода кардед.</p><button class="b3 p" data-a="sub">💎 Обуна шудан</button><button class="b3 s" data-a="close">Бастан</button>`)}
+function limitSheet(){sheetOpen(`<h2>Маҳдудияти ройгон</h2><p style="color:var(--mu);line-height:1.55">${L(`Дар нусхаи ройгон ҳамагӣ ${free()} қарз (додан ё қабул кардан) мумкин аст. Шумо ${S.used} қарз истифода кардед.`,`В бесплатной версии можно только ${free()} долга(ов) (выдать или принять). Вы использовали: ${S.used}.`)}</p><button class="b3 p" data-a="sub">💎 Обуна шудан</button><button class="b3 s" data-a="close">Бастан</button>`)}
 function addSheet(){pushInit(true);
  if(!prem()&&S.used>=free()){limitSheet();return}
- role='lent';sheetOpen(`<h2>Қарзи нав</h2><p style="color:var(--mu);font-size:14px;margin-bottom:4px">Қарзеро сабт кунед, ки шумо додаед. Қарзгиранда онро тасдиқ мекунад.</p>${prem()?'':`<small class="yt">Нусхаи ройгон: ${S.used} аз ${free()} қарз истифода шуд</small>`}<button class="b3 p" data-a="scan" style="margin-top:12px">📷 Скани QR-коди қарзгиранда</button><div class="orl"><span>ё Gmail-ро дастӣ нависед</span></div><label for="e">Gmail-и қарзгиранда</label><input id="e" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com"><label for="n">Номи қарзгиранда</label><input id="n"><label for="a">Маблағ (сомонӣ)</label><input id="a" type="number" inputmode="decimal"><label for="u">Мӯҳлат</label><input id="u" type="date" min="${today()}"><label for="c">Эзоҳ</label><input id="c" placeholder="Ихтиёрӣ"><button class="b3 p" id="sv">Фиристодан барои тасдиқ</button>`)}
+ role='lent';sheetOpen(`<h2>Қарзи нав</h2><p style="color:var(--mu);font-size:14px;margin-bottom:4px">Қарзеро сабт кунед, ки шумо додаед. Қарзгиранда онро тасдиқ мекунад.</p>${prem()?'':`<small class="yt">${L(`Нусхаи ройгон: ${S.used} аз ${free()} қарз истифода шуд`,`Бесплатная версия: использовано ${S.used} из ${free()} долгов`)}</small>`}<button class="b3 p" data-a="scan" style="margin-top:12px">📷 Скани QR-коди қарзгиранда</button><div class="orl"><span>ё Gmail-ро дастӣ нависед</span></div><label for="e">Gmail-и қарзгиранда</label><input id="e" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com"><label for="n">Номи қарзгиранда</label><input id="n"><label for="a">Маблағ (сомонӣ)</label><input id="a" type="number" inputmode="decimal"><label for="u">Мӯҳлат</label><input id="u" type="date" min="${today()}"><label for="c">Эзоҳ</label><input id="c" placeholder="Ихтиёрӣ"><button class="b3 p" id="sv">Фиристодан барои тасдиқ</button>`)}
 function qrSvg(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let p='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c+4} ${r+4}h1v1h-1z`;return `<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${p}" fill="#0B1240"/></svg>`}
 function qrSheet(){if(!window.qrcode){toast('QR сохта нашуд: интернетро санҷед');return}sheetOpen(`<h2>QR-коди ман</h2><p style="color:var(--mu)">Дӯстатон ҳангоми сабти қарз ин рамзро скан мекунад ва Gmail-и шумо худаш пур мешавад.</p><div class="qrb">${qrSvg('qarz:'+ME)}</div><div class="row"><span>Gmail</span><b>${esc(ME)}</b></div><button class="b3 s" data-a="close">Бастан</button>`)}
 async function scan(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){toast('Камера дастрас нест');return}arm();
@@ -443,12 +578,12 @@ async function save(){const nm=$('n').value.trim(),em=$('e').value.trim().toLowe
  const l=true,my=P.name||ME,o={lenderEmail:l?ME:em,lenderName:l?my:nm,borrowerEmail:l?em:ME,borrowerName:l?nm:my,amount:a,paid:0,payments:[],pendingPay:null,due:$('u').value,note:$('c').value.trim(),status:'pending',createdByEmail:ME,createdByName:my,createdAt:Date.now(),log:[{e:'create',a,t:Date.now(),by:ME}]};
  o.emails=[o.lenderEmail,o.borrowerEmail];const bt=db.batch(),nr=db.collection('debts').doc();bt.set(nr,o);bt.update(UR,{given:firebase.firestore.FieldValue.increment(1)});
  try{await bt.commit();ping({d:nr.id})}catch(x){if(x&&x.code==='permission-denied'&&!prem()){limitSheet();return}throw x}
- lastTxt=`Салом ${nm}! Ман дар «${AN()}» ${l?'ба шумо '+fmt(a)+' сом. қарз додам':'аз шумо '+fmt(a)+' сом. қарз гирифтам'}. Бо Google (${em}) ворид шавед ва тасдиқ кунед: ${location.origin+location.pathname}`;
+ lastTxt=L(`Салом ${nm}! Ман дар «${AN()}» ${l?'ба шумо '+fmt(a)+' сом. қарз додам':'аз шумо '+fmt(a)+' сом. қарз гирифтам'}. Бо Google (${em}) ворид шавед ва тасдиқ кунед: ${location.origin+location.pathname}`,`Привет, ${nm}! В «${AN()}» я ${l?'дал(а) вам в долг '+fmt(a)+' сом.':'взял(а) у вас в долг '+fmt(a)+' сом.'} Войдите через Google (${em}) и подтвердите: ${location.origin+location.pathname}`);
  sheetOpen(`<h2>Дархост фиристода шуд ✅</h2><p style="color:var(--mu)">Тарафи дигар баъди воридшавӣ бо Google дархостро мебинад ва тасдиқ мекунад. Ба ӯ пайванд фиристед:</p><button class="b3 p" data-a="sharelast">Фиристодани даъват</button><button class="b3 s" data-a="close">Баъдтар</button>`)}
 function detail(id){const d=D.find(x=>x.id===id);if(!d)return;const r=rest(d),t=mine(d),pc=Math.min(100,(d.paid||0)/d.amount*100),pp=d.pendingPay;
  const payUI=!(d.status==='confirmed'&&r)?'':pp?(pp.by===ME?`<div class="al">Пардохти ${fmt(pp.a)} сом. — интизори тасдиқи тарафи дигар</div><button class="b3 s" data-pa="rej" data-id="${id}">Бекор кардани дархост</button>`:`<div class="al">Тарафи дигар ${fmt(pp.a)} сом. пардохтро хабар дод</div><div class="acts"><button class="ok" data-pa="acc" data-id="${id}">Тасдиқ</button><button class="no" data-pa="rej" data-id="${id}">Рад</button></div>`):t==='lent'?`<label for="pp">Чанд сомонӣ баргардонид?</label><input id="pp" type="number" inputmode="decimal" placeholder="Масалан 50"><button class="b3 p" data-recv="${id}">💵 Пардохт гирифтам</button><small style="color:var(--mu)">Дарҳол сабт мешавад ва ба қарзгиранда хабар меравад</small>`:`<label for="pp">Чанд сомонӣ баргардондед?</label><input id="pp" type="number" inputmode="decimal" placeholder="Масалан 50"><button class="b3 p" data-pay="${id}">💳 Хабари пардохт</button><small style="color:var(--mu)">Пардохт баъди тасдиқи қарздиҳанда ҳисоб мешавад</small>`;
  sheetOpen(`<h2>${esc(oth(d))}</h2><small style="color:var(--mu)">${t==='lent'?'Ба ӯ додаам':'Аз ӯ гирифтаам'} · ${fmt(d.amount)} сом. · ${dfmt(iso(d.createdAt))}</small><div class="big" style="color:var(--${t==='lent'?'g':'r'})">${fmt(r)} сом.</div><div class="bar" style="--c:var(--${t==='lent'?'g':'r'})"><i style="width:${pc}%"></i></div><small style="color:var(--mu)">${d.status==='rejected'?'Тарафи дигар рад кард':d.status==='pending'?'Интизори тасдиқ':r?'боқӣ мондааст':'пурра пардохт шудааст'}</small>${d.note?`<div class="row"><span>Эзоҳ</span><b>${esc(d.note)}</b></div>`:''}${d.due?`<div class="row"><span>Мӯҳлат</span><b>${dfmt(d.due)}</b></div>`:''}${payUI}<div class="hist"><h3>📜 Таърих</h3>${evs(d).slice().reverse().map(x=>evH(d,x)).join('')}</div>${t==='lent'&&d.status==='confirmed'&&r?`<button class="b3 s" data-rm="${id}">Хотиррасонӣ</button><button class="b3 s" data-settle="${id}">✅ Қарз пурра баргардонида шуд (0 кардан)</button>`:''}${d.status==='pending'&&d.createdByEmail===ME?`<button class="b3 s" data-del="${id}">Бекор кардани дархост</button>`:''}${(d.status==='confirmed'&&r===0)||d.status==='rejected'?`<button class="b3 s dg" data-del="${id}">🗑 Нест кардан</button>`:''}<button class="b3 s" data-a="close">Бастан</button>`)}
-const remText=d=>`Салом ${d.borrowerName}! Ёдоварӣ: шумо ба ман ${fmt(rest(d))} сом. қарздоред${d.due?' (то '+dfmt(d.due)+')':''}. — ${AN()}`;
+const remText=d=>L(`Салом ${d.borrowerName}! Ёдоварӣ: шумо ба ман ${fmt(rest(d))} сом. қарздоред${d.due?' (то '+dfmt(d.due)+')':''}. — ${AN()}`,`Привет, ${d.borrowerName}! Напоминание: вы должны мне ${fmt(rest(d))} сом.${d.due?' (до '+dfmt(d.due)+')':''}. — ${AN()}`);
 function remindSheet(){const l=S.act.filter(d=>mine(d)==='lent');sheetOpen(`<h2>Хотиррасонӣ</h2>${l.length?l.map(d=>`<div class="row"><span>${esc(d.borrowerName)}<br><small>${fmt(rest(d))} сом.</small></span><button class="pill" data-rm="${d.id}">Фиристодан</button></div>`).join(''):'<p class="empty">Ҳоло қарздор нест</p>'}<button class="b3 s" data-a="close">Бастан</button>`)}
 async function myReq(){try{const q=await db.collection('payreq').where('uid','==',auth.currentUser.uid).get();RQ=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.at-a.at)[0]||null}catch(e){RQ=null}}
 function shrinkImg(f,mx){return new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=u})}
@@ -471,8 +606,15 @@ async function saveQr(){const src=$('pq').src;
 function tgSend(){const tg=(PY.tg||TG||'').replace(/^@/,''),t='Салом! Ман дар «'+AN()+'» обуна пардохт кардам. Gmail: '+ME+'. Чекро замима мекунам.';try{navigator.clipboard.writeText(t)}catch(e){}toast('Матн нусха шуд, чекро замима кунед');window.open('https://t.me/'+tg,'_blank')}
 function delSheet(){const act=D.filter(d=>d.status==='confirmed'&&rest(d)>0).length;
  sheetOpen(`<h2>Нест кардани ҳисоб</h2><p style="color:var(--mu);line-height:1.55">Профил, қарзҳои пардохтшуда, дархостҳои тасдиқнашуда ва токенҳои огоҳӣ нест мешаванд. Шумо аз барнома мебароед.</p>${act?`<div class="al">⚠️ Шумо ${act} қарзи фаъол доред. Онҳо дар рӯйхати тарафи дигар мемонанд, то ҳисоби ӯ гум нашавад.</div>`:''}<p style="color:var(--mu);font-size:13px;margin-top:10px">Шумораи қарзҳои ройгони истифодашуда нигоҳ дошта мешавад: бо бақайдгирии нав аз нав сар намешавад.</p><button class="b3 p dg" style="background:var(--r);color:#fff;box-shadow:none" data-a="delacc2">Ҳа, ҳисобро нест кун</button><button class="b3 s" data-a="close">Бекор кардан</button>`)}
-async function delAcc(){if(needNet())return;sheetOpen('<h2>Нест карда истодааст…</h2><p style="color:var(--mu)">Лутфан интизор шавед.</p>');
- const col=dref,u=auth.currentUser;
+async function delAcc(){if(needNet())return;const u=auth.currentUser;
+ /* Firebase барои нест кардани ҳисоб воридшавии нав (≤5 дақ.) мехоҳад. Тасдиқро ПЕШ аз нест кардани маълумот мегирем,
+    вагарна браузер равзанаи Google-ро баъд аз кори дароз (бе пахши тугма) манъ мекунад (auth/popup-blocked) ва ҳисоб нимнест мемонад. */
+ if(Date.now()-Date.parse((u.metadata&&u.metadata.lastSignInTime)||0)>4*6e4){
+  try{const c=await gCred();if(c)await u.reauthenticateWithCredential(c);else await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider())}
+  catch(e){const k=e&&e.code;if(k==='auth/popup-closed-by-user'||k==='auth/cancelled-popup-request'||k==='auth/user-cancelled')return;
+   if(k==='auth/popup-blocked'){alert('Браузер равзанаи Google-ро манъ кард. Равзанаҳои попапро барои ин сайт иҷозат диҳед ва аз нав кӯшиш кунед.');return}throw e}}
+ sheetOpen('<h2>Нест карда истодааст…</h2><p style="color:var(--mu)">Лутфан интизор шавед.</p>');
+ const col=dref;
  for(const d of D){try{
   if(d.status==='pending'&&d.createdByEmail!==ME)await col(d.id).update({status:'rejected',u:Date.now(),ev:'rejected',evBy:ME});
   else if(d.status!=='confirmed'&&d.createdByEmail===ME)await col(d.id).delete();
@@ -499,11 +641,11 @@ function setTheme(m){_s('th',m);applyTheme(true);lookSheet();if(ME)draw()}
 function toggleTheme(){_s('th',isLight()?'dark':'light');applyTheme(true);buzz(12);draw()}
 function setAccent(k){_s('ac',k);applyTheme();lookSheet();if(ME)draw()}
 function lookSheet(){const m=thMode(),ac=_g('ac')||'blue',hp=_g('hp')!=='0';
- sheetOpen(`<h2>Намуди зоҳирӣ 🎨</h2><label>Ҳолат</label><div class="seg s3">${[['light','☀️ Рӯшан'],['dark','🌙 Торик'],['auto','🌓 Худкор']].map(x=>`<button data-th="${x[0]}" aria-pressed="${m===x[0]}">${x[1]}</button>`).join('')}</div><label>Ранги асосӣ</label><div class="sw">${Object.keys(ACC).map(k=>`<button data-ac="${k}" style="--c:${ACC[k][0]}" aria-label="${ACC[k][2]}" aria-pressed="${ac===k}"></button>`).join('')}</div><label>Ларзиш ҳангоми пахш</label><div class="seg"><button data-hp="1" aria-pressed="${hp}">Фаъол</button><button data-hp="0" aria-pressed="${!hp}">Хомӯш</button></div><button class="b3 s" data-a="close">Бастан</button>`)}
+ sheetOpen(`<h2>Намуди зоҳирӣ 🎨</h2><label>Ҳолат</label><div class="seg s3">${[['light','☀️ Рӯшан'],['dark','🌙 Торик'],['auto','🌓 Худкор']].map(x=>`<button data-th="${x[0]}" aria-pressed="${m===x[0]}">${x[1]}</button>`).join('')}</div><label>Ранги асосӣ</label><div class="sw">${Object.keys(ACC).map(k=>`<button data-ac="${k}" style="--c:${ACC[k][0]}" aria-label="${ACC[k][2]}" aria-pressed="${ac===k}"></button>`).join('')}</div><label>Ларзиш ҳангоми пахш</label><div class="seg"><button data-hp="1" aria-pressed="${hp}">${L('Фаъол','Вкл.')}</button><button data-hp="0" aria-pressed="${!hp}">${L('Хомӯш','Выкл.')}</button></div><button class="b3 s" data-a="close">Бастан</button>`)}
 if(MQ){const f=()=>{if(thMode()==='auto'){applyTheme();if(ME)draw()}};MQ.addEventListener?MQ.addEventListener('change',f):MQ.addListener&&MQ.addListener(f)}
 function countUp(el){if(!el||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;const v=+el.dataset.v||0,sg=v>0?'+':v<0?'−':'',t0=performance.now();
  const f=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);el.textContent=sg+fmt(Math.abs(v)*e)+' сом.';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-const RPS='.b3,.it,.mn,.pill,.wbtn,.acts button,.seg button,.chips button,.kp button,.ch button,.upd button,.dy';
+const RPS='.wt,.b3,.it,.mn,.pill,.wbtn,.acts button,.seg button,.chips button,.kp button,.ch button,.upd button,.dy';
 document.addEventListener('pointerdown',e=>{if(e.target.closest('nav button')){buzz(6);return}
  const t=e.target.closest(RPS);if(!t||t.disabled)return;buzz(6);
  const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,o=document.createElement('span');o.className='rpl';
@@ -568,4 +710,121 @@ function askExit(A){const o=document.createElement('div');o.id='ex';o.setAttribu
   const PN=CP().PushNotifications;if(PN)setTimeout(()=>PN.checkPermissions().then(s=>{if(/prompt/.test(s.receive))return PN.requestPermissions().then(()=>{if(ME)pushChk(false)})}).catch(()=>{}),1200);
   return}
  addEventListener('popstate',()=>{if(backStep()&&(tab!=='home'||$('sc').classList.contains('on')||SC||$('adm')))arm()})})();
+</script>
+<script>
+/* ==== 2.8: обу ҳаво (бо барф ва борон дар экран), қурби асъор, забон, ҳисобот ==== */
+const CITIES=[['dushanbe','Душанбе','Душанбе',38.56,68.78],['khujand','Хуҷанд','Худжанд',40.28,69.62],['bokhtar','Бохтар','Бохтар',37.84,68.78],['kulob','Кӯлоб','Куляб',37.91,69.78],['khorog','Хоруғ','Хорог',37.49,71.55],['istaravshan','Истаравшан','Истаравшан',39.91,69],['tursunzoda','Турсунзода','Турсунзаде',38.51,68.23],['panjakent','Панҷакент','Пенджикент',39.49,67.61],['isfara','Исфара','Исфара',40.13,70.63],['vahdat','Ваҳдат','Вахдат',38.56,69.01],['hisor','Ҳисор','Гиссар',38.53,68.55],['rasht','Рашт','Рашт',39.03,70.38],['moscow','Москва','Москва',55.76,37.62],['spb','Санкт-Петербург','Санкт-Петербург',59.94,30.31]];
+const CUR=[['usd','🇺🇸','USD',1],['eur','🇪🇺','EUR',1],['rub','🇷🇺','RUB',100],['cny','🇨🇳','CNY',1],['kzt','🇰🇿','KZT',100],['uzs','🇺🇿','UZS',1000],['gbp','🇬🇧','GBP',1],['try','🇹🇷','TRY',1]];
+const jget=k=>{try{return JSON.parse(_g(k)||'null')}catch(e){return null}};
+let WX=jget('wx'),FXR=jget('fxr'),wxBusy=0,fxBusy=0,wxTry=0,fxTry=0,CVF='usd',CVT='tjs';
+const deg=t=>{const r=Math.round(t)||0;return(r>0?'+':r<0?'−':'')+Math.abs(r)+'°'};
+const DS=()=>L(['Яш','Дш','Сш','Чш','Пш','Ҷм','Шн'],['Вс','Пн','Вт','Ср','Чт','Пт','Сб']);
+const n2=(v,d)=>v.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+/* рамзи WMO → [нишона, тавсиф, эффект] */
+function wmo(c,day){
+ if(c===0)return[day===0?'🌙':'☀️',L('Соф','Ясно'),''];
+ if(c<=2)return[day===0?'☁️':'🌤️',L('Қисман абрнок','Переменная облачность'),''];
+ if(c===3)return['☁️',L('Абрнок','Пасмурно'),''];
+ if(c===45||c===48)return['🌫️',L('Туман','Туман'),''];
+ if(c>=51&&c<=57)return['🌦️',L('Борони майда','Морось'),'drizzle'];
+ if((c>=61&&c<=67)||(c>=80&&c<=82))return['🌧️',c===65||c===67||c===82?L('Борони сахт','Сильный дождь'):L('Борон','Дождь'),c===65||c===67||c===82?'storm0':'rain'];
+ if((c>=71&&c<=77)||c===85||c===86)return['🌨️',c===75||c===86?L('Барфи сахт','Сильный снег'):L('Барф','Снег'),c===75||c===86?'snowh':'snow'];
+ if(c>=95)return['⛈️',L('Раъду барқ','Гроза'),'storm'];
+ return['🌡️','',''];}
+const wxCity=()=>_g('wxc')||'dushanbe';
+function wxLoc(){if(wxCity()==='gps'){const g=(_g('wxg')||'').split(',').map(Number);if(g.length===2&&g.every(isFinite))return{id:'gps:'+g.map(v=>v.toFixed(2)).join(','),lat:g[0],lon:g[1]}}
+ const x=CITIES.find(z=>z[0]===wxCity())||CITIES[0];return{id:x[0],lat:x[3],lon:x[4]}}
+function near(lat,lon){let b=null,bd=1e9;CITIES.forEach(c=>{const d=Math.hypot(c[3]-lat,(c[4]-lon)*Math.cos(lat*Math.PI/180))*111;if(d<bd){bd=d;b=c}});return bd<35?b:null}
+function wxName(){if(wxCity()==='gps'){const p=wxLoc(),n=near(p.lat,p.lon);return '📍 '+(n?L(n[1],n[2]):L('Ҷойи ман','Моё место'))}const x=CITIES.find(z=>z[0]===wxCity())||CITIES[0];return L(x[1],x[2])}
+const wxNow=()=>WX&&WX.id===wxLoc().id?WX:null;
+async function wxLoad(force){const p=wxLoc();if(wxBusy||!online())return;if(!force&&((WX&&WX.id===p.id&&Date.now()-WX.at<15*6e4)||Date.now()-wxTry<6e4))return;wxBusy=1;wxTry=Date.now();
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`);
+  if(!r.ok)throw 0;const j=await r.json(),c=j.current,d=j.daily;if(!c||!d)throw 0;
+  WX={id:p.id,at:Date.now(),t:c.temperature_2m,f:c.apparent_temperature,h:c.relative_humidity_2m,c:c.weather_code,d:c.is_day,w:c.wind_speed_10m,dl:d.time.map((t,i)=>[t,d.weather_code[i],d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i]])};
+  _s('wx',JSON.stringify(WX));infoDone()}catch(e){}finally{wxBusy=0}}
+async function fxLoad(force){if(fxBusy||!online())return;if(!force&&((FXR&&Date.now()-FXR.at<2*36e5)||Date.now()-fxTry<6e4))return;fxBusy=1;fxTry=Date.now();
+ const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();if(!j.tjs)throw 0;return j},pick=t=>{const o={};CUR.forEach(c=>{const v=t[c[0]];if(v>0)o[c[0]]=1/v});return o};
+ try{let r,pv=null,dt;
+  try{const j=await get('https://latest.currency-api.pages.dev/v1/currencies/tjs.min.json');r=pick(j.tjs);dt=j.date;
+   try{const y=new Date(Date.parse(j.date)-864e5).toISOString().slice(0,10);pv=pick((await get(`https://${y}.currency-api.pages.dev/v1/currencies/tjs.min.json`)).tjs)}catch(e){}}
+  catch(e){const x=await(await fetch('https://open.er-api.com/v6/latest/TJS')).json();if(!x.rates)throw 0;const t={};CUR.forEach(c=>t[c[0]]=x.rates[c[2]]);r=pick(t);dt=iso((x.time_last_update_unix||Date.now()/1e3)*1e3)}
+  if(!r.usd)throw 0;FXR={at:Date.now(),date:dt,r,pv};_s('fxr',JSON.stringify(FXR));infoDone()}catch(e){}finally{fxBusy=0}}
+function infoLoad(force){wxLoad(force);fxLoad(force)}
+function infoDone(){wxFx();if(ME&&tab==='home')draw();if($('ldg')){if($('wxs'))wxSheet();else if($('fxs'))fxSheet()}}
+const rate=c=>FXR&&FXR.r[c[0]]?n2(FXR.r[c[0]]*c[3],2):'—';
+const chg=(c,short)=>{const a=FXR&&FXR.r[c[0]],b=FXR&&FXR.pv&&FXR.pv[c[0]];if(!a||!b||Math.abs(a-b)/b<.0005)return '';const u=a>b;return ` <small class="${u?'up':'dn'}">${u?'▲':'▼'}${short?'':n2(Math.abs(a-b)*c[3],2)}</small>`};
+/* плиткаҳо дар экрани асосӣ */
+function infoH(){setTimeout(()=>infoLoad(false),0);const w=wxNow(),m=w&&wmo(w.c,w.d),t0=w&&w.dl&&w.dl[0];
+ const wt=`<button class="wt" data-a="wx"><h4>${esc(wxName())}</h4>${w?`<div class="tp"><i>${m[0]}</i><b>${deg(w.t)}</b></div><div><small>${m[1]}</small>${t0?`<small>↑${deg(t0[2])} ↓${deg(t0[3])}</small>`:''}</div>`:'<div class="sk" style="width:60%;height:30px"></div><div class="sk" style="width:85%"></div>'}</button>`;
+ const ft=`<button class="wt" data-a="fx"><h4>💱 ${L('Қурби асъор','Курс валют')}</h4>${FXR?CUR.slice(0,3).map(c=>`<div class="fxl"><span>${c[1]} ${c[3]>1?c[3]+' ':''}${c[2]}</span><b>${rate(c)}${chg(c,1)}</b></div>`).join(''):'<div class="sk"></div><div class="sk"></div><div class="sk"></div>'}</button>`;
+ return `<div class="wr">${wt}${ft}</div>`}
+const closeB=()=>`<button class="b3 s" data-a="close">${L('Бастан','Закрыть')}</button>`;
+const loadP=()=>`<p id="ldg" class="empty">${online()?L('Боргирӣ…','Загрузка…'):L('Интернет нест','Нет интернета')}</p>`;
+function wxSheet(){const w=wxNow(),c=wxCity(),on=_g('wxfx')!=='0';let h=`<h2 id="wxs">${esc(wxName())}</h2>`;
+ if(w){const m=wmo(w.c,w.d),at=new Date(w.at);
+  h+=`<div class="wbig"><i>${m[0]}</i><div><b>${deg(w.t)}</b><small>${m[1]}</small></div></div><div class="row"><span>${L('Ҳис мешавад','Ощущается как')}</span><b>${deg(w.f)}</b></div><div class="row"><span>${L('Намнокӣ','Влажность')}</span><b>${Math.round(w.h)}%</b></div><div class="row"><span>${L('Шамол','Ветер')}</span><b>${Math.round(w.w)} ${L('км/соат','км/ч')}</b></div>`;
+  h+=`<div class="fc">${w.dl.map((d,i)=>{const x=wmo(d[1],1),dd=new Date(d[0]+'T12:00');return `<div><span>${i?DS()[dd.getDay()]:L('Имрӯз','Сегодня')}</span><i>${x[0]}</i><b>${deg(d[2])}</b><span>${deg(d[3])}</span>${d[4]>=30?`<em>💧${d[4]}%</em>`:''}</div>`}).join('')}</div>`;
+  h+=`<small style="color:var(--mu);display:block;margin-top:8px">${L('Санаи маълумот','Обновлено')}: ${p2(at.getHours())}:${p2(at.getMinutes())} · Open-Meteo</small>`}
+ else h+=loadP();
+ h+=`<label>${L('Шаҳр','Город')}</label><div class="plg c3">${CITIES.map(x=>`<button data-wc="${x[0]}" aria-pressed="${c===x[0]}">${L(x[1],x[2])}</button>`).join('')}<button data-wc="gps" aria-pressed="${c==='gps'}">📍 ${L('Ҷойи ман','Моё место')}</button></div>`;
+ h+=`<label>${L('Барф ва борон дар экран','Снег и дождь на экране')}</label><div class="seg"><button data-wfx="1" aria-pressed="${on}">${L('Фаъол','Вкл.')}</button><button data-wfx="0" aria-pressed="${!on}">${L('Хомӯш','Выкл.')}</button></div>`;
+ h+=`<label>${L('Пешнамоиш (8 сония)','Предпросмотр (8 секунд)')}</label><div class="seg s3"><button data-pv="snowh">❄️ ${L('Барф','Снег')}</button><button data-pv="rain">🌧️ ${L('Борон','Дождь')}</button><button data-pv="storm">⛈️ ${L('Раъд','Гроза')}</button></div>${closeB()}`;
+ sheetOpen(h);if(!w)wxLoad(true)}
+function setCity(id){if(id!=='gps'){_s('wxc',id);wxSheet();wxLoad(true);if(ME)draw();return}
+ if(!navigator.geolocation){toast(L('Ҷойгиршавӣ дастрас нест','Геолокация недоступна'));return}
+ toast(L('Ҷойи шумо муайян карда мешавад…','Определяем ваше место…'));
+ navigator.geolocation.getCurrentPosition(p=>{_s('wxg',p.coords.latitude.toFixed(3)+','+p.coords.longitude.toFixed(3));_s('wxc','gps');if($('wxs'))wxSheet();wxLoad(true);if(ME)draw()},
+  ()=>toast(L('Ҷойро муайян карда нашуд. Иҷозати ҷойгиршавиро диҳед ё шаҳрро интихоб кунед','Не удалось определить место. Разрешите геолокацию или выберите город')),{timeout:15000,maximumAge:6e5})}
+/* асъор ва мубадила */
+const CVO=[['tjs','🇹🇯','TJS',1]].concat(CUR),tjsOf=id=>id==='tjs'?1:(FXR&&FXR.r[id])||0;
+function fxSheet(){let h=`<h2 id="fxs">💱 ${L('Қурби асъор','Курс валют')}</h2>`;
+ if(!FXR)h+=loadP();
+ else{h+=`<p style="color:var(--mu);font-size:13.5px">${L('Нархи асъор бо сомонӣ','Стоимость в сомони')} · ${dfmt(FXR.date)}</p>`+CUR.map(c=>`<div class="row"><span>${c[1]} ${c[3]>1?c[3]+' ':''}${c[2]}</span><b>${rate(c)} сом.${chg(c)}</b></div>`).join('');
+  const op=s=>CVO.map(o=>`<option value="${o[0]}"${o[0]===s?' selected':''}>${o[1]} ${o[2]}</option>`).join('');
+  h+=`<h2 style="margin-top:18px;font-size:17px">🔁 ${L('Мубодилаи асъор','Конвертер')}</h2><label for="cva">${L('Маблағ','Сумма')}</label><input id="cva" type="number" inputmode="decimal" value="100" min="0"><div class="cv"><select id="cvf" aria-label="${L('Аз асъори','Из валюты')}">${op(CVF)}</select><button data-a="cvsw" aria-label="${L('Ҷои асъорҳоро иваз кардан','Поменять валюты местами')}">⇄</button><select id="cvt" aria-label="${L('Ба асъори','В валюту')}">${op(CVT)}</select></div><div class="cres" id="cvr" aria-live="polite"></div><small style="color:var(--mu)">${L('Қурби миёнаи бозор, тахминӣ. Қурби бонкҳо метавонад каме фарқ кунад.','Средний рыночный курс, ориентировочно. Курс в банках может немного отличаться.')}</small>`}
+ sheetOpen(h+closeB());if(FXR)cvCalc();else fxLoad(true)}
+function cvCalc(){const o=$('cvr');if(!o||!FXR)return;const a=parseFloat($('cva').value)||0,f=tjsOf(CVF),t=tjsOf(CVT);if(!f||!t){o.textContent='—';return}
+ const v=a*f/t,code=(CVO.find(x=>x[0]===CVT)||[])[2];o.textContent=n2(v,v!==0&&Math.abs(v)<1?4:2)+' '+code}
+document.addEventListener('input',e=>{if(e.target.id==='cva')cvCalc()});
+document.addEventListener('change',e=>{if(e.target.id==='cvf'){CVF=e.target.value;cvCalc()}else if(e.target.id==='cvt'){CVT=e.target.value;cvCalc()}});
+/* забон */
+function langSheet(){const c=LANG();sheetOpen(`<h2>🌐 ${L('Забон','Язык')}</h2><div class="lg2"><button data-lg="tg" aria-pressed="${c==='tg'}"><span>🇹🇯</span>Тоҷикӣ</button><button data-lg="ru" aria-pressed="${c==='ru'}"><span>🇷🇺</span>Русский</button></div>${closeB()}`)}
+function setLang(v){_s('lang',v);document.documentElement.lang=v;try{auth.languageCode=v}catch(e){}buzz(10);
+ if(ME)draw();else if($('gl'))loginView();langSheet();trNode(document.body);toast(L('Забон: тоҷикӣ','Язык: русский'))}
+/* ҳисоботи матнӣ барои фиристодан */
+function report(){if(!ME)return;calc();const le=S.act.filter(d=>mine(d)==='lent'),bo=S.act.filter(d=>mine(d)==='borrowed'),t=today();
+ const ln=d=>`• ${oth(d)} — ${fmt(rest(d))} сом.${d.due?` (${L('то','до')} ${dfmt(d.due)}${d.due<t?' ⚠️ '+L('мӯҳлат гузашт','просрочен'):''})`:''}`;
+ const o=[`📊 ${AN()} — ${L('ҳисобот','отчёт')} ${dfmt(t)}`,'',`💚 ${L('Ба ман қарздоранд','Мне должны')}: ${fmt(S.tl)} сом.`,...(le.length?le.map(ln):['—']),'',`❤️ ${L('Ман қарздорам','Я должен')}: ${fmt(S.tb)} сом.`,...(bo.length?bo.map(ln):['—']),'',`⚖️ ${L('Бақия','Итого')}: ${S.n>0?'+':S.n<0?'−':''}${fmt(Math.abs(S.n))} сом.`];
+ if(FXR&&FXR.r.usd&&S.n)o.push(`≈ ${S.n<0?'−':''}$${n2(Math.abs(S.n)/FXR.r.usd,2)}`);
+ share(o.join('\n'))}
+/* барф ва борон дар экран (canvas, бе халал ба пахшкунӣ) */
+const FX={k:'',c:null,x:null,p:[],raf:0,t:0,fl:0,w:0,h:0,pv:0,pvk:''};
+const rmo=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fxKind(){if(FX.pv>Date.now())return FX.pvk;if(_g('wxfx')==='0'||rmo())return '';
+ const q=new URLSearchParams(location.search).get('fx');if(q)return q;
+ const w=wxNow();if(!w||Date.now()-w.at>3*36e5)return '';return wmo(w.c,w.d)[2]}
+function wxFx(){const k=fxKind();if(k===FX.k)return;FX.k=k;
+ if(!k){cancelAnimationFrame(FX.raf);FX.raf=0;if(FX.c){FX.c.remove();FX.c=null}return}
+ if(!FX.c){const c=document.createElement('canvas');c.id='fx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);FX.c=c;FX.x=c.getContext('2d');fxSize()}
+ fxSeed();if(!FX.raf){FX.t=performance.now();FX.raf=requestAnimationFrame(fxLoop)}}
+function fxSize(){const d=Math.min(2,window.devicePixelRatio||1);FX.w=innerWidth;FX.h=innerHeight;FX.c.width=Math.round(FX.w*d);FX.c.height=Math.round(FX.h*d);FX.x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',()=>{if(FX.c){fxSize();fxSeed()}});
+const isSnow=k=>/^snow/.test(k);
+function fxSeed(){const k=FX.k,a=FX.w*FX.h,s=isSnow(k);const n=Math.min(s?170:230,Math.round(a/(s?(k==='snowh'?4200:8500):(k==='drizzle'?16000:k==='rain'?7000:4200))));FX.p=Array.from({length:n},()=>fxP(s,1))}
+function fxP(s,any){return s?{x:Math.random()*FX.w,y:any?Math.random()*FX.h:-6,r:1+Math.random()*2.8,v:.35+Math.random()*.8,ph:Math.random()*6.28,o:.45+Math.random()*.5}
+ :{x:Math.random()*(FX.w+120)-20,y:any?Math.random()*FX.h:-20-Math.random()*80,l:10+Math.random()*16,v:9+Math.random()*7,o:.22+Math.random()*.35}}
+function fxLoop(t){FX.raf=0;if(!FX.c)return;const dt=Math.min(3,(t-FX.t)/16.7),x=FX.x,k=FX.k,lt=isLight();FX.t=t;x.clearRect(0,0,FX.w,FX.h);
+ if(isSnow(k)){x.fillStyle=lt?'#8EA6D4':'#fff';for(const p of FX.p){p.y+=p.v*dt*(1+p.r/4);p.ph+=.015*dt;p.x+=Math.sin(p.ph)*.45*dt;if(p.y>FX.h+6)Object.assign(p,fxP(1,0));if(p.x<-6)p.x=FX.w+6;else if(p.x>FX.w+6)p.x=-6;x.globalAlpha=p.o;x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}}
+ else{const sl=.18;x.strokeStyle=lt?'#4A6AB0':'#C8D8FF';x.lineWidth=1.2;x.lineCap='round';
+  for(const p of FX.p){p.y+=p.v*dt;p.x-=p.v*sl*dt;if(p.y>FX.h+20)Object.assign(p,fxP(0,0));x.globalAlpha=p.o;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+p.l*sl,p.y-p.l);x.stroke()}
+  if(k==='storm'){if(FX.fl<.02&&Math.random()<.004*dt)FX.fl=1;if(FX.fl>=.02){x.globalAlpha=FX.fl*.28;x.fillStyle='#fff';x.fillRect(0,0,FX.w,FX.h);FX.fl*=Math.pow(.88,dt)}}}
+ x.globalAlpha=1;
+ if(FX.pv&&FX.pv<=Date.now()){FX.pv=0;wxFx();if(!FX.c||FX.raf)return}
+ FX.raf=requestAnimationFrame(fxLoop)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+ if(s.a==='lang')langSheet();else if(s.lg)setLang(s.lg);else if(s.a==='wx')wxSheet();else if(s.a==='fx')fxSheet();else if(s.a==='report')report();
+ else if(s.wc)setCity(s.wc);else if(s.wfx){_s('wxfx',s.wfx);wxFx();wxSheet()}
+ else if(s.pv){if(rmo()){toast(L('Дар телефон «кам кардани ҳаракат» фаъол аст','На телефоне включено «уменьшение движения»'));return}FX.pv=Date.now()+8000;FX.pvk=s.pv;wxFx();sheetClose()}
+ else if(s.a==='cvsw'){[CVF,CVT]=[CVT,CVF];$('cvf').value=CVF;$('cvt').value=CVT;cvCalc()}});
+wxFx();
 </script></body></html>
