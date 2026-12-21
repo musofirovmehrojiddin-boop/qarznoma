@@ -1,0 +1,166 @@
+// Қарзнома — огоҳиҳои фаврӣ (Cloudflare Worker).
+// Барнома пас аз ҳар амал (қарзи нав, тасдиқ, пардохт, дархости обуна) POST {d:id} ё {r:id} мефиристад
+// бо Firebase ID token. Worker ҳуҷҷатро аз Firestore мехонад, санҷида огоҳиро тавассути FCM мефиристад
+// ва дар ҳуҷҷат `nf` мегузорад, то скрипти GitHub (notify.mjs) онро дубора нафиристад.
+// Secret: FIREBASE_SA (JSON-и калиди хидматии Firebase).
+
+const PROJECT = 'qarz-7b9e7';
+const ADMIN = 'musofirovmehrojiddin@gmail.com';
+const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+const FRESH = 5 * 60e3; // танҳо амалҳои 5 дақиқаи охир
+
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Max-Age': '86400' };
+const res = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', ...CORS } });
+
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ub64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const enc = s => new TextEncoder().encode(s);
+
+// ---- санҷиши Firebase ID token ----
+let jwks = null, jwksExp = 0;
+async function verifyId(tok) {
+  const [h, p, sig] = (tok || '').split('.');
+  if (!sig) throw new Error('no token');
+  const hd = JSON.parse(new TextDecoder().decode(ub64(h))), pl = JSON.parse(new TextDecoder().decode(ub64(p)));
+  const now = Date.now() / 1000;
+  if (pl.aud !== PROJECT || pl.iss !== 'https://securetoken.google.com/' + PROJECT || pl.exp < now || pl.iat > now + 300 || !pl.sub) throw new Error('bad claims');
+  if (!jwks || Date.now() > jwksExp) {
+    const r = await fetch('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');
+    jwks = (await r.json()).keys; jwksExp = Date.now() + 3600e3;
+  }
+  const jwk = jwks.find(k => k.kid === hd.kid);
+  if (!jwk || hd.alg !== 'RS256') throw new Error('bad key');
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  if (!(await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, ub64(sig), enc(h + '.' + p)))) throw new Error('bad sig');
+  if (!pl.email || pl.email_verified === false) throw new Error('no email');
+  return pl.email.toLowerCase();
+}
+
+// ---- калиди хидматӣ → access token ----
+let at = null, atExp = 0;
+async function access(env) {
+  if (at && Date.now() < atExp) return at;
+  const sa = JSON.parse(env.FIREBASE_SA), now = Math.floor(Date.now() / 1000);
+  const h = b64u(enc(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const c = b64u(enc(JSON.stringify({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/datastore https://www.googleapis.com/auth/firebase.messaging', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })));
+  const pem = sa.private_key.replace(/-----[^-]+-----|\s/g, '');
+  const key = await crypto.subtle.importKey('pkcs8', ub64(pem), { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const s = b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, enc(h + '.' + c)));
+  const r = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=' + h + '.' + c + '.' + s });
+  const j = await r.json();
+  if (!j.access_token) throw new Error('token: ' + JSON.stringify(j));
+  at = j.access_token; atExp = Date.now() + (j.expires_in - 120) * 1000;
+  return at;
+}
+
+// ---- Firestore REST ----
+const val = v => v == null ? null : 'stringValue' in v ? v.stringValue : 'integerValue' in v ? Number(v.integerValue) : 'doubleValue' in v ? v.doubleValue
+  : 'booleanValue' in v ? v.booleanValue : 'nullValue' in v ? null : 'arrayValue' in v ? (v.arrayValue.values || []).map(val)
+  : 'mapValue' in v ? obj(v.mapValue.fields) : 'timestampValue' in v ? Date.parse(v.timestampValue) : null;
+const obj = f => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, val(v)]));
+// nf-ро танҳо агар ҳоло ҳамон набошад мегузорем (ду дархости якхела → як огоҳӣ)
+async function claim(t, path, nf, upd) {
+  const name = `projects/${PROJECT}/databases/(default)/documents/${path}`;
+  const r = await fetch(`${FS.replace(/\/documents$/, '')}/documents:commit`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ writes: [{ update: { name, fields: { nf: { stringValue: nf } } }, updateMask: { fieldPaths: ['nf'] }, currentDocument: { updateTime: upd } }] }),
+  });
+  return r.ok;
+}
+async function tokensOf(t, email) {
+  const r = await fetch(`${FS}:runQuery`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'users' }], where: { fieldFilter: { field: { fieldPath: 'email' }, op: 'EQUAL', value: { stringValue: email } } }, limit: 1 } }),
+  });
+  const row = (await r.json()).find(x => x.document);
+  return row ? { name: row.document.name, tok: obj(row.document.fields).tok || [] } : null;
+}
+
+// ---- FCM ----
+async function push(t, env, email, title, body, k) {
+  const u = await tokensOf(t, email);
+  if (!u || !u.tok.length) return 0;
+  let n = 0; const dead = [];
+  await Promise.all(u.tok.map(async tk => {
+    const r = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
+      method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: {
+        token: tk, notification: { title, body }, data: { k: k || '' },
+        android: { priority: 'HIGH', ttl: '259200s', notification: { color: '#2F8CFF', channel_id: 'qarz', sound: 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX' } },
+        webpush: { headers: { Urgency: 'high' }, notification: { icon: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/icon-192.png' }, fcm_options: { link: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/' } },
+      } }),
+    });
+    if (r.ok) n++;
+    else { const e = await r.text(); if (/UNREGISTERED|INVALID_ARGUMENT|NOT_FOUND/.test(e)) dead.push(tk); }
+  }));
+  if (dead.length) await fetch(`${FS.replace(/\/documents$/, '')}/documents:commit`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ writes: [{ transform: { document: u.name, fieldTransforms: [{ fieldPath: 'tok', removeAllFromArray: { values: dead.map(x => ({ stringValue: x })) } }] } }] }),
+  }).catch(() => {});
+  return n;
+}
+
+const fmt = n => Math.round(n * 100) / 100 + '';
+const rest = d => Math.max(0, Math.round((d.amount - (d.paid || 0)) * 100) / 100);
+
+async function onDebt(t, env, me, id) {
+  const r = await fetch(`${FS}/debts/${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return { skip: 'no doc' };
+  const raw = await r.json(), d = obj(raw.fields), now = Date.now();
+  if (!(d.emails || []).includes(me)) return { skip: 'not yours' };
+  let to, title, body, nf;
+  if (!d.ev && d.status === 'pending') { // қарзи нав
+    if (d.createdByEmail !== me || now - d.createdAt > FRESH) return { skip: 'old' };
+    nf = 'c' + d.createdAt; to = d.emails.find(e => e !== me);
+    title = 'Қарзи нав — тасдиқ лозим'; body = `${d.createdByName}: ${fmt(d.amount)} сом. Ворид шуда тасдиқ ё рад кунед.`;
+  } else {
+    if (d.evBy !== me || now - (d.u || 0) > FRESH) return { skip: 'old' };
+    nf = 'e' + d.u; to = d.emails.find(e => e !== me);
+    const who = me === d.lenderEmail ? d.lenderName : d.borrowerName;
+    const a = d.pendingPay ? fmt(d.pendingPay.a) : (d.payments && d.payments.length ? fmt(d.payments[d.payments.length - 1].a) : '');
+    const T = {
+      confirmed: ['Қарз тасдиқ шуд ✅', `${who} қарзи ${fmt(d.amount)} сом.-ро тасдиқ кард.`],
+      rejected: ['Қарз рад шуд ❌', `${who} қарзи ${fmt(d.amount)} сом.-ро рад кард.`],
+      pay: ['Пардохт — тасдиқ лозим 💳', `${who} пардохти ${a} сом.-ро хабар дод. Тасдиқ кунед.`],
+      payok: ['Пардохт тасдиқ шуд ✅', `${who} пардохти ${a} сом.-ро тасдиқ кард. Боқӣ: ${fmt(rest(d))} сом.`],
+      payno: ['Пардохт рад шуд', `${who} пардохтро рад кард.`],
+      recv: ['Пардохт сабт шуд 💵', `${who} пардохти ${a} сом.-и шуморо гирифт. Боқӣ: ${fmt(rest(d))} сом.`],
+      settled: ['Қарз баста шуд ✅', `${who} қарзи ${fmt(d.amount)} сом.-ро пурра баста кард. Боқӣ: 0 сом.`],
+    }[d.ev];
+    if (!T) return { skip: 'no event' };
+    [title, body] = T;
+  }
+  if (!to || d.nf === nf) return { skip: 'done' };
+  if (!(await claim(t, 'debts/' + id, nf, raw.updateTime))) return { skip: 'race' };
+  return { sent: await push(t, env, to, title, body) };
+}
+
+async function onReq(t, env, me, id) {
+  const r = await fetch(`${FS}/payreq/${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return { skip: 'no doc' };
+  const raw = await r.json(), q = obj(raw.fields), now = Date.now();
+  let to, title, body, nf;
+  if (q.status === 'new' && q.email === me && now - q.at < FRESH) { nf = 'n' + q.at; to = ADMIN; title = 'Дархости обуна 🧾'; body = `${q.email}: ${q.months} моҳ, ${fmt(q.amount)} сом.`; }
+  else if (me === ADMIN && (q.status === 'ok' || q.status === 'no') && now - (q.done || 0) < FRESH) {
+    nf = 'd' + q.done; to = q.email;
+    [title, body] = q.status === 'ok' ? ['Premium фаъол шуд 👑', `Обунаи ${q.months}-моҳа фаъол шуд. Ташаккур!`] : ['Дархости обуна рад шуд', 'Агар хато бошад, ба админ нависед.'];
+  } else return { skip: 'old' };
+  if (q.nf === nf) return { skip: 'done' };
+  if (!(await claim(t, 'payreq/' + id, nf, raw.updateTime))) return { skip: 'race' };
+  return { sent: await push(t, env, to, title, body) };
+}
+
+export default {
+  async fetch(req, env) {
+    if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    if (req.method !== 'POST') return res({ ok: true, name: 'qarznoma-push' });
+    let me;
+    try { me = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
+    try {
+      const b = await req.json(), id = String(b.d || b.r || '');
+      if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return res({ error: 'id' }, 400);
+      const t = await access(env);
+      return res(b.d ? await onDebt(t, env, me, id) : await onReq(t, env, me, id));
+    } catch (e) { return res({ error: String(e.message || e).slice(0, 200) }, 500); }
+  },
+};

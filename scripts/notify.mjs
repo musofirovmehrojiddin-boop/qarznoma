@@ -31,12 +31,13 @@ const add = (email, title, body) => { if (email) out.push({ email: email.toLower
 // 1) Қарзҳои нав → қарзгиранда тасдиқ кунад
 for (const s of (await db.collection('debts').where('createdAt', '>', last).get()).docs) {
   const d = s.data();
-  if (d.status !== 'pending') continue;
+  if (d.status !== 'pending' || d.nf === 'c' + d.createdAt) continue; // Worker аллакай фиристод
   const to = d.emails.find(e => e !== d.createdByEmail);
   add(to, 'Қарзи нав — тасдиқ лозим', `${d.createdByName}: ${fmt(d.amount)} сом. Ворид шуда тасдиқ ё рад кунед.`);
 }
 // 2) Амалҳо дар қарзҳо (тасдиқ, рад, пардохт)
 for (const s of (await db.collection('debts').where('u', '>', last).get()).docs) {
+  if (s.data().nf === 'e' + s.data().u) continue; // Worker аллакай фиристод
   const d = s.data(), by = d.evBy, who = nameOf(d, by) || by, to = d.emails.find(e => e !== by);
   const a = d.pendingPay ? fmt(d.pendingPay.a) : (d.payments && d.payments.length ? fmt(d.payments[d.payments.length - 1].a) : '');
   const T = {
@@ -53,10 +54,11 @@ for (const s of (await db.collection('debts').where('u', '>', last).get()).docs)
 // 3) Дархостҳои обуна → админ; тасдиқшуда → корбар
 for (const s of (await db.collection('payreq').where('at', '>', last).get()).docs) {
   const r = s.data();
-  if (r.status === 'new') add(ADMIN, 'Дархости обуна 🧾', `${r.email}: ${r.months} моҳ, ${fmt(r.amount)} сом.`);
+  if (r.status === 'new' && r.nf !== 'n' + r.at) add(ADMIN, 'Дархости обуна 🧾', `${r.email}: ${r.months} моҳ, ${fmt(r.amount)} сом.`);
 }
 for (const s of (await db.collection('payreq').where('done', '>', last).get()).docs) {
   const r = s.data();
+  if (r.nf === 'd' + r.done) continue;
   if (r.status === 'ok') add(r.email, 'Premium фаъол шуд 👑', `Обунаи ${r.months}-моҳа фаъол шуд. Ташаккур!`);
   if (r.status === 'no') add(r.email, 'Дархости обуна рад шуд', 'Агар хато бошад, ба админ нависед.');
 }

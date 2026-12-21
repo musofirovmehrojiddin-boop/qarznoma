@@ -202,6 +202,8 @@ const freeN=()=>{const n=parseInt(cfg.freeLimit);return n>=0?n:FREE};
 const $=id=>document.getElementById(id),M=$('main');
 if(location.protocol==='file:'){M.innerHTML='<div class="cd c">Лутфан сайтро бо суроғаи https:// кушоед.</div>';throw new Error('file')}
 firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore();
+/* огоҳии фаврӣ ба корбар (Cloudflare Worker) */
+const PUSH='https://qarznoma-push.qarznoma.workers.dev/',ping=o=>{try{const u=auth.currentUser;if(!PUSH||!u)return;u.getIdToken().then(t=>fetch(PUSH,{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true})).catch(()=>{})}catch(e){}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),dt=n=>new Date(n).toLocaleDateString('ru-RU'),fm=n=>Math.round(n).toLocaleString('ru-RU');
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)};
 const MN=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
@@ -339,8 +341,8 @@ M.addEventListener('click',async e=>{const b=e.target.closest('button,img[data-z
    if(d.rq==='ok'){const x=us.find(y=>y.id===r.uid);if(!x){toast('Корбар ёфт нашуд');return}if(!confirm(r.email+' — '+r.months+' моҳ Premium фаъол шавад?'))return;b.disabled=true;
     await db.collection('users').doc(x.id).update({premiumUntil:Math.max(now(),x.premiumUntil||0)+r.months*30*DAY});
     await db.collection('payments').add({uid:x.id,email:x.email,amount:r.amount,months:r.months,at:now()});
-    await db.collection('payreq').doc(r.id).update({status:'ok',done:now(),img:DEL});toast('Обуна фаъол шуд 👑')}
-   else{if(!confirm('Дархости '+r.email+' рад шавад?'))return;await db.collection('payreq').doc(r.id).update({status:'no',done:now(),img:DEL});toast('Рад шуд')}}
+    await db.collection('payreq').doc(r.id).update({status:'ok',done:now(),img:DEL});ping({r:r.id});toast('Обуна фаъол шуд 👑')}
+   else{if(!confirm('Дархости '+r.email+' рад шавад?'))return;await db.collection('payreq').doc(r.id).update({status:'no',done:now(),img:DEL});ping({r:r.id});toast('Рад шуд')}}
   else if(b.id==='erc'){if(!errs.length||!confirm('Ҳамаи хатогиҳо тоза шаванд?'))return;const bt=db.batch();errs.forEach(x=>bt.delete(db.collection('errs').doc(x.id)));await bt.commit();toast('Тоза шуд')}
   else if(d.fl){flTouched=true;const e=$('flv');e.textContent=Math.max(0,Math.min(100,(+e.textContent||0)+(+d.fl)))}
   else if(b.id==='fls'){const n=+$('flv').textContent;await db.collection('config').doc('app').set({freeLimit:n},{merge:true});flTouched=false;toast('Ҳадди ройгон: '+n)}
