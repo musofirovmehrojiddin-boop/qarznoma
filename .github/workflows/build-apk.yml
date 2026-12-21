@@ -44,6 +44,7 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           grep -q "POST_NOTIFICATIONS" $M || sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' $M
           grep -q "android.permission.CAMERA" $M || sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application#' $M
+          grep -q "default_notification_channel_id" $M || sed -i 's#</application>#    <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="qarz" />\n    </application>#' $M
           cat $M
 
       - name: Version and build settings

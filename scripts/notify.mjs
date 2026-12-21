@@ -11,6 +11,8 @@ else initializeApp({ credential: cert(JSON.parse(SA)) });
 const db = getFirestore(), fcm = getMessaging();
 const ADMIN = 'musofirovmehrojiddin@gmail.com', SITE = 'https://musofirovmehrojiddin-boop.github.io/qarznoma/';
 const DRY = process.env.DRY_RUN === '1';
+// Android: high priority + канали 'qarz' (дар барнома сохта мешавад) — огоҳӣ вақте барнома пӯшида аст ҳам бо садо меояд
+const AND = { priority: 'high', ttl: 3 * 864e5, notification: { color: '#2F8CFF', channelId: 'qarz', sound: 'default', defaultVibrateTimings: true, visibility: 'public', notificationPriority: 'PRIORITY_MAX' } };
 
 const fmt = n => Math.round(n * 100) / 100 + '';
 const nameOf = (d, email) => email === d.lenderEmail ? d.lenderName : d.borrowerName;
@@ -104,7 +106,7 @@ if (bcast.length) {
         tokens: part.map(x => x[0]),
         notification: { title: m.title, body: m.body },
         data: { k: m.k },
-        android: { priority: 'high', notification: { color: '#2F8CFF' } },
+        android: AND,
         webpush: { notification: { icon: SITE + 'icon-192.png', badge: SITE + 'icon-192.png' }, fcmOptions: { link: SITE } },
       });
       sent += r.successCount;
@@ -123,7 +125,7 @@ for (const [email, msgs] of Object.entries(byEmail)) {
     const r = await fcm.sendEachForMulticast({
       tokens: tok,
       notification: { title: m.title, body: m.body },
-      android: { priority: 'high', notification: { color: '#2F8CFF' } },
+      android: AND,
       webpush: { notification: { icon: SITE + 'icon-192.png', badge: SITE + 'icon-192.png' }, fcmOptions: { link: SITE } },
     });
     sent += r.successCount;
