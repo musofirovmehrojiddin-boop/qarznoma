@@ -13,6 +13,16 @@ service cloud.firestore {
     function proposePay() { return only(['pendingPay']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() == null && newPay() != null && newPay().by == me() && newPay().a > 0 && newPay().a <= resource.data.amount - resource.data.paid && request.resource.data.paid == resource.data.paid; }
     function acceptPay() { return only(['paid','pendingPay','payments']) && resource.data.status == 'confirmed' && request.resource.data.status == 'confirmed' && oldPay() != null && oldPay().by != me() && newPay() == null && request.resource.data.paid == resource.data.paid + oldPay().a && request.resource.data.paid <= resource.data.amount; }
     function dropPay() { return only(['pendingPay']) && oldPay() != null && newPay() == null && request.resource.data.paid == resource.data.paid && request.resource.data.status == resource.data.status; }
+    // Ҳисобкунаки якумрии қарзҳои додашуда: ҳар қарзи нав given-ро +1 мекунад
+    function uPath() { return /databases/$(db)/documents/users/$(request.auth.uid); }
+    function cfgPath() { return /databases/$(db)/documents/config/app; }
+    function freeLimit() { return exists(cfgPath()) ? get(cfgPath()).data.get('freeLimit', 5) : 5; }
+    function canGive() {
+      let before = get(uPath()).data;
+      let after = getAfter(uPath()).data;
+      return after.get('given', 0) == before.get('given', 0) + 1
+          && (after.get('premiumUntil', 0) > request.time.toMillis() || after.get('given', 0) <= freeLimit());
+    }
     function canDelete() {
       return (resource.data.status == 'pending' && resource.data.createdByEmail == me())
           || (resource.data.status == 'confirmed' && resource.data.paid >= resource.data.amount)
@@ -21,10 +31,11 @@ service cloud.firestore {
 
     match /users/{u} {
       allow read: if signed() && request.auth.uid == u || admin();
-      allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0;
+      allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0 && request.resource.data.get('given', 0) == 0;
       allow update: if signed() && request.auth.uid == u
                     && request.resource.data.premiumUntil == resource.data.premiumUntil
                     && request.resource.data.get('blocked', false) == resource.data.get('blocked', false)
+                    && request.resource.data.get('given', 0) >= resource.data.get('given', 0)
                     || admin();
       allow delete: if admin();
     }
@@ -32,7 +43,7 @@ service cloud.firestore {
     // Админ қарзҳоро НАМЕБИНАД (на маблағ, на номҳо)
     match /debts/{id} {
       allow read: if signed() && me() in resource.data.emails;
-      allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && request.resource.data.paid == 0 && request.resource.data.amount > 0;
+      allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && canGive() && request.resource.data.paid == 0 && request.resource.data.amount > 0;
       allow update: if signed() && me() in resource.data.emails && base() && (answerDebt() || proposePay() || acceptPay() || dropPay());
       allow delete: if signed() && me() in resource.data.emails && canDelete();
     }
