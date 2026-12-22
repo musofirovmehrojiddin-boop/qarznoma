@@ -339,7 +339,7 @@ trNode(document.body);
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='3.5',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='3.6',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -501,7 +501,7 @@ const itH=d=>{const t=mine(d),r=rest(d),pc=Math.min(100,(d.paid||0)/d.amount*100
  return `<button class="it ${t}${(d.status==='confirmed'&&r===0)||d.status==='rejected'?' done':''}" data-id="${d.id}"><div class="ic">${esc(oth(d).charAt(0).toUpperCase())}</div><div class="mid"><b>${esc(oth(d))}</b><small>${sub}</small><div class="bar"><i style="width:${pc}%"></i></div></div><div class="amt">${t==='lent'?'+':'−'}${fmt(r||d.amount)}<br><small>${un(d)}</small></div></button>`};
 const listH=()=>{if(flt==='hist')return histH();if(flt==='people')return peopleH();const L=D.filter(d=>!(d.status==='rejected'&&d.createdByEmail!==ME)&&!(d.status==='pending'&&d.createdByEmail!==ME)).filter(d=>flt==='all'||(flt==='paid'?d.status==='confirmed'&&rest(d)===0:mine(d)===flt)).filter(d=>!q||oth(d).toLowerCase().includes(q)).sort((a,b)=>b.createdAt-a.createdAt);return L.map(itH).join('')||'<div class="empty">Қарз ёфт нашуд</div>'};
 const quote=()=>{const x=QT[Math.floor(Date.now()/864e5)%QT.length];return `<section class="qt"><div class="qm">❝</div><p>${x[0]}</p><small>${x[1]}</small></section>`};
-/* вақти минтақаи корбар (аз рӯи ҷойгиршавӣ/шаҳри обу ҳаво), вагарна вақти телефон */
+/* вақти минтақаи корбар (аз рӯи ҷойгиршавӣ), вагарна вақти телефон */
 function lnow(){const o=typeof wxOff==='function'?wxOff():null,n=new Date();return o==null?n:new Date(n.getTime()+(o+n.getTimezoneOffset()*60)*1e3)}
 function greet(){const h=lnow().getHours();return h>=5&&h<12?L('Субҳ ба хайр','Доброе утро'):h>=12&&h<17?L('Рӯз ба хайр','Добрый день'):h>=17&&h<23?L('Шом ба хайр','Добрый вечер'):L('Шаб ба хайр','Доброй ночи')}
 const tm=n=>p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds());
@@ -790,25 +790,28 @@ function wmo(c,day){
  if((c>=71&&c<=77)||c===85||c===86)return['🌨️',c===75||c===86?L('Барфи сахт','Сильный снег'):L('Барф','Снег'),c===75||c===86?'snowh':'snow'];
  if(c>=95)return['⛈️',L('Раъду барқ','Гроза'),'storm'];
  return['🌡️','',''];}
-const wxCity=()=>_g('wxc')||'gps';
+/* обу ҳаво танҳо аз рӯи ҷойи корбар; CITIES танҳо барои номи ҷой */
+if(WX&&!/^gps:/.test(WX.id))WX=null;
 const wxGps=()=>{const g=(_g('wxg')||'').split(',').map(Number);return g.length===2&&g.every(isFinite)?g:null};
-function wxLoc(){if(wxCity()==='gps'){const g=wxGps();if(g)return{id:'gps:'+g.map(v=>v.toFixed(2)).join(','),lat:g[0],lon:g[1]}}
- const x=CITIES.find(z=>z[0]===wxCity())||CITIES[0];return{id:x[0],lat:x[3],lon:x[4]}}
+function wxLoc(){const g=wxGps();return g?{id:'gps:'+g.map(v=>v.toFixed(2)).join(','),lat:+g[0].toFixed(2),lon:+g[1].toFixed(2)}:null}
 function near(lat,lon){let b=null,bd=1e9;CITIES.forEach(c=>{const d=Math.hypot(c[3]-lat,(c[4]-lon)*Math.cos(lat*Math.PI/180))*111;if(d<bd){bd=d;b=c}});return bd<35?b:null}
-function wxName(){if(wxCity()==='gps'&&wxGps()){const p=wxLoc(),n=near(p.lat,p.lon);return '📍 '+(n?L(n[1],n[2]):L('Ҷойи ман','Моё место'))}const x=CITIES.find(z=>z[0]===wxLoc().id)||CITIES[0];return L(x[1],x[2])}
-/* ҷойгиршавии худкор: дар реҷаи «Ҷойи ман» (пешфарз) ҳар 30 дақиқа хомӯшона нав мешавад */
-let gpsBusy=0;
-function gpsSave(p){const o=wxLoc().id;_s('wxg',p.coords.latitude.toFixed(3)+','+p.coords.longitude.toFixed(3));_s('wxgt',String(Date.now()));_s('wxgd','');
- if(wxLoc().id!==o){if($('wxs'))wxSheet();wxLoad(true);if(ME)draw()}}
-function gpsAuto(){if(wxCity()!=='gps'||gpsBusy||!navigator.geolocation||_g('wxgd')==='1')return;
- if(wxGps()&&Date.now()-(+_g('wxgt')||0)<30*6e4)return;gpsBusy=1;
- navigator.geolocation.getCurrentPosition(p=>{gpsBusy=0;gpsSave(p)},e=>{gpsBusy=0;if(e&&e.code===1)_s('wxgd','1')},{timeout:20000,maximumAge:15*6e4,enableHighAccuracy:false})}
-const wxNow=()=>WX&&WX.id===wxLoc().id?WX:null;
-async function wxLoad(force){const p=wxLoc();if(wxBusy||!online())return;if(!force&&((WX&&WX.id===p.id&&Date.now()-WX.at<15*6e4)||Date.now()-wxTry<6e4))return;wxBusy=1;wxTry=Date.now();
+function wxName(){const p=wxLoc(),n=p&&near(p.lat,p.lon);return p?'📍 '+(n?L(n[1],n[2]):L('Ҷойи ман','Моё место')):L('Обу ҳаво','Погода')}
+/* ҷойгиршавии худкор: ҳар 30 дақиқа нав мешавад. Рад шудани иҷозат захира намешавад — дар кушодани навбатӣ боз мепурсем */
+let gpsBusy=0,gpsErr=0,gpsNo=0,gpsTry=0;
+function gpsUi(){if($('wxs'))wxSheet();if(ME&&tab==='home')draw()}
+function gpsSave(p){const o=wxLoc();_s('wxg',p.coords.latitude.toFixed(3)+','+p.coords.longitude.toFixed(3));_s('wxgt',String(Date.now()));
+ if(!o||wxLoc().id!==o.id){gpsUi();wxLoad(true)}}
+function gpsAuto(force){if(!navigator.geolocation){gpsErr=2;return}
+ if(!force&&(gpsBusy||gpsNo>1||Date.now()-gpsTry<6e4||(wxGps()&&Date.now()-(+_g('wxgt')||0)<30*6e4)))return;gpsBusy=1;gpsTry=Date.now();
+ const geo=(ok,no,o)=>navigator.geolocation.getCurrentPosition(ok,no,o),ok=p=>{gpsBusy=gpsErr=gpsNo=0;gpsSave(p)},no=e=>{gpsBusy=0;gpsErr=e&&e.code===1?1:2;if(gpsErr===1)gpsNo++;if(!wxLoc())gpsUi()};
+ // аввал зуд (Wi-Fi/шабака), агар нашуд — бо GPS
+ geo(ok,e=>e&&e.code===1?no(e):geo(ok,no,{timeout:30000,maximumAge:36e5,enableHighAccuracy:true}),{timeout:12000,maximumAge:15*6e4,enableHighAccuracy:false})}
+const wxNow=()=>{const p=wxLoc();return p&&WX&&WX.id===p.id?WX:null};
+async function wxLoad(force){const p=wxLoc();if(!p||wxBusy||!online())return;if(!force&&((WX&&WX.id===p.id&&Date.now()-WX.at<15*6e4)||Date.now()-wxTry<6e4))return;wxBusy=1;wxTry=Date.now();
  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`);
   if(!r.ok)throw 0;const j=await r.json(),c=j.current,d=j.daily;if(!c||!d)throw 0;
   WX={id:p.id,at:Date.now(),o:isFinite(j.utc_offset_seconds)?j.utc_offset_seconds:null,t:c.temperature_2m,f:c.apparent_temperature,h:c.relative_humidity_2m,c:c.weather_code,d:c.is_day,w:c.wind_speed_10m,dl:d.time.map((t,i)=>[t,d.weather_code[i],d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i]])};
-  _s('wx',JSON.stringify(WX));infoDone()}catch(e){}finally{wxBusy=0}}
+  _s('wx',JSON.stringify(WX));infoDone()}catch(e){}finally{wxBusy=0;const q=wxLoc();if(q&&q.id!==p.id)wxLoad(true)}} // ҷой ҳангоми боргирӣ иваз шуд
 async function fxLoad(force){if(fxBusy||!online())return;if(!force&&((FXR&&Date.now()-FXR.at<2*36e5)||Date.now()-fxTry<6e4))return;fxBusy=1;fxTry=Date.now();
  const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();if(!j.tjs)throw 0;return j},pick=t=>{const o={};CUR.forEach(c=>{const v=t[c[0]];if(v>0)o[c[0]]=1/v});return o};
  try{let r,pv=null,dt;
@@ -816,7 +819,7 @@ async function fxLoad(force){if(fxBusy||!online())return;if(!force&&((FXR&&Date.
    try{const y=new Date(Date.parse(j.date)-864e5).toISOString().slice(0,10);pv=pick((await get(`https://${y}.currency-api.pages.dev/v1/currencies/tjs.min.json`)).tjs)}catch(e){}}
   catch(e){const x=await(await fetch('https://open.er-api.com/v6/latest/TJS')).json();if(!x.rates)throw 0;const t={};CUR.forEach(c=>t[c[0]]=x.rates[c[2]]);r=pick(t);dt=iso((x.time_last_update_unix||Date.now()/1e3)*1e3)}
   if(!r.usd)throw 0;FXR={at:Date.now(),date:dt,r,pv};_s('fxr',JSON.stringify(FXR));infoDone()}catch(e){}finally{fxBusy=0}}
-function infoLoad(force){gpsAuto();wxLoad(force);fxLoad(force)}
+function infoLoad(force){gpsAuto(force&&!gpsBusy&&gpsErr!==1);wxLoad(force);fxLoad(force)}
 /* фарқи вақти минтақа аз UTC (сония), аз ҷавоби Open-Meteo */
 function wxOff(){const w=wxNow()||WX;return w&&w.o!=null?w.o:null}
 /* таймер: вақте барнома кушода аст, ҷой ва обу ҳаво худ нав мешаванд; табрик бо гузашти вақт иваз мешавад */
@@ -827,26 +830,22 @@ const rate=c=>FXR&&FXR.r[c[0]]?n2(FXR.r[c[0]]*c[3],2):'—';
 const chg=(c,short)=>{const a=FXR&&FXR.r[c[0]],b=FXR&&FXR.pv&&FXR.pv[c[0]];if(!a||!b||Math.abs(a-b)/b<.0005)return '';const u=a>b;return ` <small class="${u?'up':'dn'}">${u?'▲':'▼'}${short?'':n2(Math.abs(a-b)*c[3],2)}</small>`};
 /* плиткаҳо дар экрани асосӣ */
 function infoH(){setTimeout(()=>infoLoad(false),0);const w=wxNow(),m=w&&wmo(w.c,w.d),t0=w&&w.dl&&w.dl[0];
- const wt=`<button class="wt" data-a="wx"><h4>${esc(wxName())}</h4>${w?`<div class="tp"><i>${m[0]}</i><b>${deg(w.t)}</b></div><div><small>${m[1]}</small>${t0?`<small>↑${deg(t0[2])} ↓${deg(t0[3])}</small>`:''}</div>`:'<div class="sk" style="width:60%;height:30px"></div><div class="sk" style="width:85%"></div>'}</button>`;
+ const wt=`<button class="wt" data-a="wx"><h4>${esc(wxName())}</h4>${w?`<div class="tp"><i>${m[0]}</i><b>${deg(w.t)}</b></div><div><small>${m[1]}</small>${t0?`<small>↑${deg(t0[2])} ↓${deg(t0[3])}</small>`:''}</div>`:!wxLoc()&&gpsErr?`<div class="tp"><i>📍</i></div><small style="white-space:normal">${L('Ҷойи шумо муайян нашуд. Пахш кунед','Место не определено. Нажмите')}</small>`:'<div class="sk" style="width:60%;height:30px"></div><div class="sk" style="width:85%"></div>'}</button>`;
  const ft=`<button class="wt" data-a="fx"><h4>💱 ${L('Қурби асъор','Курс валют')}</h4>${FXR?CUR.slice(0,3).map(c=>`<div class="fxl"><span>${c[1]} ${c[3]>1?c[3]+' ':''}${c[2]}</span><b>${rate(c)}${chg(c,1)}</b></div>`).join(''):'<div class="sk"></div><div class="sk"></div><div class="sk"></div>'}</button>`;
  return `<div class="wr">${wt}${ft}</div>`}
 const closeB=()=>`<button class="b3 s" data-a="close">${L('Бастан','Закрыть')}</button>`;
 const loadP=()=>`<p id="ldg" class="empty">${online()?L('Боргирӣ…','Загрузка…'):L('Интернет нест','Нет интернета')}</p>`;
-function wxSheet(){const w=wxNow(),c=wxCity(),on=_g('wxfx')!=='0';let h=`<h2 id="wxs">${esc(wxName())}</h2>`;
+function wxSheet(){const w=wxNow(),on=_g('wxfx')!=='0';let h=`<h2 id="wxs">${esc(wxName())}</h2>`;
  if(w){const m=wmo(w.c,w.d),at=new Date(w.at);
   h+=`<div class="wbig"><i>${m[0]}</i><div><b>${deg(w.t)}</b><small>${m[1]}</small></div></div><div class="row"><span>${L('Ҳис мешавад','Ощущается как')}</span><b>${deg(w.f)}</b></div><div class="row"><span>${L('Намнокӣ','Влажность')}</span><b>${Math.round(w.h)}%</b></div><div class="row"><span>${L('Шамол','Ветер')}</span><b>${Math.round(w.w)} ${L('км/соат','км/ч')}</b></div>`;
   h+=`<div class="fc">${w.dl.map((d,i)=>{const x=wmo(d[1],1),dd=new Date(d[0]+'T12:00');return `<div><span>${i?DS()[dd.getDay()]:L('Имрӯз','Сегодня')}</span><i>${x[0]}</i><b>${deg(d[2])}</b><span>${deg(d[3])}</span>${d[4]>=30?`<em>💧${d[4]}%</em>`:''}</div>`}).join('')}</div>`;
   h+=`<small style="color:var(--mu);display:block;margin-top:8px">${L('Санаи маълумот','Обновлено')}: ${p2(at.getHours())}:${p2(at.getMinutes())} · Open-Meteo</small>`}
- else h+=loadP();
- h+=`<label>${L('Шаҳр','Город')}</label><div class="plg c3">${CITIES.map(x=>`<button data-wc="${x[0]}" aria-pressed="${c===x[0]}">${L(x[1],x[2])}</button>`).join('')}<button data-wc="gps" aria-pressed="${c==='gps'}">📍 ${L('Ҷойи ман','Моё место')}</button></div>`;
+ else if(wxLoc())h+=loadP();
+ else h+=gpsErr?`<p class="empty">${gpsErr===1?L('Барои обу ҳавои минтақаи шумо иҷозати ҷойгиршавӣ лозим аст. Агар тугма кор накунад: Танзимоти телефон → Барномаҳо → '+esc(AN())+' → Иҷозатҳо → Ҷойгиршавӣ. Агар он ҷо «Ҷойгиршавӣ» набошад, нусхаи нави барномаро (APK) насб кунед.','Для погоды в вашем районе нужен доступ к геолокации. Если кнопка не помогает: Настройки телефона → Приложения → '+esc(AN())+' → Разрешения → Местоположение. Если такого пункта нет, установите новую версию приложения (APK).'):L('Ҷой муайян нашуд. Дар телефон «Ҷойгиршавӣ» (GPS)-ро фаъол карда, аз нав кӯшиш кунед.','Место не определено. Включите геолокацию (GPS) на телефоне и попробуйте снова.')}</p>`:`<p class="empty">${L('Ҷойи шумо муайян карда мешавад…','Определяем ваше место…')}</p>`;
+ h+=`<button class="b3 s" data-gps="1">📍 ${w?L('Нав кардани ҷойи ман','Обновить моё место'):L('Муайян кардани ҷойи ман','Определить моё место')}</button>`;
  h+=`<label>${L('Барф ва борон дар экран','Снег и дождь на экране')}</label><div class="seg"><button data-wfx="1" aria-pressed="${on}">${L('Фаъол','Вкл.')}</button><button data-wfx="0" aria-pressed="${!on}">${L('Хомӯш','Выкл.')}</button></div>`;
  h+=`<label>${L('Пешнамоиш (8 сония)','Предпросмотр (8 секунд)')}</label><div class="seg s4"><button data-pv="snowh">❄️ ${L('Барф','Снег')}</button><button data-pv="rain">🌧️ ${L('Борон','Дождь')}</button><button data-pv="storm">⛈️ ${L('Раъд','Гроза')}</button><button data-pv="fog">🌫️ ${L('Туман','Туман')}</button></div>${closeB()}`;
  sheetOpen(h);if(!w)wxLoad(true)}
-function setCity(id){if(id!=='gps'){_s('wxc',id);wxSheet();wxLoad(true);if(ME)draw();return}
- if(!navigator.geolocation){toast(L('Ҷойгиршавӣ дастрас нест','Геолокация недоступна'));return}
- toast(L('Ҷойи шумо муайян карда мешавад…','Определяем ваше место…'));
- navigator.geolocation.getCurrentPosition(p=>{_s('wxc','gps');gpsSave(p);if($('wxs'))wxSheet();wxLoad(true);if(ME)draw()},
-  ()=>toast(L('Ҷойро муайян карда нашуд. Иҷозати ҷойгиршавиро диҳед ё шаҳрро интихоб кунед','Не удалось определить место. Разрешите геолокацию или выберите город')),{timeout:15000,maximumAge:6e5})}
 /* асъор ва мубадила */
 const CVO=[['tjs','🇹🇯','TJS',1]].concat(CUR),tjsOf=id=>id==='tjs'?1:(FXR&&FXR.r[id])||0;
 function fxSheet(){let h=`<h2 id="fxs">💱 ${L('Қурби асъор','Курс валют')}</h2>`;
@@ -906,7 +905,7 @@ function fxLoop(t){FX.raf=0;if(!FX.c)return;const dt=Math.min(3,(t-FX.t)/16.7),x
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.a==='lang')langSheet();else if(s.lg)setLang(s.lg);else if(s.a==='wx')wxSheet();else if(s.a==='fx')fxSheet();else if(s.a==='report')report();
  else if(s.a==='wfxt'){const on=_g('wxfx')==='0';_s('wxfx',on?'1':'0');wxFx();buzz(10);if(ME)draw();toast(on?L('Барф, борон ва туман фаъол шуд','Снег, дождь и туман включены'):L('Барф, борон ва туман хомӯш шуд','Снег, дождь и туман выключены'))}
- else if(s.wc)setCity(s.wc);else if(s.wfx){_s('wxfx',s.wfx);wxFx();wxSheet()}
+ else if(s.gps){toast(L('Ҷойи шумо муайян карда мешавад…','Определяем ваше место…'));gpsAuto(true)}else if(s.wfx){_s('wxfx',s.wfx);wxFx();wxSheet()}
  else if(s.pv){if(rmo()){toast(L('Дар телефон «кам кардани ҳаракат» фаъол аст','На телефоне включено «уменьшение движения»'));return}FX.pv=Date.now()+8000;FX.pvk=s.pv;wxFx();sheetClose()}
  else if(s.a==='cvsw'){[CVF,CVT]=[CVT,CVF];$('cvf').value=CVF;$('cvt').value=CVT;cvCalc()}});
 wxFx();
