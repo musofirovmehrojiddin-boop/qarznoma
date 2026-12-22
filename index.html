@@ -20,6 +20,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .dots{display:flex;gap:7px;margin-top:34px}.dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.4;animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 .wbtn{margin-top:46px;width:100%;max-width:380px;background:#fff;color:#1E2A4A;border-radius:22px;padding:17px;font-weight:700;display:flex;gap:12px;align-items:center;justify-content:center;box-shadow:0 6px 0 #B7CCE8;animation:fade .6s .55s both}
 .wbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #B7CCE8}
+#hi{z-index:25;transition:opacity .45s}#hi.out{opacity:0;pointer-events:none}#hi .hie{font-size:84px;line-height:1;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}#hi h1{max-width:100%;overflow-wrap:anywhere}#hi h1 span{display:block;font-size:26px;font-weight:600;opacity:.92}
 .sun small{margin-top:18px;opacity:.8;font-size:13px;max-width:320px}
 #ex{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,7,28,.62);animation:exf .18s}
 #ex .bx{width:100%;max-width:340px;background:var(--sheet);border:1px solid var(--ln);border-radius:26px;padding:24px 18px 18px;text-align:center;animation:fade .22s}
@@ -338,7 +339,7 @@ trNode(document.body);
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='3.3',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='3.4',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -431,12 +432,18 @@ function loginView(){$('app').innerHTML='<div class="sun"><img class="logo" data
 function brandSync(){try{const n=(AC.appName||'').trim(),l=AC.logo||'';n?localStorage.setItem('br_n',n):localStorage.removeItem('br_n');l?localStorage.setItem('br_l',l):localStorage.removeItem('br_l')}catch(e){}applyBrand()}
 let cfgOn=false;function cfgListen(){if(cfgOn)return;cfgOn=true;db.collection('config').doc('app').onSnapshot(x=>{AC=x.data()||{};brandSync();draw()},()=>{cfgOn=false})}
 cfgListen();
+/* салом баъди экрани оғоз: «Субҳ ба хайр, Ном» → барнома (агар қулф бошад — баъди кушодани он) */
+async function hello(name,ready){const h=lnow().getHours(),el=document.createElement('div'),wait=ms=>new Promise(r=>setTimeout(r,ms));el.id='hi';el.className='sun';
+ el.innerHTML=`<div class="hie" aria-hidden="true">${h>=5&&h<12?'🌅':h>=12&&h<17?'☀️':h>=17&&h<23?'🌆':'🌙'}</div><h1><span>${greet()},</span>${esc(name)}</h1>`;
+ document.body.appendChild(el);await ready;await wait(1800);
+ for(let i=0;i<40&&document.querySelector('#app .sun .dots');i++)await wait(100); // то омода шудани экрани асосӣ, на бештар аз 4 сония
+ el.classList.add('out');setTimeout(()=>el.remove(),500)}
 auth.onAuthStateChanged(async u=>{
  await new Promise(r=>setTimeout(r,Math.max(0,1700-(Date.now()-T0))));
  if(u!==auth.currentUser)return; // ҳодисаи кӯҳна (масалан, воридшавӣ ҳангоми splash)
  if(!u){ME='';loginView();return}
  if(ME)return;
- ME=u.email.toLowerCase();unlock();cfgListen();
+ ME=u.email.toLowerCase();hello((u.displayName||ME.split('@')[0]).split(' ')[0],unlock());cfgListen();
  const r=db.collection('users').doc(u.uid),base={name:u.displayName||ME.split('@')[0],email:ME,photo:u.photoURL||'',lastSeen:Date.now(),ver:VER};UR=r;
  try{const s=await r.get();if(s.exists)r.update(base).catch(()=>{});else{let g=0;try{const x=await db.collection('gone').doc(ME).get();if(x.exists)g=x.data().given||0}catch(e){}await r.set({...base,premiumUntil:0,joined:Date.now(),given:g})}}catch(e){if(online())toast('Хато: '+e.message)}
  let pk='';r.onSnapshot(x=>{P=x.data()||{};const pu=P.premiumUntil||0;if(prevPrem!==null&&pu>prevPrem&&pu>Date.now()){toast('👑 Premium фаъол шуд то '+dfmt(iso(pu)));notify('👑 Обуна фаъол шуд то '+dfmt(iso(pu)))}prevPrem=pu;const k=JSON.stringify({...P,lastSeen:0,ver:0});if(k===pk)return;pk=k;draw()},e=>toast('Хато: '+e.message));
