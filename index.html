@@ -338,7 +338,7 @@ trNode(document.body);
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='3.2',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='3.3',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -483,7 +483,7 @@ function calc(){const act=D.filter(d=>d.status==='confirmed'&&rest(d)>0),pend=D.
  S.late=act.filter(d=>edue(d)&&edue(d)<t);S.soon=act.filter(d=>edue(d)&&edue(d)>=t&&edue(d)<=lim);S.incEd=D.filter(d=>d.status==='confirmed'&&d.pendingEdit&&d.pendingEdit.by!==ME);S.nb=S.inc.length+S.incPay.length+S.incEd.length+S.late.length+S.soon.length;
  S.used=P.given||0}
 const avH=()=>`<div class="av${prem()?'':' n'}">${prem()?'<b>👑</b>':''}${P.photo?`<img src="${esc(P.photo)}" alt="" referrerpolicy="no-referrer">`:esc((P.name||ME).charAt(0).toUpperCase())}</div>`;
-const head=()=>`<div class="head">${avH()}<div class="t"><b>${esc(P.name||ME)}</b><small>${prem()?'Premium · то '+dfmt(iso(P.premiumUntil)):'Нусхаи ройгон'}</small></div><button class="pill" data-a="theme" aria-label="Иваз кардани намуд">${isLight()?'🌙':'☀️'}</button><button class="pill" data-t="alerts">🔔 ${S.nb}</button></div>`;
+const head=()=>`<div class="head">${avH()}<div class="t"><b>${greet()}, ${esc((P.name||ME).split(" ")[0])}!</b><small>${prem()?'Premium · то '+dfmt(iso(P.premiumUntil)):'Нусхаи ройгон'}</small></div><button class="pill" data-a="theme" aria-label="Иваз кардани намуд">${isLight()?'🌙':'☀️'}</button><button class="pill" data-t="alerts">🔔 ${S.nb}</button></div>`;
 const reqH=d=>`<div class="req">${!prem()&&S.used>=free()?'<small class="yt" style="display:block;margin-bottom:6px">⚠️ Ҳадди ройгон тамом шуд — барои қабул обуна лозим</small>':''}<b>${esc(oth(d))}</b><br><small>${mine(d)==='lent'?'мегӯяд, ки аз шумо қарз гирифтааст':'мегӯяд, ки ба шумо қарз додааст'} · ${fm(d,d.amount)}${d.plan&&d.plan.n>1?' · '+L(`${d.plan.n} моҳ, ҳар моҳ ~${fm(d,r2(d.amount/d.plan.n))}`,`${d.plan.n} мес., ~${fm(d,r2(d.amount/d.plan.n))} в месяц`):''}${d.due?' · то '+dfmt(d.due):''}</small><div class="acts"><button class="ok" data-ok="confirmed" data-id="${d.id}">Тасдиқ</button><button class="no" data-ok="rejected" data-id="${d.id}">Рад</button></div></div>`;
 const payReqH=d=>{const p=d.pendingPay;return `<div class="req"><b>${esc(oth(d))}</b><br><small>${p.s?L('мегӯяд, ки қарз пурра баргардонида шуд ва боқимонда 0 мешавад ('+fm(d,p.a)+')','говорит, что долг полностью закрыт и остаток станет 0 ('+fm(d,p.a)+')'):mine(d)==='lent'?'мегӯяд, ки '+fm(d,p.a)+' баргардонд':'мегӯяд, ки '+fm(d,p.a)+' аз шумо гирифт'} · Тасдиқ мекунед?</small><div class="acts"><button class="ok" data-pa="acc" data-id="${d.id}">Тасдиқ</button><button class="no" data-pa="rej" data-id="${d.id}">Рад</button></div></div>`};
 const itH=d=>{const t=mine(d),r=rest(d),pc=Math.min(100,(d.paid||0)/d.amount*100),ed=edue(d),lt=d.status==='confirmed'&&r>0&&ed&&ed<today(),ni=d.status==='confirmed'&&r>0?nextInst(d):null,pq=ni?` · ${L('қисми','часть')} ${ni.i+1}/${d.plan.n}`:'';
@@ -491,13 +491,16 @@ const itH=d=>{const t=mine(d),r=rest(d),pc=Math.min(100,(d.paid||0)/d.amount*100
  return `<button class="it ${t}${(d.status==='confirmed'&&r===0)||d.status==='rejected'?' done':''}" data-id="${d.id}"><div class="ic">${esc(oth(d).charAt(0).toUpperCase())}</div><div class="mid"><b>${esc(oth(d))}</b><small>${sub}</small><div class="bar"><i style="width:${pc}%"></i></div></div><div class="amt">${t==='lent'?'+':'−'}${fmt(r||d.amount)}<br><small>${un(d)}</small></div></button>`};
 const listH=()=>{if(flt==='hist')return histH();if(flt==='people')return peopleH();const L=D.filter(d=>!(d.status==='rejected'&&d.createdByEmail!==ME)&&!(d.status==='pending'&&d.createdByEmail!==ME)).filter(d=>flt==='all'||(flt==='paid'?d.status==='confirmed'&&rest(d)===0:mine(d)===flt)).filter(d=>!q||oth(d).toLowerCase().includes(q)).sort((a,b)=>b.createdAt-a.createdAt);return L.map(itH).join('')||'<div class="empty">Қарз ёфт нашуд</div>'};
 const quote=()=>{const x=QT[Math.floor(Date.now()/864e5)%QT.length];return `<section class="qt"><div class="qm">❝</div><p>${x[0]}</p><small>${x[1]}</small></section>`};
+/* вақти минтақаи корбар (аз рӯи ҷойгиршавӣ/шаҳри обу ҳаво), вагарна вақти телефон */
+function lnow(){const o=typeof wxOff==='function'?wxOff():null,n=new Date();return o==null?n:new Date(n.getTime()+(o+n.getTimezoneOffset()*60)*1e3)}
+function greet(){const h=lnow().getHours();return h>=5&&h<12?L('Субҳ ба хайр','Доброе утро'):h>=12&&h<17?L('Рӯз ба хайр','Добрый день'):h>=17&&h<23?L('Шом ба хайр','Добрый вечер'):L('Шаб ба хайр','Доброй ночи')}
 const tm=n=>p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds());
 function calH(){const off=(new Date(calY,calM,1).getDay()+6)%7,dim=new Date(calY,calM+1,0).getDate(),t=today(),pre=calY+'-'+p2(calM+1),map={};
  S.act.forEach(d=>{if(d.due&&d.due.slice(0,7)===pre)map[+d.due.slice(8)]=1});
  let c='<i></i>'.repeat(off);for(let d=1;d<=dim;d++){const ds=pre+'-'+p2(d);c+=`<button class="dy${ds===t?' tdy':''}" ${map[d]?`data-day="${ds}"`:'disabled'}>${d}${map[d]?`<u class="${ds<t?'l':''}"></u>`:''}</button>`}
  return `<div class="ch"><button data-cal="-1">‹</button><b>${MN[calM]} ${calY}</b><button data-cal="1">›</button></div><div class="cg">${['Дш','Сш','Чш','Пш','Ҷм','Шн','Яш'].map(x=>`<span>${x}</span>`).join('')}${c}</div>`}
-const clockH=()=>{const n=new Date();return `<section class="card clk"><div class="tm" id="clk">${tm(n)}</div><div class="dd">${DN[n.getDay()]}, ${n.getDate()} ${MN[n.getMonth()]} ${n.getFullYear()}</div><div id="cal">${calH()}</div></section>`};
-setInterval(()=>{const e=$('clk');if(e)e.textContent=tm(new Date())},1000);
+const clockH=()=>{const n=lnow();return `<section class="card clk"><div class="tm" id="clk">${tm(n)}</div><div class="dd">${DN[n.getDay()]}, ${n.getDate()} ${MN[n.getMonth()]} ${n.getFullYear()}</div><div id="cal">${calH()}</div></section>`};
+setInterval(()=>{const e=$('clk');if(e)e.textContent=tm(lnow())},1000);
 /* ---- корти дутарафа: рӯ = ман қарздорам, пушт = ба ман қарздоранд ---- */
 let cardBack=false,CS='f';
 const cardImg=sd=>{const v=LS.get('ci_'+sd)||'';return v==='g'?(P.photo||''):v};
@@ -777,16 +780,24 @@ function wmo(c,day){
  if((c>=71&&c<=77)||c===85||c===86)return['🌨️',c===75||c===86?L('Барфи сахт','Сильный снег'):L('Барф','Снег'),c===75||c===86?'snowh':'snow'];
  if(c>=95)return['⛈️',L('Раъду барқ','Гроза'),'storm'];
  return['🌡️','',''];}
-const wxCity=()=>_g('wxc')||'dushanbe';
-function wxLoc(){if(wxCity()==='gps'){const g=(_g('wxg')||'').split(',').map(Number);if(g.length===2&&g.every(isFinite))return{id:'gps:'+g.map(v=>v.toFixed(2)).join(','),lat:g[0],lon:g[1]}}
+const wxCity=()=>_g('wxc')||'gps';
+const wxGps=()=>{const g=(_g('wxg')||'').split(',').map(Number);return g.length===2&&g.every(isFinite)?g:null};
+function wxLoc(){if(wxCity()==='gps'){const g=wxGps();if(g)return{id:'gps:'+g.map(v=>v.toFixed(2)).join(','),lat:g[0],lon:g[1]}}
  const x=CITIES.find(z=>z[0]===wxCity())||CITIES[0];return{id:x[0],lat:x[3],lon:x[4]}}
 function near(lat,lon){let b=null,bd=1e9;CITIES.forEach(c=>{const d=Math.hypot(c[3]-lat,(c[4]-lon)*Math.cos(lat*Math.PI/180))*111;if(d<bd){bd=d;b=c}});return bd<35?b:null}
-function wxName(){if(wxCity()==='gps'){const p=wxLoc(),n=near(p.lat,p.lon);return '📍 '+(n?L(n[1],n[2]):L('Ҷойи ман','Моё место'))}const x=CITIES.find(z=>z[0]===wxCity())||CITIES[0];return L(x[1],x[2])}
+function wxName(){if(wxCity()==='gps'&&wxGps()){const p=wxLoc(),n=near(p.lat,p.lon);return '📍 '+(n?L(n[1],n[2]):L('Ҷойи ман','Моё место'))}const x=CITIES.find(z=>z[0]===wxLoc().id)||CITIES[0];return L(x[1],x[2])}
+/* ҷойгиршавии худкор: дар реҷаи «Ҷойи ман» (пешфарз) ҳар 30 дақиқа хомӯшона нав мешавад */
+let gpsBusy=0;
+function gpsSave(p){const o=wxLoc().id;_s('wxg',p.coords.latitude.toFixed(3)+','+p.coords.longitude.toFixed(3));_s('wxgt',String(Date.now()));_s('wxgd','');
+ if(wxLoc().id!==o){if($('wxs'))wxSheet();wxLoad(true);if(ME)draw()}}
+function gpsAuto(){if(wxCity()!=='gps'||gpsBusy||!navigator.geolocation||_g('wxgd')==='1')return;
+ if(wxGps()&&Date.now()-(+_g('wxgt')||0)<30*6e4)return;gpsBusy=1;
+ navigator.geolocation.getCurrentPosition(p=>{gpsBusy=0;gpsSave(p)},e=>{gpsBusy=0;if(e&&e.code===1)_s('wxgd','1')},{timeout:20000,maximumAge:15*6e4,enableHighAccuracy:false})}
 const wxNow=()=>WX&&WX.id===wxLoc().id?WX:null;
 async function wxLoad(force){const p=wxLoc();if(wxBusy||!online())return;if(!force&&((WX&&WX.id===p.id&&Date.now()-WX.at<15*6e4)||Date.now()-wxTry<6e4))return;wxBusy=1;wxTry=Date.now();
  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=5`);
   if(!r.ok)throw 0;const j=await r.json(),c=j.current,d=j.daily;if(!c||!d)throw 0;
-  WX={id:p.id,at:Date.now(),t:c.temperature_2m,f:c.apparent_temperature,h:c.relative_humidity_2m,c:c.weather_code,d:c.is_day,w:c.wind_speed_10m,dl:d.time.map((t,i)=>[t,d.weather_code[i],d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i]])};
+  WX={id:p.id,at:Date.now(),o:isFinite(j.utc_offset_seconds)?j.utc_offset_seconds:null,t:c.temperature_2m,f:c.apparent_temperature,h:c.relative_humidity_2m,c:c.weather_code,d:c.is_day,w:c.wind_speed_10m,dl:d.time.map((t,i)=>[t,d.weather_code[i],d.temperature_2m_max[i],d.temperature_2m_min[i],d.precipitation_probability_max[i]])};
   _s('wx',JSON.stringify(WX));infoDone()}catch(e){}finally{wxBusy=0}}
 async function fxLoad(force){if(fxBusy||!online())return;if(!force&&((FXR&&Date.now()-FXR.at<2*36e5)||Date.now()-fxTry<6e4))return;fxBusy=1;fxTry=Date.now();
  const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json();if(!j.tjs)throw 0;return j},pick=t=>{const o={};CUR.forEach(c=>{const v=t[c[0]];if(v>0)o[c[0]]=1/v});return o};
@@ -795,7 +806,12 @@ async function fxLoad(force){if(fxBusy||!online())return;if(!force&&((FXR&&Date.
    try{const y=new Date(Date.parse(j.date)-864e5).toISOString().slice(0,10);pv=pick((await get(`https://${y}.currency-api.pages.dev/v1/currencies/tjs.min.json`)).tjs)}catch(e){}}
   catch(e){const x=await(await fetch('https://open.er-api.com/v6/latest/TJS')).json();if(!x.rates)throw 0;const t={};CUR.forEach(c=>t[c[0]]=x.rates[c[2]]);r=pick(t);dt=iso((x.time_last_update_unix||Date.now()/1e3)*1e3)}
   if(!r.usd)throw 0;FXR={at:Date.now(),date:dt,r,pv};_s('fxr',JSON.stringify(FXR));infoDone()}catch(e){}finally{fxBusy=0}}
-function infoLoad(force){wxLoad(force);fxLoad(force)}
+function infoLoad(force){gpsAuto();wxLoad(force);fxLoad(force)}
+/* фарқи вақти минтақа аз UTC (сония), аз ҷавоби Open-Meteo */
+function wxOff(){const w=wxNow()||WX;return w&&w.o!=null?w.o:null}
+/* таймер: вақте барнома кушода аст, ҷой ва обу ҳаво худ нав мешаванд; табрик бо гузашти вақт иваз мешавад */
+let grLast='';
+setInterval(()=>{if(document.hidden||!ME)return;infoLoad(false);const g=greet();if(grLast&&g!==grLast&&tab==='home')draw();grLast=g},6e4);
 function infoDone(){wxFx();if($('cuh'))nfHint();if(ME&&tab==='home')draw();if($('ldg')){if($('wxs'))wxSheet();else if($('fxs'))fxSheet()}}
 const rate=c=>FXR&&FXR.r[c[0]]?n2(FXR.r[c[0]]*c[3],2):'—';
 const chg=(c,short)=>{const a=FXR&&FXR.r[c[0]],b=FXR&&FXR.pv&&FXR.pv[c[0]];if(!a||!b||Math.abs(a-b)/b<.0005)return '';const u=a>b;return ` <small class="${u?'up':'dn'}">${u?'▲':'▼'}${short?'':n2(Math.abs(a-b)*c[3],2)}</small>`};
@@ -819,7 +835,7 @@ function wxSheet(){const w=wxNow(),c=wxCity(),on=_g('wxfx')!=='0';let h=`<h2 id=
 function setCity(id){if(id!=='gps'){_s('wxc',id);wxSheet();wxLoad(true);if(ME)draw();return}
  if(!navigator.geolocation){toast(L('Ҷойгиршавӣ дастрас нест','Геолокация недоступна'));return}
  toast(L('Ҷойи шумо муайян карда мешавад…','Определяем ваше место…'));
- navigator.geolocation.getCurrentPosition(p=>{_s('wxg',p.coords.latitude.toFixed(3)+','+p.coords.longitude.toFixed(3));_s('wxc','gps');if($('wxs'))wxSheet();wxLoad(true);if(ME)draw()},
+ navigator.geolocation.getCurrentPosition(p=>{_s('wxc','gps');gpsSave(p);if($('wxs'))wxSheet();wxLoad(true);if(ME)draw()},
   ()=>toast(L('Ҷойро муайян карда нашуд. Иҷозати ҷойгиршавиро диҳед ё шаҳрро интихоб кунед','Не удалось определить место. Разрешите геолокацию или выберите город')),{timeout:15000,maximumAge:6e5})}
 /* асъор ва мубадила */
 const CVO=[['tjs','🇹🇯','TJS',1]].concat(CUR),tjsOf=id=>id==='tjs'?1:(FXR&&FXR.r[id])||0;
