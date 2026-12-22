@@ -22,11 +22,20 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .wbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #B7CCE8}
 #hi{z-index:25;transition:opacity .45s}#hi.out{opacity:0;pointer-events:none}#hi{justify-content:flex-end;padding-bottom:calc(15vh + env(safe-area-inset-bottom));background-size:cover;background-position:center}#hi h1{max-width:100%;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(0,0,0,.55);animation:fade .6s .1s both}#hi h1 span{display:block;font-size:26px;font-weight:600;opacity:.92}
 /* чат */
-.chh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.chs{font-size:14px;color:var(--mu);margin:18px 0 6px}
+#chl{padding-bottom:70px}.cfab{position:fixed;right:max(16px,calc(50vw - 244px));bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:3;width:60px;height:60px;border-radius:20px;background:var(--bl);color:#fff;font-size:34px;font-weight:300;line-height:1;box-shadow:0 8px 22px var(--bla)}
+.cck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--mu);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff}.cck.on{background:var(--bl);border-color:var(--bl)}#cpb:not(:empty){padding:0 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--sheet);border-top:1px solid var(--ln)}
+.cgm{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left}.cgx{flex:none;width:44px;height:44px;color:var(--r)}.cgn{display:block;font-size:13px;color:var(--y);margin-bottom:2px}html[data-theme=light] .cgn{color:var(--bl2)}
+.fim{display:block;padding:0;position:relative;width:240px;max-width:100%;border-radius:12px;overflow:hidden;background:var(--chip);margin:2px 0}.fim img{width:100%;height:100%;object-fit:cover;display:block}.fvd{aspect-ratio:16/10;background:#0b1030;color:#fff;display:grid;place-items:center}.fvd span{font-size:34px}.fvd small{position:absolute;left:10px;bottom:8px;font-size:12px}
+.fau{display:flex;align-items:center;gap:10px;min-width:200px;padding:4px 0}.apb{flex:none;width:42px;height:42px;border-radius:50%;background:var(--bl);color:#fff;font-size:16px}.my .apb{background:rgba(255,255,255,.22)}.apl{flex:1;height:4px;border-radius:4px;background:rgba(127,140,190,.45);overflow:hidden}.apl i{display:block;height:100%;width:0;background:currentColor}.apt{font-size:13px;font-variant-numeric:tabular-nums}
+.ffl{display:flex;align-items:center;gap:10px;text-align:left;max-width:100%;padding:4px 0}.ffl>span:first-child{font-size:30px}.ffl .cm b{white-space:normal;overflow-wrap:anywhere;font-size:15px}.my .ffl .cm small{color:rgba(255,255,255,.85)}.cmb>small button{padding:4px 6px;text-decoration:underline}
+#cvw{position:fixed;inset:0;z-index:9;background:#000;color:#fff;display:flex;flex-direction:column}#cvw header{display:flex;padding:calc(6px + env(safe-area-inset-top,0px)) 6px 6px}#cvw header span{flex:1}#cvw header button{width:46px;height:46px;font-size:22px}.vb{flex:1;min-height:0;display:grid;place-items:center}.vb img,.vb video{max-width:100vw;max-height:calc(100vh - 70px);object-fit:contain}
+.cin .cib{width:40px;height:48px;background:none;font-size:22px;border-radius:12px}.cin .mic{font-size:21px}.cin .snd,.cin.has .mic{display:none}.cin.has .snd{display:grid}.rec{align-items:center}.rcd{width:12px;height:12px;border-radius:50%;background:var(--r);animation:bl 1s infinite}
+#cve{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));max-height:210px;overflow-y:auto;padding-top:8px}#cve[hidden]{display:none}#cve button{height:42px;font-size:25px}.chs{font-size:14px;color:var(--mu);margin:18px 0 6px}
 .cli{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 4px;border-bottom:1px solid var(--ln)}.cav{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
 .cm{flex:1;min-width:0}.cm b,.cm small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm small{color:var(--mu);font-size:14px;margin-top:2px}
 .cr{flex:none;display:grid;justify-items:end;gap:5px;align-self:start;padding-top:3px}.cr small{color:var(--mu);font-size:12px}.cr em{font-style:normal;background:var(--bl);color:#fff;font-size:12px;font-weight:800;border-radius:99px;min-width:22px;padding:2px 7px;text-align:center}.cr em.q{background:var(--mu);color:var(--bg2)}.cr i{font-style:normal;font-size:12px}
 .cvo,.cvo body{overflow:hidden}#cv{position:fixed;top:0;left:0;right:0;height:100%;max-width:520px;margin:0 auto;z-index:8;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg3));animation:cvin .2s}@keyframes cvin{from{transform:translateX(24px);opacity:0}}
+#cpk{position:fixed;inset:0;max-width:520px;margin:0 auto;z-index:10;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg3))}#cpk header{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 4px;font-size:19px}#cpk header button{width:44px;height:44px;font-size:28px;line-height:1}.cps{padding:4px 16px 8px}#cpl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(20px + env(safe-area-inset-bottom,0px))}
 #cvh{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:var(--sheet);border-bottom:1px solid var(--ln)}#cvh>button{flex:none;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1}#cvh .cav{width:42px;height:42px;font-size:17px}#cvh .cm small{font-size:12.5px;margin:0}
 .cvd{display:flex;width:100%;align-items:center;gap:8px;padding:10px 16px;font-size:14px;background:var(--card);border-bottom:1px solid var(--ln);text-align:left}.cvd>span:first-child{flex:1}.cvd em{font-style:normal;color:var(--mu)}
 #cvm{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px;outline-offset:-2px}
@@ -359,7 +368,7 @@ trNode(document.body);
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='3.7',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='3.8',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -583,7 +592,7 @@ async function refresh(){if(ptrBusy)return;ptrBusy=true;const t0=Date.now();
  finally{ptrBusy=false}}
 (()=>{const P0=document.createElement('div');P0.id='ptr';P0.innerHTML='<svg viewBox="0 0 30 30"><circle class="tr" cx="15" cy="15" r="12"/><circle class="pr" cx="15" cy="15" r="12"/></svg><i>↓</i>';document.body.appendChild(P0);
  const pr=P0.querySelector('.pr'),ar=P0.querySelector('i'),MAX=90;let y0=null,dy=0;
- const can=()=>ME&&!CV&&!$('adm')&&!$('sc').classList.contains('on')&&$('lk').className!=='on'&&!SC&&!$('uo')&&(window.scrollY||document.documentElement.scrollTop)<=0;
+ const can=()=>ME&&!CV&&!CP0&&!$('adm')&&!$('sc').classList.contains('on')&&$('lk').className!=='on'&&!SC&&!$('uo')&&(window.scrollY||document.documentElement.scrollTop)<=0;
  const show=d=>{const k=Math.min(1,d/MAX);P0.style.transform=`translateY(${Math.min(d,MAX+20)*.8-10}px)`;P0.style.opacity=Math.min(1,d/30);pr.style.strokeDashoffset=75.4*(1-k);ar.style.transform=`rotate(${k>=1?180:0}deg)`};
  const reset=()=>{P0.className='go';P0.style.transform='';P0.style.opacity='';setTimeout(()=>{if(!P0.classList.contains('spin'))P0.className=''},260)};
  addEventListener('touchstart',e=>{if(ptrBusy||e.touches.length>1||!can()||e.target.closest('.flip,input,textarea'))return;y0=e.touches[0].clientY;dy=0;P0.className=''},{passive:true});
@@ -625,8 +634,6 @@ async function removeDebt(d){const ref=db.collection('debts').doc(d.id);
  if((P.given||0)>0){const b=db.batch();b.delete(ref);b.update(UR,{given:FV.increment(-1),refund:d.id});try{await b.commit();return}catch(e){if(e.code!=='permission-denied')throw e}}
  await ref.delete()}
 async function clearPaid(){if(needNet())return;const L=D.filter(d=>d.status==='confirmed'&&rest(d)===0);if(!L.length||!confirm('Ҳамаи '+L.length+' қарзи пардохтшуда аз рӯйхати шумо нест шавад? Дар рӯйхати тарафи дигар мемонад.'))return;for(const d of L)await removeDebt(d);toast('Нест шуд')}
-async function pick(){if(!(navigator.contacts&&navigator.contacts.select)){toast('Дар ин браузер дастрас нест');return}
- try{const c=await navigator.contacts.select(['name','email'],{multiple:false});if(c[0]){$('n').value=(c[0].name||[''])[0]||'';$('e').value=((c[0].email||[''])[0]||'').toLowerCase();if(!$('e').value)toast('Дар ин контакт email нест, дастӣ нависед')}}catch(x){}}
 async function save(){const nm=$('n').value.trim(),em=$('e').value.trim().toLowerCase(),a=r2(parseFloat($('a').value)),cur=$('cu')?$('cu').value:'tjs',pm=!$('plw').hidden,pn=parseInt($('pn').value),ps=$('ps').value;
  if(pm&&(!ps||ps<today())){toast(L('Санаи пардохти аввалро интихоб кунед','Выберите дату первого платежа'));return}
  if(!nm||!/^\S+@\S+\.\S+$/.test(em)||!(a>0)){toast('Ном, email ва маблағро дуруст ворид кунед');return}
@@ -747,9 +754,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(s.t){tab=s.t;animT=Date.now();draw();scrollTo(0,0);if(tab!=='home')arm()}
   else if(s.th){setTheme(s.th)}else if(s.ac){setAccent(s.ac)}else if(s.hp){_s('hp',s.hp);lookSheet()}else if(s.a==='theme')toggleTheme();else if(s.a==='look')lookSheet();
   else if(s.a==='add')addSheet();else if(s.a==='remind')remindSheet();else if(s.a==='close')sheetClose();
-  else if(s.a==='pick')pick();else if(s.a==='sharelast')share(lastTxt);else if(s.a==='sub')subSheet();else if(s.a==='about')aboutSheet();else if(s.a==='lock')lockSheet();
+  else if(s.a==='sharelast')share(lastTxt);else if(s.a==='sub')subSheet();else if(s.a==='about')aboutSheet();else if(s.a==='lock')lockSheet();
   else if(s.a==='upd')upd();else if(s.a==='admin')openAdmin();else if(s.a==='qrsave')saveQr();else if(s.a==='tgsend')tgSend();else if(s.a==='nz'){LS.set('nz',String(AC.noticeId));draw()}else if(s.a==='qr')qrSheet();else if(s.a==='scan')scan();else if(s.a==='scx')scanStop();else if(s.a==='clr')clearPaid();
-  else if(s.a==='out'){await gSignOut();await auth.signOut();location.reload()}
+  else if(s.a==='out'){try{await caches.delete('qarz-media')}catch(e){}await gSignOut();await auth.signOut();location.reload()}
   else if(s.a==='push')pushAsk();else if(s.a==='cardimg')cardSheet(s.side);else if(s.cs){CS=s.cs;cardSheet()}else if(s.ci)setCardImg(s.ci==='-'?'':s.ci);else if(s.a==='delacc')delSheet();else if(s.a==='delacc2')await delAcc();
   else if(s.pl){PL=+s.pl;document.querySelectorAll('.plg button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else if(s.a==='preq'){if(b.disabled)return;b.disabled=true;try{await sendReq()}finally{b.disabled=false}}
@@ -778,7 +785,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(b.classList.contains('it')||b.classList.contains('evb'))detail(s.id);
  }catch(err){toast('Хато: '+err.message);if(err.code!=='permission-denied')logErr('click '+(s.a||b.id||Object.keys(s)[0]||'')+': '+err.message,err.stack)}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-function backStep(){if($('ex')){$('ex').remove();return true}if(SC){scanStop();return true}if($('adm')){let k=false;try{const w=$('adm').querySelector('iframe').contentWindow;k=!!(w.adminBack&&w.adminBack())}catch(e){}if(!k)closeAdmin();return true}if($('lk').className==='on')return true;if($('sc').classList.contains('on')){sheetClose();return true}if(CV){chatClose();return true}
+function backStep(){if($('ex')){$('ex').remove();return true}if(SC){scanStop();return true}if(CP0){cpClose();return true}if($('cvw')){mClose();return true}if($('adm')){let k=false;try{const w=$('adm').querySelector('iframe').contentWindow;k=!!(w.adminBack&&w.adminBack())}catch(e){}if(!k)closeAdmin();return true}if($('lk').className==='on')return true;if($('sc').classList.contains('on')){sheetClose();return true}if(RC){recStop(false);return true}if(CV&&$('cve')&&!$('cve').hidden){$('cve').hidden=true;return true}if(CV){chatClose();return true}
  if(ME&&tab!=='home'){tab='home';animT=Date.now();draw();scrollTo(0,0);return true}return false}
 /* дар экрани асосӣ «Назад» → «Аз барнома мебароед?» → Ҳа: барнома пурра баста мешавад */
 function askExit(A){const o=document.createElement('div');o.id='ex';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','ext');
@@ -790,7 +797,7 @@ function askExit(A){const o=document.createElement('div');o.id='ex';o.setAttribu
   /* бори аввал пас аз насб: иҷозати огоҳиҳо фавран пурсида мешавад */
   const PN=CP().PushNotifications;if(PN)setTimeout(()=>PN.checkPermissions().then(s=>{if(/prompt/.test(s.receive))return PN.requestPermissions().then(()=>{if(ME)pushChk(false)})}).catch(()=>{}),1200);
   return}
- addEventListener('popstate',()=>{if(backStep()&&(tab!=='home'||$('sc').classList.contains('on')||SC||CV||$('adm')))arm()})})();
+ addEventListener('popstate',()=>{if(backStep()&&(tab!=='home'||$('sc').classList.contains('on')||SC||CV||CP0||$('adm')))arm()})})();
 </script>
 <script>
 /* ==== 2.8: обу ҳаво (бо барф ва борон дар экран), қурби асъор, забон, ҳисобот ==== */
@@ -1079,124 +1086,268 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.g
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='aimg'&&t.files&&t.files[0]){attAdd(t.files[0]);t.value=''}else if(t.id==='gm'||t.id==='gc')grpHint()});
 </script>
 <script>
-/* ==== 3.7: чат (мисли мессенҷер) — байни ду корбар аз рӯи Gmail ====
+/* ==== 3.7: чат · 3.8: гурӯҳ, файл, овоз ====
    chats/{A|B}: n0,n1 ном · r0,r1 вақти хондан · u0,u1 нохонда · m беовоз · b баста · c тоза кардани таърих; рақам = ҷой дар emails
-   chats/{A|B}/msgs: by,t,at,rt/rb (ҷавоб ба…). Ҳамаи матнҳо бо L() — data-raw тарҷумони худкорро аз паёмҳои одамон дур мекунад. */
-let CH=[],chOn=false,chErr=false,chFirst=true,cq='',CV=null,chWant='',chSend=false;const DRF={},chNew=new Set();
+   groups/{id}: title, owner, emails (то 30), cnt ва харитаҳои n,r,s,m,c бо калиди email; нохонда = cnt - s[ман]
+   …/msgs: by,t,at,rt/rb (ҷавоб ба…), f (файл: k калид дар Worker, y навъ, m mime, s ҳаҷм, n ном, w,h,d).
+   Ҳамаи матнҳо бо L() — data-raw тарҷумони худкорро аз паёмҳои одамон дур мекунад. */
+let CH=[],chOn=false,chErr=false,cq='',CV=null,chWant='',chSend=false;const DRF={},chNew=new Set();
 const okMail=e=>/^[^\s\/|]+@[^\s\/|]+\.[^\s\/|]+$/.test(e)&&e.length<=120;
 const cidOf=em=>[ME,em].sort().join('|');
 const ms=t=>t&&t.toMillis?t.toMillis():0,cms=c=>c.at?ms(c.at):Date.now();
-const ci=c=>c.emails.indexOf(ME),cem=c=>c.emails[1-ci(c)];
-const cG=(c,k)=>c[k+ci(c)],cO=(c,k)=>c[k+(1-ci(c))];
+const ci=c=>c.emails.indexOf(ME),cem=c=>c.g?'':c.emails[1-ci(c)];
+const FP=k=>new firebase.firestore.FieldPath(k,ME),cRef=c=>db.collection(c.g?'groups':'chats').doc(c.id);
+const cG=(c,k)=>c.g?(k==='u'?Math.max(0,(c.cnt||0)-(+(c.s||{})[ME]||0)):k==='b'?false:(c[k]||{})[ME]):c[k+ci(c)],cO=(c,k)=>c[k+(1-ci(c))];
+const cSet=(c,k,v)=>c.g?[FP(k),v]:[k+ci(c),v];
 const cPeople=()=>{const m=new Map();D.forEach(d=>{const e=mine(d)==='lent'?d.borrowerEmail:d.lenderEmail;if(e&&!m.has(e))m.set(e,oth(d))});return m};
-const cName=(em,c)=>cPeople().get(em)||(c&&cO(c,'n'))||em.split('@')[0];
+const cName=(em,c)=>cPeople().get(em)||String((c&&(c.g?(c.n||{})[em]:cO(c,'n')))||'')||em.split('@')[0];
+const cWho=(em,c)=>em===ME?L('Шумо','Вы'):cName(em,c),cTitle=c=>c.g?String(c.title):cName(cem(c),c);
 const cAv=(em,nm)=>{let h=0;for(const x of em)h=(h*31+x.charCodeAt(0))%360;return `<span class="cav" style="background:hsl(${h} 55% 42%)">${esc([...nm][0]||'?').toUpperCase()}</span>`};
 const hm=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
 const cDay=t=>{const k=iso(t);return k===today()?L('Имрӯз','Сегодня'):k===iso(Date.now()-864e5)?L('Дирӯз','Вчера'):dfmt(k)};
 const chVis=c=>cms(c)>ms(cG(c,'c')),chUn=()=>CH.reduce((n,c)=>n+(chVis(c)&&!cG(c,'m')?cG(c,'u')||0:0),0);
-const chLast=c=>c.t?(c.by===ME?L('Шумо: ','Вы: '):'')+c.t:L('Паём нест карда шуд','Сообщение удалено');
+const chLast=c=>c.g&&!c.cnt?L('Гурӯҳ сохта шуд','Группа создана'):c.t?(c.by===ME?L('Шумо: ','Вы: '):c.g?cName(c.by,c)+': ':'')+c.t:L('Паём нест карда шуд','Сообщение удалено');
 function chatToast(t){const d=document.createElement('div');d.className='toast';d.dataset.raw='1';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
-function chatListen(){if(chOn||!ME)return;chOn=true;
- db.collection('chats').where('emails','array-contains',ME).onSnapshot(s=>{const old=new Map(CH.map(c=>[c.id,c]));
-  CH=s.docs.map(x=>({id:x.id,...x.data({serverTimestamps:'estimate'})})).sort((a,b)=>cms(b)-cms(a));
-  if(!chFirst&&!document.hidden)CH.forEach(c=>{const o=old.get(c.id);if((cG(c,'u')||0)>((o&&cG(o,'u'))||0)&&c.by!==ME&&!cG(c,'m')&&!cG(c,'b')&&!(CV&&CV.id===c.id)){buzz(12);chatToast('💬 '+cName(cem(c),c)+': '+c.t.slice(0,80))}});
-  chFirst=chErr=false;if(chWant&&CH.some(c=>c.id===chWant)){const w=chWant;chWant='';chatOpenId(w)}
-  chDraw();if(CV){cvBind();cvHead();cvTicks();cvRead()}},e=>{chOn=false;chErr=true;CH=[];if(e.code!=='permission-denied')logErr('chat: '+e.message,e.stack);chDraw()})}
+const chSrc={chats:[],groups:[]},chIni={};
+function chatListen(){if(chOn||!ME)return;chOn=true;chSub('chats');chSub('groups')}
+function chSub(k){db.collection(k).where('emails','array-contains',ME).onSnapshot(s=>{const old=new Map(CH.map(c=>[c.id,c]));
+  chSrc[k]=s.docs.map(x=>({...x.data({serverTimestamps:'estimate'}),id:x.id,g:k==='groups'}));CH=[...chSrc.chats,...chSrc.groups].sort((a,b)=>cms(b)-cms(a));
+  if(chIni[k]&&!document.hidden)chSrc[k].forEach(c=>{const o=old.get(c.id),n=cG(c,'u')||0;if(n>((o&&cG(o,'u'))||0)&&c.by!==ME&&!cG(c,'m')&&!cG(c,'b')&&!(CV&&CV.id===c.id)){buzz(12);chatToast((c.g?'👥 '+c.title+' · ':'💬 ')+cName(c.by,c)+': '+c.t.slice(0,80))}});
+  chIni[k]=1;if(k==='chats')chErr=false;if(chWant&&CH.some(c=>c.id===chWant)){const w=chWant;chWant='';chatOpenId(w)}
+  chDraw();if(CV){if(CV.g&&k==='groups'&&!cvChat()){chatClose();toast(L('Шумо дигар дар ин гурӯҳ нестед','Вы больше не в этой группе'));return}cvBind();cvHead();cvTicks();cvRead()}},
+  e=>{if(k==='chats'){chOn=false;chErr=true}chSrc[k]=[];CH=[...chSrc.chats,...chSrc.groups];if(e.code!=='permission-denied')logErr(k+': '+e.message,e.stack);chDraw()})}
 /* рӯйхат: агар экрани чатҳо кушода бошад — танҳо рӯйхатро нав мекунем, то ҷустуҷӯ фокусро гум накунад */
 function chDraw(){if(!ME)return;const l=$('chl');if(l)l.innerHTML=chListH();const b=document.querySelector('nav [data-t="chats"]');if(b){const n=chUn();let e=b.querySelector('em');if(!n){if(e)e.remove()}else{if(!e){e=document.createElement('em');b.appendChild(e)}e.textContent=n>99?'99+':n}}}
 
-const chats=()=>`<div data-raw="1"><div class="chh"><h2 class="sec">${L('Чатҳо','Чаты')}</h2><button class="pill" data-ch="new">✏️ ${L('Чати нав','Новый чат')}</button></div><input class="srch" id="cq" aria-label="${L('Ҷустуҷӯ','Поиск')}" placeholder="${L('Ҷустуҷӯ аз рӯи ном ё Gmail…','Поиск по имени или Gmail…')}" value="${esc(cq)}"><div id="chl">${chListH()}</div></div>`;
+const chats=()=>`<div data-raw="1"><h2 class="sec">${L('Чатҳо','Чаты')}</h2><input class="srch" id="cq" aria-label="${L('Ҷустуҷӯ','Поиск')}" placeholder="${L('Ҷустуҷӯ аз рӯи ном ё Gmail…','Поиск по имени или Gmail…')}" value="${esc(cq)}"><div id="chl">${chListH()}</div><button class="cfab" data-ch="plus" aria-label="${L('Чат ё гурӯҳи нав','Новый чат или группа')}">+</button></div>`;
 function chListH(){if(chErr)return `<div class="empty">${L('Чат ҳоло дастрас нест. Баъдтар аз нав кӯшиш кунед.','Чат пока недоступен. Попробуйте позже.')}<br><button class="b3 s" data-ch="retry">${L('Аз нав кӯшиш кардан','Повторить')}</button></div>`;
  const hit=(em,nm)=>!cq||nm.toLowerCase().includes(cq)||em.includes(cq),V=CH.filter(chVis),
- A=V.filter(c=>hit(cem(c),cName(cem(c),c))),has=new Set(V.map(cem)),B=[...cPeople()].filter(([e,n])=>!has.has(e)&&hit(e,n)).sort((a,b)=>a[1].localeCompare(b[1]));
- const li=(em,nm,sub,r)=>`<button class="cli" data-ch="open" data-em="${esc(em)}">${cAv(em,nm)}<span class="cm"><b>${esc(nm)}</b><small>${esc(sub)}</small></span>${r||''}</button>`;
- let h=A.map(c=>{const n=cG(c,'u')||0,em=cem(c),t=cms(c);return li(em,cName(em,c),chLast(c),`<span class="cr"><small>${iso(t)===today()?hm(t):cDay(t)}</small>${n?`<em class="${cG(c,'m')?'q':''}">${n>99?'99+':n}</em>`:cG(c,'m')?'<i>🔕</i>':''}</span>`)}).join('');
+ A=V.filter(c=>hit(cem(c),cTitle(c))),has=new Set(V.map(cem)),B=[...cPeople()].filter(([e,n])=>!has.has(e)&&hit(e,n)).sort((a,b)=>a[1].localeCompare(b[1]));
+ const li=(em,nm,sub,r,g)=>`<button class="cli" data-ch="open" ${g?`data-g="${g}"`:`data-em="${esc(em)}"`}>${cAv(g||em,nm)}<span class="cm"><b>${g?'👥 ':''}${esc(nm)}</b><small>${esc(sub)}</small></span>${r||''}</button>`;
+ let h=A.map(c=>{const n=cG(c,'u')||0,em=cem(c),t=cms(c);return li(em,cTitle(c),chLast(c),`<span class="cr"><small>${iso(t)===today()?hm(t):cDay(t)}</small>${n?`<em class="${cG(c,'m')?'q':''}">${n>99?'99+':n}</em>`:cG(c,'m')?'<i>🔕</i>':''}</span>`,c.g?c.id:'')}).join('');
  if(B.length)h+=`<h3 class="chs">👥 ${L('Контактҳо','Контакты')}</h3>`+B.map(([e,n])=>li(e,n,e)).join('');
  if(cq&&okMail(cq)&&cq!==ME&&!has.has(cq)&&!B.some(x=>x[0]===cq))h+=li(cq,cq.split('@')[0],L('Ба ин Gmail навиштан','Написать на этот Gmail'));
- return h||`<div class="empty">${cq?L('Ёфт нашуд','Не найдено'):L('Ҳоло чат нест. «Чати нав»-ро пахш кунед ва Gmail-и дӯстатонро нависед.','Чатов пока нет. Нажмите «Новый чат» и введите Gmail друга.')}</div>`}
+ return h||`<div class="empty">${cq?L('Ёфт нашуд','Не найдено'):L('Ҳоло чат нест. Тугмаи + -ро пахш кунед.','Чатов пока нет. Нажмите +.')}</div>`}
 
-/* id-ҳои e ва n — то QR (gotMail) ва контактҳои телефон (pick) бе тағйир кор кунанд */
-function chatNew(){const pk=navigator.contacts&&navigator.contacts.select;
- sheetOpen(`<div data-raw="1"><h2>✏️ ${L('Чати нав','Новый чат')}</h2><button class="b3 s" data-a="scan">📷 ${L('Скани QR-коди дӯст','Сканировать QR друга')}</button>${pk?`<button class="b3 s" data-a="pick">📇 ${L('Аз контактҳои телефон','Из контактов телефона')}</button>`:''}<label for="e">${L('Gmail-и дӯст','Gmail друга')}</label><input id="e" type="email" inputmode="email" autocapitalize="off" placeholder="dust@gmail.com"><label for="n">${L('Ном','Имя')}</label><input id="n" maxlength="60" placeholder="${L('Ихтиёрӣ','Необязательно')}"><button class="b3 p" data-ch="go">${L('Кушодани чат','Открыть чат')}</button>${closeB()}</div>`)}
+/* id-ҳои e ва n — то QR (gotMail) бе тағйир кор кунад */
+function chatNew(){
+ sheetOpen(`<div data-raw="1"><h2>✏️ ${L('Чати нав','Новый чат')}</h2><button class="b3 s" data-a="scan">📷 ${L('Скани QR-коди дӯст','Сканировать QR друга')}</button><label for="e">${L('Gmail-и дӯст','Gmail друга')}</label><input id="e" type="email" inputmode="email" autocapitalize="off" placeholder="dust@gmail.com"><label for="n">${L('Ном','Имя')}</label><input id="n" maxlength="60" placeholder="${L('Ихтиёрӣ','Необязательно')}"><button class="b3 p" data-ch="go">${L('Кушодани чат','Открыть чат')}</button>${closeB()}</div>`)}
+
+/* ---- интихоби шахс: одамони қарз + контактҳои телефон (плагини QarzContacts дар APK, Contact Picker дар браузер) ----
+   Контактҳо аз телефон намебароянд. */
+let CP0=null,PCT=null;
+const okC=c=>({n:(c.n||'').trim(),e:(c.e||[]).map(x=>x.trim().toLowerCase()).filter(okMail).sort((a,b)=>/@gmail\.com$/.test(b)-/@gmail\.com$/.test(a)),p:c.p||[]});
+function cpOpen(k,g){cpClose();CP0={k:k||'chat',gid:g||'',sel:new Map(),q:'',st:'load',i:[]};const o=document.createElement('section');o.id='cpk';o.dataset.raw='1';
+ o.innerHTML=`<header><button data-cp="back" aria-label="${L('Ба қафо','Назад')}">‹</button><b>${CP0.k==='chat'?L('Чати нав','Новый чат'):CP0.k==='grp'?L('Гурӯҳи нав','Новая группа'):L('Иловаи аъзо','Добавить участников')}</b></header><div class="cps"><input class="srch" id="cpq" aria-label="${L('Ҷустуҷӯ','Поиск')}" placeholder="${L('Ном, Gmail ё рақам…','Имя, Gmail или номер…')}"></div><div id="cpl"></div><div id="cpb"></div>`;
+ document.body.appendChild(o);document.documentElement.classList.add('cvo');arm();cpDraw();cpLoad()}
+function cpClose(){const o=$('cpk');CP0=null;if(o)o.remove();if(!CV)document.documentElement.classList.remove('cvo')}
+async function cpLoad(){const v=CP0,QC=window.Capacitor&&Capacitor.isPluginAvailable&&Capacitor.isPluginAvailable('QarzContacts')?CP().QarzContacts:null;
+ if(!QC)v.st=navigator.contacts&&navigator.contacts.select?'web':'no';
+ else{if(PCT)v.st='ok';cpDraw();try{const r=await QC.list();if(r.granted){PCT=(r.list||[]).map(okC).filter(c=>c.n||c.e.length);v.st='ok'}else{PCT=null;v.st='deny'}}catch(e){v.st='err';logErr('contacts: '+(e&&e.message||e))}}
+ if(CP0===v)cpDraw()}
+async function cpWeb(){try{const r=await navigator.contacts.select(['name','email','tel'],{multiple:true});if(!r.length||!CP0)return;PCT=r.map(c=>okC({n:(c.name||[])[0],e:c.email,p:c.tel}));CP0.st='web';cpDraw()}catch(e){}}
+function cpDraw(){const l=$('cpl');if(!l||!CP0)return;const q0=CP0.q,dg=q0.replace(/\D/g,''),st=CP0.st,hit=(n,e,p)=>!q0||n.toLowerCase().includes(q0)||e.some(x=>x.includes(q0))||(dg.length>2&&p.some(x=>x.replace(/\D/g,'').includes(dg)));
+ const row0=(at,em,n,sub,r)=>`<button class="cli" ${at}>${cAv(em,n)}<span class="cm"><b>${esc(n)}</b><small>${esc(sub)}</small></span>${r||''}</button>`,hd=t=>`<h3 class="chs">${t}</h3>`,mu=CP0.k!=='chat',gm=mu&&CP0.gid?new Set((CH.find(c=>c.id===CP0.gid)||{emails:[]}).emails):new Set(),ck=e=>mu?`<i class="cck${CP0.sel.has(e)?' on':''}">${CP0.sel.has(e)?'✓':''}</i>`:'',ds=people().filter(p=>!gm.has(p.em)),pe=ds.filter(p=>hit(p.nm,[p.em],[])),has=new Set(ds.map(p=>p.em));
+ let h='';if(!q0&&!mu)h+=`<button class="cli" data-cp="mail"><span class="cav" style="background:var(--bl)">＋</span><span class="cm"><b>${L('Бо Gmail ё QR-код','По Gmail или QR-коду')}</b></span></button>`;
+ if(pe.length)h+=hd('💰 '+L('Қарзгирандагон ва қарздиҳандагон','Кому и у кого в долг'))+pe.map(p=>row0(`data-cp="p" data-em="${esc(p.em)}" data-n="${esc(p.nm)}"`,p.em,p.nm,p.em,mu?ck(p.em):`<span class="pa cr">${balH(p)}</span>`)).join('');
+ if(okMail(q0)&&q0!==ME&&!has.has(q0)&&!gm.has(q0))h+=row0(`data-cp="p" data-em="${esc(q0)}" data-n=""`,q0,q0.split('@')[0],q0,ck(q0));
+ if(mu)[...CP0.sel].filter(([e])=>!has.has(e)&&e!==q0&&!(PCT||[]).some(c=>c.e[0]===e)).forEach(([e,n])=>{h+=row0(`data-cp="p" data-em="${esc(e)}" data-n="${esc(n)}"`,e,n||e.split('@')[0],e,ck(e))});
+ const note=(t,b)=>`<div class="cnt">${t}${b||''}</div>`,again=`<br><button data-cp="again">${L('Аз нав кӯшиш кардан','Повторить')}</button>`;h+=hd('📇 '+L('Контактҳои телефон','Контакты телефона'));
+ if(st==='load')h+=note(L('Боргирӣ…','Загрузка…'));
+ else if(st==='no')h+=note(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()?L('Барои контактҳои телефон нусхаи нави барномаро (APK) насб кунед.','Чтобы видеть контакты телефона, установите новую версию приложения (APK).'):L('Ин браузер контактҳоро нишон намедиҳад. Онҳо дар барномаи Android дастрасанд.','Этот браузер не показывает контакты. Они доступны в приложении для Android.'));
+ else if(st==='deny')h+=note(L('Иҷозати контактҳо дода нашуд. Агар тугма кор накунад: Танзимоти телефон → Барномаҳо → ','Нет доступа к контактам. Если кнопка не помогает: Настройки телефона → Приложения → ')+esc(AN())+L(' → Иҷозатҳо → Контактҳо.',' → Разрешения → Контакты.'),again);
+ else if(st==='err')h+=note(L('Контактҳо хонда нашуданд.','Не удалось прочитать контакты.'),again);
+ else{if(st==='web')h+=`<button class="b3 s" data-cp="web">📇 ${L('Интихоб аз контактҳои телефон','Выбрать из контактов телефона')}</button>`;
+  const A=(PCT||[]).map((c,i)=>[c,i]).filter(([c])=>!(c.e.length&&(has.has(c.e[0])||gm.has(c.e[0])||c.e[0]===ME))&&(!mu||c.e.length)&&hit(c.n,c.e,c.p)).sort((a,b)=>!!b[0].e.length-!!a[0].e.length),mx=200;
+  h+=A.slice(0,mx).map(([c,i])=>row0(`data-cp="c" data-i="${i}"`,c.e[0]||c.n,c.n||c.e[0],c.e[0]||c.p[0]||'',c.e.length?ck(c.e[0]):`<span class="cr"><small>${L('Gmail нест','Нет Gmail')}</small></span>`)).join('');
+  if(A.length>mx)h+=note(L(`Боз ${A.length-mx} контакт. Барои ёфтан номро нависед.`,`Ещё ${A.length-mx}. Введите имя, чтобы найти.`));
+  if(!A.length&&(st==='ok'||PCT))h+=note(L('Контакт ёфт нашуд','Контакты не найдены'))}
+ if(mu)h+=note(L('Барои иловаи шахси дигар Gmail-ашро дар ҷустуҷӯ пурра нависед.','Чтобы добавить другого человека, введите его Gmail в поиске полностью.'));
+ l.innerHTML=h;const n=CP0.sel.size;$('cpb').innerHTML=mu&&n?`<button class="b3 p" data-cp="done">${CP0.k==='grp'?L('Идома','Далее'):L('Илова кардан','Добавить')} (${n})</button>`:''}
+function cpPick(em,n){if(CP0.k!=='chat'){if(CP0.sel.has(em))CP0.sel.delete(em);else{const c=CH.find(x=>x.id===CP0.gid);if(CP0.sel.size+(c?c.emails.length:1)>=30){toast(L('Дар гурӯҳ то 30 нафар','В группе до 30 человек'));return}CP0.sel.set(em,n||cPeople().get(em)||'')}cpDraw();return}cpClose();chatOpen(em,cPeople().has(em)?'':n)}
+/* контакт бе Gmail: Gmail-ашро мепурсем ё даъват мефиристем */
+function cpNoMail(c){const p=c.p[0]||'';cpClose();
+ sheetOpen(`<div data-raw="1"><h2>${esc(c.n||p)}</h2><p style="color:var(--mu);line-height:1.5">${L('Дар ин контакт Gmail нест, ва чат бо Gmail кор мекунад. Gmail-ашро нависед ё ба ӯ даъват фиристед.','У этого контакта нет Gmail, а чат работает по Gmail. Введите его Gmail или отправьте приглашение.')}</p><label for="e">Gmail</label><input id="e" type="email" inputmode="email" autocapitalize="off" placeholder="dust@gmail.com"><input id="n" type="hidden" value="${esc(c.n)}"><button class="b3 p" data-ch="go">${L('Кушодани чат','Открыть чат')}</button>${p?`<button class="b3 s" data-cp="sms" data-p="${esc(p)}">✉️ ${L('Даъват бо SMS','Пригласить по SMS')}</button>`:''}<button class="b3 s" data-cp="inv">📤 ${L('Даъват тавассути Telegram ва ғ.','Пригласить через Telegram и др.')}</button>${closeB()}</div>`)}
+const cpInv=()=>L(`Салом! Ман дар «${AN()}» ҳастам. Бо Google ворид шавед ва дар чат ба ман нависед (${ME}): `,`Привет! Я в «${AN()}». Войдите через Google и напишите мне в чат (${ME}): `)+location.origin+location.pathname;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;const s=b.dataset,k=s.cp;
+ if(k==='sms')location.href='sms:'+s.p.replace(/[^\d+]/g,'')+'?body='+encodeURIComponent(cpInv());else if(k==='inv')share(cpInv());
+ else if(!CP0)return;
+ else if(k==='back')cpClose();else if(k==='mail'){cpClose();chatNew()}else if(k==='web')cpWeb();else if(k==='again'){CP0.st='load';cpDraw();cpLoad()}
+ else if(k==='done')gPicked();else if(k==='p')cpPick(s.em,s.n);else if(k==='c'){const c=PCT[+s.i];if(c)c.e.length?cpPick(c.e[0],c.n):cpNoMail(c)}});
+document.addEventListener('input',e=>{if(e.target.id==='cpq'&&CP0){CP0.q=e.target.value.trim().toLowerCase();cpDraw()}});
+
+/* ---- гурӯҳҳо ---- */
+let GSEL=null;
+function plusSheet(){sheetOpen(`<div data-raw="1"><button class="mn" data-ch="new"><span>💬</span>${L('Чати нав','Новый чат')}<em>›</em></button><button class="mn" data-ch="newg"><span>👥</span>${L('Гурӯҳи нав','Новая группа')}<em>›</em></button>${closeB()}</div>`)}
+async function gPicked(){const sel=[...CP0.sel],id=CP0.gid;cpClose();
+ if(!id){GSEL=sel;sheetOpen(`<div data-raw="1"><h2>👥 ${L('Гурӯҳи нав','Новая группа')}</h2><label for="gt">${L('Номи гурӯҳ','Название группы')}</label><input id="gt" maxlength="60"><p style="color:var(--mu);margin-top:10px">${esc(sel.map(([e,n])=>n||e.split('@')[0]).join(', '))}</p><button class="b3 p" data-ch="gmake">${L('Сохтани гурӯҳ','Создать группу')}</button>${closeB()}</div>`);$('gt').focus();return}
+ if(needNet())return;const c=CH.find(x=>x.id===id);if(!c)return;const a=['emails',FV.arrayUnion(...sel.map(x=>x[0]))];sel.forEach(([e,n])=>a.push(new firebase.firestore.FieldPath('n',e),(n||e.split('@')[0]).slice(0,60)));
+ await cRef(c).update(...a);toast(L('Илова шуд','Добавлено'))}
+async function gMake(b){const t=$('gt').value.trim();if(!t){toast(L('Номи гурӯҳро нависед','Введите название'));return}if(b.disabled||needNet()||!GSEL)return;b.disabled=true;
+ try{const n={[ME]:(P.name||ME.split('@')[0]).slice(0,60)};GSEL.forEach(([e,x])=>{n[e]=(x||e.split('@')[0]).slice(0,60)});const r=db.collection('groups').doc();
+  chWant=r.id;await r.set({title:t,owner:ME,emails:[ME,...GSEL.map(x=>x[0])],n,r:{},s:{},m:{},c:{},at:FV.serverTimestamp(),by:ME,t:'',cnt:0});GSEL=null;sheetClose();if(chWant)chatOpenId(r.id)}
+ catch(e){chWant='';throw e}finally{b.disabled=false}}
+function gInfo(){const c=cvChat();if(!c||!c.g)return;const own=c.owner===ME;
+ sheetOpen(`<div data-raw="1"><h2>👥 ${esc(c.title)}</h2>${own?`<label for="gt">${L('Номи гурӯҳ','Название группы')}</label><input id="gt" maxlength="60" value="${esc(c.title)}"><button class="b3 s" data-ch="gname">${L('Захираи ном','Сохранить название')}</button>`:''}<button class="mn" data-ch="mute"><span>${cG(c,'m')?'🔔':'🔕'}</span>${cG(c,'m')?L('Фаъол кардани огоҳӣ','Включить уведомления'):L('Беовоз кардан','Без звука')}</button><button class="mn" data-ch="clear"><span>🧹</span>${L('Тоза кардани чат барои ман','Очистить чат у меня')}</button>${own&&c.emails.length<30?`<button class="mn" data-ch="gadd"><span>➕</span>${L('Иловаи аъзо','Добавить участников')}</button>`:''}<h3 class="chs">${c.emails.length} ${L('аъзо','участн.')}</h3>${c.emails.map(e=>`<div class="cli"><button class="cgm" data-ch="gm" data-em="${esc(e)}">${cAv(e,e===ME?P.name||ME:cName(e,c))}<span class="cm"><b>${esc(cWho(e,c))}${e===c.owner?' 👑':''}</b><small>${esc(e)}</small></span></button>${own&&e!==ME?`<button class="cgx" data-ch="grm" data-em="${esc(e)}" aria-label="${L('Хориҷ кардан','Удалить')}">✕</button>`:''}</div>`).join('')}<button class="mn dg" data-ch="gleave"><span>🚪</span>${L('Баромадан аз гурӯҳ','Выйти из группы')}</button>${closeB()}</div>`)}
+async function gLeave(c){const rest=c.emails.filter(e=>e!==ME);await cRef(c).update({emails:rest,...(c.owner===ME&&rest.length?{owner:rest[0]}:{})})}
+async function gAct(k,s,b){const c=cvChat();if(k==='gmake')return gMake(b);if(!c||!c.g)return;
+ if(k==='gm'){if(s.em!==ME)chatOpen(s.em,cPeople().has(s.em)?'':cName(s.em,c));return}if(k==='gadd'){sheetClose();cpOpen('add',c.id);return}if(needNet())return;
+ if(k==='gname'){const t=$('gt').value.trim();if(!t)return;await cRef(c).update({title:t});sheetClose();toast(L('Захира шуд','Сохранено'))}
+ else if(k==='grm'){if(!confirm(cName(s.em,c)+' — '+L('аз гурӯҳ хориҷ шавад?','удалить из группы?')))return;await cRef(c).update('emails',FV.arrayRemove(s.em),new firebase.firestore.FieldPath('n',s.em),FV.delete());gInfo()}
+ else if(k==='gleave'){if(!confirm(L('Аз гурӯҳ мебароед? Паёмҳои шумо дар он мемонанд.','Выйти из группы? Ваши сообщения останутся.')))return;chatClose();sheetClose();await gLeave(c)}}
+
+/* ---- файлҳо: Worker (KV) + кеши телефон ---- */
+const MAXF=20*1024*1024,MU=new Map(),MP=new Map(),MC='qarz-media';let UPS=[];
+async function mTok(){const u=auth.currentUser;if(!u)throw new Error('auth');return 'Bearer '+await u.getIdToken()}
+/* blob: дар ҳамин origin кушода мешавад — танҳо навъҳои бехатар, HTML/SVG ҳеҷ гоҳ */
+const mSafe=m=>{m=String(m||'').split(';')[0].toLowerCase();return /^(image\/(jpeg|png|gif|webp)|(video|audio)\/[\w.+-]+)$/.test(m)?m:'application/octet-stream'};
+function mGet(k,m){if(MU.has(k))return Promise.resolve(MU.get(k));if(MP.has(k))return MP.get(k);
+ const p=(async()=>{const u=PUSH+'f/'+k;let ca=null,r=null;try{ca=await caches.open(MC);r=await ca.match(u)}catch(e){}
+  if(!r){r=await fetch(u,{headers:{Authorization:await mTok()}});if(!r.ok)throw new Error(r.status===404?'gone':'http '+r.status);if(ca)try{await ca.put(u,r.clone());const ks=await ca.keys();for(let i=0;i<ks.length-150;i++)await ca.delete(ks[i])}catch(e){}}
+  const x=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:mSafe(m)}));MU.set(k,x);return x})().finally(()=>MP.delete(k));MP.set(k,p);return p}
+const mErr=e=>toast(e&&e.message==='gone'?L('Муҳлати нигоҳдории файл гузаштааст','Срок хранения файла истёк'):L('Файл бор нашуд. Интернетро санҷед','Файл не загрузился. Проверьте интернет'));
+const mDel=f=>{if(f&&f.k)mTok().then(a=>fetch(PUSH+'f/'+f.k,{method:'DELETE',headers:{Authorization:a}})).catch(()=>{})};
+const fSize=n=>n>=1048576?(n/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(n/1024))+' КБ',fDur=d=>Math.floor((+d||0)/60)+':'+p2(Math.floor((+d||0)%60));
+const fPrev=f=>({img:'📷 Сурат',vid:'🎬 Видео',aud:'🎤 Паёми овозӣ'})[f.y]||'📄 '+(f.n||'Файл').slice(0,80);
+const fLbl=f=>({img:L('Сурат','Фото'),vid:L('Видео','Видео'),aud:L('Паёми овозӣ','Голосовое')})[f.y]||String(f.n||L('Файл','Файл'));
+/* акс то 1600px хурд мешавад; агар хонда нашавад (масалан HEIC) — ҳамчун файл меравад */
+function imgPrep(f){return new Promise(ok=>{const i=new Image,u=URL.createObjectURL(f),bad=()=>{URL.revokeObjectURL(u);ok(null)};i.onerror=bad;
+ i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),w=Math.round(i.width*k),h=Math.round(i.height*k);if(f.type==='image/gif'){URL.revokeObjectURL(u);ok({b:f,w:i.width,h:i.height,m:f.type});return}
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(i,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?ok({b,w,h,m:'image/jpeg'}):ok(null),'image/jpeg',.82)};i.src=u})}
+async function upFiles(L0,asFile){const v=CV;if(!v||needNet())return;for(const f of [...L0].slice(0,10)){let y=asFile?'file':/^video\//.test(f.type)?'vid':/^image\//.test(f.type)?'img':'file',b=f,x={m:f.type||'application/octet-stream'};
+  if(y==='img'){const p=await imgPrep(f);if(p){b=p.b;x={m:p.m,w:p.w,h:p.h}}else y='file'}
+  if(!b.size)continue;if(b.size>MAXF){toast(L('Файл аз 20 МБ калон аст: ','Файл больше 20 МБ: ')+f.name);continue}
+  upAdd(v,b,{y,...x,...(y==='file'?{n:f.name.slice(-120)}:{})})}}
+function upAdd(v,b,f){const u={id:'u'+Math.random().toString(36).slice(2),cid:v.id,v:{id:v.id,g:v.g,em:v.em,nm:v.nm},b,f:{...f,m:f.m.slice(0,100),s:b.size},url:URL.createObjectURL(new Blob([b],{type:mSafe(f.m)})),pct:0,err:''};UPS.push(u);if(CV&&CV.id===u.cid)cvMsgs(true);upNext()}
+/* як-як мефиристем, то тартиб нигоҳ дошта шавад */
+let upBusy=false;async function upNext(){const u=UPS.find(x=>!x.err);if(upBusy||!u)return;upBusy=true;
+ try{if(!u.k){const a=await mTok();u.k=await new Promise((ok,no)=>{const x=new XMLHttpRequest;u.x=x;x.open('POST',PUSH+'up?c='+encodeURIComponent(u.cid));x.setRequestHeader('Authorization',a);x.timeout=3e5;x.upload.onprogress=e=>{u.pct=Math.round(e.loaded/e.total*100);const p=document.querySelector(`[data-up="${u.id}"] .upp`);if(p)p.textContent=u.pct+'%'};
+   x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}x.status===200&&j.k?ok(j.k):no(new Error(j.error||'http '+x.status))};x.onerror=x.ontimeout=()=>no(new Error('net'));x.onabort=()=>no(new Error('abort'));x.send(u.b)})}
+  MU.set(u.k,u.url);await cvPost(u.v,{t:'',f:{k:u.k,...u.f}});UPS=UPS.filter(x=>x!==u)}
+ catch(e){if(e.message==='abort')UPS=UPS.filter(x=>x!==u);else{u.err=e.message;toast(e.code==='permission-denied'?L('Нарафт. Шояд шуморо блок кардаанд.','Не отправлено. Возможно, вас заблокировали.'):e.message==='full'?L('Анбори файлҳо пур аст. Баъдтар кӯшиш кунед.','Хранилище заполнено. Попробуйте позже.'):e.message==='rate'?L('Дар як соат хеле бисёр файл фиристодед','Слишком много файлов за час'):L('Файл нарафт, аз нав кӯшиш кунед','Файл не отправлен, попробуйте ещё раз'));if(!/^(net|full|rate|big)$/.test(e.message)&&e.code!=='permission-denied')logErr('chat up: '+e.message,e.stack)}}
+ finally{upBusy=false;if(CV&&CV.id===u.cid)cvMsgs();upNext()}}
+async function fSave(f){try{const u=await mGet(f.k,f.m),ext=(mSafe(f.m).split('/')[1]||'bin').replace('jpeg','jpg').replace('octet-stream','bin'),n=String(f.n||'qarznoma-'+f.k.slice(0,6)+'.'+ext).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_'),A=CP();
+  if(A.Filesystem&&A.Share){const bl=await(await fetch(u)).blob(),d=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(bl)}),w=await A.Filesystem.writeFile({path:n,data:String(d).split(',')[1],directory:'CACHE'});await A.Share.share({title:n,files:[w.uri]});return}
+  const a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove()}catch(e){if(!/cancel/i.test(String(e&&e.message)))mErr(e)}}
+/* намоиши пурраи акс/видео */
+async function mView(m){const f=m.f,o=document.createElement('div');mClose();o.id='cvw';o.dataset.raw='1';o.innerHTML=`<header><button data-ch="vx" aria-label="${L('Пӯшидан','Закрыть')}">✕</button><span></span><button data-ch="save" data-m="${m.id}" aria-label="${L('Захира','Сохранить')}">⬇</button><button data-ch="msg" data-m="${m.id}" aria-label="${L('Меню','Меню')}">⋮</button></header><div class="vb"><span class="cnt">${L('Боргирӣ…','Загрузка…')} ${fSize(f.s)}</span></div>`;document.body.appendChild(o);arm();
+ try{const u=await mGet(f.k,f.m);if(!o.isConnected)return;const e=document.createElement(f.y==='vid'?'video':'img');if(f.y==='vid'){e.controls=e.autoplay=e.playsInline=true}else e.alt=fLbl(f);e.src=u;o.querySelector('.vb').replaceChildren(e)}catch(e){mClose();mErr(e)}}
+function mClose(){const o=$('cvw');if(o)o.remove()}
+/* овоз: як плеер барои ҳама */
+const AU={k:'',el:new Audio()};
+function auUi(){document.querySelectorAll('[data-au]').forEach(x=>{const on=x.dataset.au===AU.k,d=+x.dataset.d||1;x.querySelector('.apb').textContent=on&&!AU.el.paused?'⏸':'▶';x.querySelector('.apl i').style.width=on?Math.min(100,AU.el.currentTime/d*100)+'%':'0';x.querySelector('.apt').textContent=fDur(on&&AU.el.currentTime?AU.el.currentTime:d)})}
+['timeupdate','play','pause','ended'].forEach(k=>AU.el.addEventListener(k,()=>{if(k==='ended')AU.k='';auUi()}));
+async function auTap(k,m){if(AU.k===k){AU.el.paused?AU.el.play().catch(()=>{}):AU.el.pause();return}try{const u=await mGet(k,m);AU.k=k;AU.el.src=u;await AU.el.play()}catch(e){AU.k='';auUi();if(e.name==='NotSupportedError')toast(L('Ин телефон ин навъи овозро намехонад','Этот телефон не воспроизводит такой формат'));else if(e.name!=='AbortError')mErr(e)}}
+let RC=null;
+async function recStart(){if(RC||!CV||needNet())return;if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){toast(L('Сабти овоз дастрас нест','Запись голоса недоступна'));return}
+ const v=CV;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(L('Ба микрофон иҷозат диҳед. Агар иҷозат набошад, APK-и навро насб кунед.','Разрешите доступ к микрофону. Если такого разрешения нет, установите новый APK.'));return}
+ if(CV!==v){st.getTracks().forEach(t=>t.stop());return}AU.el.pause();
+ const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'',r=new MediaRecorder(st,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:32000}),ch=[],R=RC={r,st,v,t0:Date.now(),ok:false};
+ r.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};r.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(R.iv);const d=Math.round((Date.now()-R.t0)/100)/10;RC=null;if(CV===v)cvFoot();if(!R.ok)return;if(d<1){toast(L('Паём хеле кӯтоҳ аст','Слишком короткое сообщение'));return}const m=(r.mimeType||mt||'audio/webm').split(';')[0];upAdd(v,new Blob(ch,{type:m}),{y:'aud',m,d})};
+ r.start(1000);buzz(15);R.iv=setInterval(()=>{const s=(Date.now()-R.t0)/1e3,e=$('rct');if(e)e.textContent=fDur(s);if(s>=300)recStop(true)},250);cvFoot()}
+function recStop(ok){if(!RC)return;RC.ok=ok;if(RC.r.state!=='inactive')RC.r.stop()}
+const EMO='😀 😁 😂 🤣 😊 😇 🙂 😉 😍 🥰 😘 😋 😎 🤩 🥳 🤔 🤗 🤭 🙄 😏 😴 😌 😔 😢 😭 😤 😡 🤯 😱 😳 🥺 😬 🤝 👍 👎 👌 ✌️ 🤞 👏 🙌 🙏 💪 👋 🫶 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 💯 ✅ ❌ ❗ ❓ 🔥 ⭐ 🎉 🎁 🎂 🌹 🌷 ☀️ 🌙 ❄️ 🌧️ ☕ 🍵 🍞 🍇 🍉 🍲 ⚽ 🏆 🚗 ✈️ 🏠 💼 📱 📷 📚 ⏰ 📅 📍 💰 💵 💳 🧾 📈 🐑 🐎 🇹🇯'.split(' ');
 
 /* ---- экрани чат ---- */
 const cvChat=()=>CV&&CH.find(c=>c.id===CV.id);
-function chatOpenId(id){const c=CH.find(x=>x.id===id);if(!c){chWant=id;return}chatOpen(cem(c))}
+function chatOpenId(id){const c=CH.find(x=>x.id===id);if(!c){chWant=id;return}if(c.g)cvOpen({id,g:true,em:'',nm:''});else chatOpen(cem(c))}
 function chatOpen(em,nm){if(!okMail(em)||em===ME){toast(L('Gmail-ро дуруст ворид кунед','Введите правильный Gmail'));return}
- chatClose();sheetClose();CV={id:cidOf(em),em,nm:nm||'',lim:40,M:[],un:null,re:null,more:false};
+ cvOpen({id:cidOf(em),g:false,em,nm:nm||''})}
+function cvOpen(o0){chatClose();sheetClose();CV={...o0,lim:40,M:[],un:null,re:null,more:false};
  const o=document.createElement('section');o.id='cv';o.dataset.raw='1';o.setAttribute('aria-label',L('Чат','Чат'));
  o.innerHTML=`<header id="cvh"></header><div id="cvb"></div><div id="cvm" tabindex="0" role="log" aria-live="polite"></div><div id="cvf"></div>`;document.body.appendChild(o);document.documentElement.classList.add('cvo');arm();
  $('cvm').addEventListener('scroll',()=>{const m=$('cvm');if(m.scrollTop<60&&CV.more){CV.more=false;CV.lim+=40;cvBind(true)}},{passive:true});
  cvSize();cvHead();cvFoot();cvMsgs();cvBind();cvRead()}
-function chatClose(){if(!CV)return;if($('cvt'))DRF[CV.id]=$('cvt').value;if(CV.un)CV.un();CV=null;const o=$('cv');if(o)o.remove();document.documentElement.classList.remove('cvo');chDraw()}
+function chatClose(){if(!CV)return;recStop(false);mClose();AU.el.pause();AU.k='';if($('cvt'))DRF[CV.id]=$('cvt').value;if(CV.un)CV.un();CV=null;const o=$('cv');if(o)o.remove();document.documentElement.classList.remove('cvo');chDraw()}
 /* клавиатура: баландӣ аз рӯи visualViewport */
 function cvSize(){const o=$('cv'),v=window.visualViewport;if(!o||!v)return;o.style.height=v.height+'px';o.style.top=v.offsetTop+'px'}
 if(window.visualViewport){visualViewport.addEventListener('resize',()=>{const m=$('cvm'),b=m&&m.scrollHeight-m.scrollTop-m.clientHeight<160;cvSize();if(b)m.scrollTop=m.scrollHeight});visualViewport.addEventListener('scroll',cvSize)}
 function cvBind(re){const c=cvChat(),v=CV;if(!v||!c||chNew.has(v.id)||(v.un&&!re))return;if(v.un)v.un();
- let q0=db.collection('chats').doc(v.id).collection('msgs').orderBy('at','desc');const cl=cG(c,'c');if(cl)q0=q0.where('at','>',cl);
+ let q0=cRef(c).collection('msgs').orderBy('at','desc');const cl=cG(c,'c');if(cl)q0=q0.where('at','>',cl);
  v.un=q0.limit(v.lim).onSnapshot({includeMetadataChanges:true},s=>{if(CV!==v)return;v.M=s.docs.map(x=>({id:x.id,p:x.metadata.hasPendingWrites,...x.data({serverTimestamps:'estimate'})})).reverse();v.more=s.docs.length>=v.lim;cvMsgs()},
   e=>{v.un=null;if(e.code!=='permission-denied')logErr('msgs: '+e.message,e.stack)})}
-function cvHead(){const h=$('cvh');if(!h)return;const c=cvChat(),nm=CV.nm||cName(CV.em,c);
- h.innerHTML=`<button data-ch="back" aria-label="${L('Ба қафо','Назад')}">‹</button>${cAv(CV.em,nm)}<div class="cm"><b>${esc(nm)}${c&&cG(c,'m')?' 🔕':''}</b><small>${esc(CV.em)}</small></div><button data-ch="menu" aria-label="${L('Меню','Меню')}">⋮</button>`;
- const p=people().find(x=>x.em===CV.em),k=p?Object.keys(p.by).filter(x=>p.by[x]):[];
+function cvHead(){const h=$('cvh');if(!h)return;const c=cvChat(),nm=CV.g?String(c?c.title:''):CV.nm||cName(CV.em,c),p=CV.g?null:people().find(x=>x.em===CV.em),k=p?Object.keys(p.by).filter(x=>p.by[x]):[];
+ h.innerHTML=`<button data-ch="back" aria-label="${L('Ба қафо','Назад')}">‹</button>${cAv(CV.g?CV.id:CV.em,nm)}<div class="cm"><b>${esc(nm)}${c&&cG(c,'m')?' 🔕':''}</b><small>${CV.g?`${c?c.emails.length:0} ${L('аъзо','участн.')}`:esc(CV.em)}</small></div><button data-ch="menu" aria-label="${L('Меню','Меню')}">⋮</button>`;
  $('cvb').innerHTML=k.length?`<button class="cvd" data-pe="${esc(CV.em)}"><span>💰 ${L('Ҳисоби қарз','Баланс долга')}</span><span class="pa">${balH(p)}</span><em>›</em></button>`:'';
  const bl=!!(c&&cG(c,'b'));if(CV.bl!==bl){if(CV.bl!==undefined)cvFoot();CV.bl=bl}}
+const SND='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 20.5v-7l9-1.5-9-1.5v-7L22 12z"/></svg>';
 function cvFoot(){const f=$('cvf');if(!f)return;const c=cvChat();if($('cvt'))DRF[CV.id]=$('cvt').value;
  if(c&&cG(c,'b')){f.innerHTML=`<button class="b3 s" data-ch="block">${L('Аз блок баровардан','Разблокировать')}</button>`;return}
- const v=DRF[CV.id]||'',p=people().find(x=>x.em===CV.em),bal=p?Object.values(p.by):[],Q=bal.some(x=>x<0)?[L('Пагоҳ медиҳам','Отдам завтра'),L('Лутфан, каме муҳлат диҳед','Дайте, пожалуйста, немного времени'),L('Пул фиристодам ✅','Отправил деньги ✅')]:bal.some(x=>x>0)?[L('Салом! Қарзро кай бармегардонед?','Привет! Когда вернёте долг?'),L('Хуб, интизор мешавам','Хорошо, подожду'),L('Пулро гирифтам ✅','Деньги получил ✅')]:[];
- f.innerHTML=`${Q.length&&!v&&!CV.re?`<div class="cqr">${Q.map(x=>`<button data-ch="quick">${esc(x)}</button>`).join('')}</div>`:''}${CV.re?`<div class="cre"><span><b>${esc(CV.re.by===ME?L('Шумо','Вы'):cName(CV.em,c))}</b><small>${esc(CV.re.t.slice(0,120))}</small></span><button data-ch="rex" aria-label="${L('Бекор кардан','Отмена')}">✕</button></div>`:''}<div class="cin"><textarea id="cvt" rows="1" maxlength="1000" aria-label="${L('Паём','Сообщение')}" placeholder="${L('Паём…','Сообщение…')}">${esc(v)}</textarea><button data-ch="send" aria-label="${L('Фиристодан','Отправить')}"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 20.5v-7l9-1.5-9-1.5v-7L22 12z"/></svg></button></div>`;cvGrow()}
-function cvGrow(){const t=$('cvt');if(!t)return;t.style.height='auto';t.style.height=Math.min(130,t.scrollHeight)+'px'}
+ if(RC){f.innerHTML=`<div class="cin rec"><button class="cib" data-ch="rcx" aria-label="${L('Бекор кардан','Отмена')}">🗑</button><span class="rcd"></span><b id="rct">0:00</b><span class="cm">${L('Сабти овоз…','Идёт запись…')}</span><button class="cis" data-ch="rcok" aria-label="${L('Фиристодан','Отправить')}">${SND}</button></div>`;return}
+ const v=DRF[CV.id]||'',p=CV.g?null:people().find(x=>x.em===CV.em),bal=p?Object.values(p.by):[],Q=bal.some(x=>x<0)?[L('Пагоҳ медиҳам','Отдам завтра'),L('Лутфан, каме муҳлат диҳед','Дайте, пожалуйста, немного времени'),L('Пул фиристодам ✅','Отправил деньги ✅')]:bal.some(x=>x>0)?[L('Салом! Қарзро кай бармегардонед?','Привет! Когда вернёте долг?'),L('Хуб, интизор мешавам','Хорошо, подожду'),L('Пулро гирифтам ✅','Деньги получил ✅')]:[];
+ f.innerHTML=`${Q.length&&!v&&!CV.re?`<div class="cqr">${Q.map(x=>`<button data-ch="quick">${esc(x)}</button>`).join('')}</div>`:''}${CV.re?`<div class="cre"><span><b>${esc(cWho(CV.re.by,c))}</b><small>${esc(CV.re.t.slice(0,120))}</small></span><button data-ch="rex" aria-label="${L('Бекор кардан','Отмена')}">✕</button></div>`:''}<div class="cin${v.trim()?' has':''}"><button class="cib" data-ch="emo" aria-label="${L('Смайликҳо','Смайлики')}">😊</button><textarea id="cvt" rows="1" maxlength="1000" aria-label="${L('Паём','Сообщение')}" placeholder="${L('Паём…','Сообщение…')}">${esc(v)}</textarea><button class="cib" data-ch="att" aria-label="${L('Замима','Прикрепить')}">📎</button><button class="cis snd" data-ch="send" aria-label="${L('Фиристодан','Отправить')}">${SND}</button><button class="cis mic" data-ch="mic" aria-label="${L('Паёми овозӣ','Голосовое сообщение')}">🎤</button></div><div id="cve" hidden></div><input type="file" id="cf1" accept="image/*,video/*" multiple hidden><input type="file" id="cf2" accept="image/*" capture="environment" hidden><input type="file" id="cf3" multiple hidden>`;cvGrow()}
+function cvGrow(){const t=$('cvt');if(!t)return;t.style.height='auto';t.style.height=Math.min(130,t.scrollHeight)+'px';t.parentElement.classList.toggle('has',!!t.value.trim())}
 /* матн → HTML: аввал esc, баъд танҳо пайвандҳои http(s) */
 const cTxt=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>{const x=u.match(/^(.*?)((?:&quot;|&gt;|&lt;|[.,!?)])*)$/);return `<a href="${x[1]}" target="_blank" rel="noopener noreferrer">${x[1]}</a>${x[2]}`});
-const cTick=m=>{const c=cvChat();return m.p?'🕓':c&&ms(cO(c,'r'))>=ms(m.at)?'<i class="rd">✓✓</i>':'✓'};
-function cvMsgs(){const e=$('cvm');if(!e)return;const c=cvChat(),bot=e.scrollHeight-e.scrollTop-e.clientHeight,oh=e.scrollHeight,lastId=CV.lid,M=CV.M,nl=M.length&&M[M.length-1].id;
+const cTick=m=>{const c=cvChat();return m.p?'🕓':c&&(c.g?Object.keys(c.r||{}).some(e=>e!==ME&&ms(c.r[e])>=ms(m.at)):ms(cO(c,'r'))>=ms(m.at))?'<i class="rd">✓✓</i>':'✓'};
+/* файл дар дохили паём; андозаҳо ба рақам табдил меёбанд — маълумоти бегона ба CSS/HTML намедарояд */
+function fH(f,id,loc){const w=+f.w||4,h=+f.h||3,src=loc||MU.get(f.k)||'';
+ if(f.y==='img')return `<button class="fim" ${loc?'':`data-ch="view" data-m="${id}"`} style="aspect-ratio:${Math.max(.5,Math.min(2.2,w/h))}"><img alt="${L('Сурат','Фото')}" ${src?`src="${src}"`:`data-fk="${esc(f.k)}" data-fm="${esc(f.m)}"`}></button>`;
+ if(f.y==='vid')return `<button class="fim fvd" ${loc?'':`data-ch="view" data-m="${id}"`} aria-label="${L('Видео','Видео')}"><span>▶</span><small>${fSize(+f.s||0)}</small></button>`;
+ if(f.y==='aud')return `<span class="fau" ${loc?'':`data-au="${esc(f.k)}"`} data-d="${+f.d||0}"><button class="apb" ${loc?'':`data-ch="au" data-m="${id}"`} aria-label="${L('Шунидан','Слушать')}">▶</button><span class="apl"><i></i></span><span class="apt">${fDur(f.d)}</span></span>`;
+ return `<button class="ffl" ${loc?'':`data-ch="save" data-m="${id}"`}><span>📄</span><span class="cm"><b>${esc(f.n||L('Файл','Файл'))}</b><small>${fSize(+f.s||0)} · ${L('кушодан','открыть')}</small></span></button>`}
+function cvMsgs(end){const e=$('cvm');if(!e)return;const c=cvChat(),bot=e.scrollHeight-e.scrollTop-e.clientHeight,oh=e.scrollHeight,lastId=CV.lid,M=CV.M,nl=M.length&&M[M.length-1].id;
  let day='',h='';M.forEach(m=>{const t=ms(m.at)||Date.now(),d=iso(t),my=m.by===ME;if(d!==day){day=d;h+=`<div class="cdy"><span>${cDay(t)}</span></div>`}
-  h+=`<div class="cmr${my?' my':''}"><div class="cmb" role="button" tabindex="0" data-mi="${m.id}">${m.rt?`<span class="crt"><b>${esc(m.rb===ME?L('Шумо','Вы'):cName(CV.em,c))}</b>${esc(m.rt)}</span>`:''}<span class="ctx">${cTxt(m.t)}</span><small>${hm(t)}${my?` <span data-tk="${m.id}">${cTick(m)}</span>`:''}</small></div></div>`});
+  h+=`<div class="cmr${my?' my':''}"><div class="cmb" role="button" tabindex="0" data-mi="${m.id}">${CV.g&&!my?`<b class="cgn">${esc(cName(m.by,c))}</b>`:''}${m.rt?`<span class="crt"><b>${esc(cWho(m.rb||'?',c))}</b>${esc(m.rt)}</span>`:''}${m.f?fH(m.f,m.id):''}${m.t?`<span class="ctx">${cTxt(m.t)}</span>`:''}<small>${hm(t)}${my?` <span data-tk="${m.id}">${cTick(m)}</span>`:''}</small></div></div>`});
  const mineAny=M.some(m=>m.by===ME);
- if(M.length&&!mineAny&&!CV.more&&!cPeople().has(CV.em))h=`<div class="cnt">⚠️ ${L('Ин шахс дар контактҳои шумо нест. Рамз ва маълумоти кортро ба касе надиҳед.','Этого человека нет в ваших контактах. Никому не сообщайте коды и данные карты.')} <button data-ch="block">${L('Блок кардан','Заблокировать')}</button></div>`+h;
- if(!M.length)h=`<div class="empty">👋<br>${L('Аввалин паёмро нависед','Напишите первое сообщение')}</div>`;
- else if(mineAny&&c&&!cO(c,'r'))h+=`<div class="cnt">${L('Ин шахс чатро ҳанӯз накушодааст. Агар ӯ барномаро надошта бошад, даъват фиристед.','Этот человек ещё не открывал чат. Если у него нет приложения, отправьте приглашение.')} <button data-ch="invite">${L('Даъват кардан','Пригласить')}</button></div>`;
- e.innerHTML=h;CV.lid=nl;const newLast=nl!==lastId;
- if(!lastId||bot<120||(newLast&&M.length&&M[M.length-1].by===ME))e.scrollTop=e.scrollHeight;else if(!newLast)e.scrollTop=e.scrollHeight-oh+(oh-bot-e.clientHeight)}
+ if(!CV.g&&M.length&&!mineAny&&!CV.more&&!cPeople().has(CV.em))h=`<div class="cnt">⚠️ ${L('Ин шахс дар контактҳои шумо нест. Рамз ва маълумоти кортро ба касе надиҳед.','Этого человека нет в ваших контактах. Никому не сообщайте коды и данные карты.')} <button data-ch="block">${L('Блок кардан','Заблокировать')}</button></div>`+h;
+ if(!M.length&&!UPS.some(u=>u.cid===CV.id))h=`<div class="empty">👋<br>${L('Аввалин паёмро нависед','Напишите первое сообщение')}</div>`;
+ else if(!CV.g&&mineAny&&c&&!cO(c,'r'))h+=`<div class="cnt">${L('Ин шахс чатро ҳанӯз накушодааст. Агар ӯ барномаро надошта бошад, даъват фиристед.','Этот человек ещё не открывал чат. Если у него нет приложения, отправьте приглашение.')} <button data-ch="invite">${L('Даъват кардан','Пригласить')}</button></div>`;
+ UPS.filter(u=>u.cid===CV.id).forEach(u=>{h+=`<div class="cmr my"><div class="cmb" data-up="${u.id}">${fH(u.f,'',u.url)}<small>${u.err?`⚠️ <button data-ch="upr" data-u="${u.id}">${L('Аз нав','Повторить')}</button>`:`<span class="upp">${u.pct}%</span>`} <button data-ch="upx" data-u="${u.id}" aria-label="${L('Бекор кардан','Отмена')}">✕</button></small></div></div>`});
+ e.innerHTML=h;auUi();e.querySelectorAll('img[data-fk]').forEach(i=>mGet(i.dataset.fk,i.dataset.fm).then(u=>{i.src=u},()=>{i.replaceWith(Object.assign(document.createElement('span'),{textContent:'⚠️ '+L('Акс дастрас нест','Фото недоступно')}))}));CV.lid=nl;const newLast=nl!==lastId;
+ if(end||!lastId||bot<120||(newLast&&M.length&&M[M.length-1].by===ME))e.scrollTop=e.scrollHeight;else if(!newLast)e.scrollTop=e.scrollHeight-oh+(oh-bot-e.clientHeight)}
 function cvTicks(){document.querySelectorAll('#cvm [data-tk]').forEach(x=>{const m=CV.M.find(y=>y.id===x.dataset.tk);if(m)x.innerHTML=cTick(m)})}
 /* хонда шуд: танҳо вақте чат воқеан дар экран аст */
 let cvRd=false;function cvRead(){const c=cvChat();if(!c||document.hidden||$('lk').className==='on'||cvRd||chNew.has(c.id)||!(cG(c,'u')>0))return;const i=ci(c);cvRd=true;
- db.collection('chats').doc(c.id).update({['u'+i]:0,['r'+i]:FV.serverTimestamp()}).catch(()=>{}).then(()=>{cvRd=false;if(CV)setTimeout(cvRead,300)})}
+ cRef(c).update(...(c.g?[FP('s'),c.cnt]:['u'+i,0]),...cSet(c,'r',FV.serverTimestamp())).catch(()=>{}).then(()=>{cvRd=false;if(CV)setTimeout(cvRead,300)})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CV)setTimeout(cvRead,400)});
-async function cvSendMsg(){const x=$('cvt');if(!x||!CV||chSend)return;const t=x.value.trim();if(!t)return;const v=CV,c=cvChat(),me=P.name||ME.split('@')[0],nm=me.slice(0,60),ref=db.collection('chats').doc(v.id),now=FV.serverTimestamp();
- if(!c&&(needNet()||!chOn)){if(!chOn)toast(L('Чат ҳоло дастрас нест','Чат пока недоступен'));return}
- const emails=[ME,v.em].sort(),i=emails.indexOf(ME),o=1-i,bt=db.batch(),pv=t.replace(/\s+/g,' ').slice(0,120),m={by:ME,t,at:now};if(v.re){m.rt=v.re.t.replace(/\s+/g,' ').slice(0,120);m.rb=v.re.by}
- if(c)bt.update(ref,{at:now,by:ME,t:pv,['u'+o]:FV.increment(1),['n'+i]:nm});
- else{chNew.add(v.id);bt.set(ref,{emails,['n'+i]:nm,['n'+o]:(v.nm||cName(v.em)).slice(0,60),['u'+i]:0,['u'+o]:1,['r'+i]:now,at:now,by:ME,t:pv});chSend=true}
- bt.set(ref.collection('msgs').doc(),m);const re=v.re;x.value='';DRF[v.id]='';v.re=null;cvFoot();$('cvt').focus();
- // бе интернет commit то пайвастшавӣ интизор мемонад; паём бо 🕓 намоён аст
- try{await bt.commit();ping({c:v.id})}
+async function cvSendMsg(){const x=$('cvt');if(!x||!CV||chSend)return;const t=x.value.trim();if(!t)return;const v=CV,re=v.re;
+ if(!cvChat()&&(needNet()||!chOn)){if(!chOn)toast(L('Чат ҳоло дастрас нест','Чат пока недоступен'));return}
+ x.value='';DRF[v.id]='';v.re=null;cvFoot();$('cvt').focus();
+ try{await cvPost(v,{t,re})}
  catch(e){if(CV===v&&$('cvt')){v.re=re;if(!$('cvt').value)DRF[v.id]=$('cvt').value=t;cvFoot()}
-  if(e.code==='permission-denied')toast(L('Паём нарафт. Шояд ин шахс шуморо блок кардааст.','Сообщение не отправлено. Возможно, вас заблокировали.'));else{toast(L('Паём нарафт, аз нав кӯшиш кунед','Не отправлено, попробуйте ещё раз'));logErr('chat send: '+e.message,e.stack)}}
- finally{if(!c){chNew.delete(v.id);chSend=false;if(CV===v)cvBind()}}}
+  if(e.code==='permission-denied')toast(L('Паём нарафт. Шояд шуморо блок кардаанд.','Сообщение не отправлено. Возможно, вас заблокировали.'));else{toast(L('Паём нарафт, аз нав кӯшиш кунед','Не отправлено, попробуйте ещё раз'));logErr('chat send: '+e.message,e.stack)}}}
+/* v — {id,g,em,nm}; бе интернет commit то пайвастшавӣ интизор мемонад ва паём бо 🕓 намоён аст */
+async function cvPost(v,{t,f,re}){const c=CH.find(x=>x.id===v.id),nm=(P.name||ME.split('@')[0]).slice(0,60),now=FV.serverTimestamp(),bt=db.batch(),pv=(t||fPrev(f)).replace(/\s+/g,' ').slice(0,120),m={by:ME,t,at:now};
+ if(f)m.f=f;if(re){m.rt=re.t.replace(/\s+/g,' ').slice(0,120);m.rb=re.by}
+ if(!c&&v.g)throw new Error('group');const ref=c?cRef(c):db.collection('chats').doc(v.id),emails=[ME,v.em].sort(),i=emails.indexOf(ME),o=1-i;
+ if(v.g)bt.update(ref,'at',now,'by',ME,'t',pv,'cnt',FV.increment(1),FP('s'),FV.increment(1),FP('n'),nm);
+ else if(c)bt.update(ref,{at:now,by:ME,t:pv,['u'+o]:FV.increment(1),['n'+i]:nm});
+ else{chNew.add(v.id);chSend=true;bt.set(ref,{emails,['n'+i]:nm,['n'+o]:(v.nm||cName(v.em)).slice(0,60),['u'+i]:0,['u'+o]:1,['r'+i]:now,at:now,by:ME,t:pv})}
+ bt.set(ref.collection('msgs').doc(),m);
+ try{await bt.commit();ping({c:v.id})}finally{if(!c){chNew.delete(v.id);chSend=false;if(CV&&CV.id===v.id)cvBind()}}}
 function cvMsgSheet(id){const m=CV.M.find(x=>x.id===id);if(!m)return;
- sheetOpen(`<div data-raw="1"><p class="cpv">${esc(m.t.slice(0,300))}</p><button class="mn" data-ch="reply" data-m="${id}"><span>↩️</span>${L('Ҷавоб додан','Ответить')}</button><button class="mn" data-ch="copy" data-m="${id}"><span>📋</span>${L('Нусха кардан','Копировать')}</button>${m.by===ME?`<button class="mn dg" data-ch="del" data-m="${id}"><span>🗑</span>${L('Барои ҳарду нест кардан','Удалить у обоих')}</button>`:''}${closeB()}</div>`)}
-function cvMenu(){const c=cvChat(),p=people().some(x=>x.em===CV.em);
+ sheetOpen(`<div data-raw="1"><p class="cpv">${esc(m.t.slice(0,300)||fLbl(m.f||{}))}</p><button class="mn" data-ch="reply" data-m="${id}"><span>↩️</span>${L('Ҷавоб додан','Ответить')}</button>${m.t?`<button class="mn" data-ch="copy" data-m="${id}"><span>📋</span>${L('Нусха кардан','Копировать')}</button>`:''}${m.f?`<button class="mn" data-ch="save" data-m="${id}"><span>⬇</span>${L('Захира ё фиристодан','Сохранить или переслать')}</button>`:''}${m.by===ME?`<button class="mn dg" data-ch="del" data-m="${id}"><span>🗑</span>${L('Барои ҳама нест кардан','Удалить у всех')}</button>`:''}${closeB()}</div>`)}
+function cvMenu(){if(CV.g){gInfo();return}const c=cvChat(),p=people().some(x=>x.em===CV.em);
  sheetOpen(`<div data-raw="1"><h2>${esc(CV.nm||cName(CV.em,c))}</h2>${p?`<button class="mn" data-pe="${esc(CV.em)}"><span>💰</span>${L('Қарзҳо бо ин шахс','Долги с этим человеком')}</button>`:''}<button class="mn" data-pn="${esc(CV.em)}" data-pnn="${esc(CV.nm||cName(CV.em,c))}"><span>➕</span>${L('Қарзи нав','Новый долг')}</button><button class="mn" data-ch="invite"><span>📤</span>${L('Даъват ба барнома','Пригласить в приложение')}</button>${c?`<button class="mn" data-ch="mute"><span>${cG(c,'m')?'🔔':'🔕'}</span>${cG(c,'m')?L('Фаъол кардани огоҳӣ','Включить уведомления'):L('Беовоз кардан','Без звука')}</button><button class="mn" data-ch="clear"><span>🧹</span>${L('Тоза кардани чат барои ман','Очистить чат у меня')}</button><button class="mn dg" data-ch="block"><span>🚫</span>${cG(c,'b')?L('Аз блок баровардан','Разблокировать'):L('Блок кардан','Заблокировать')}</button>`:''}${closeB()}</div>`)}
-async function chatAct(b){const s=b.dataset,k=s.ch,c=cvChat(),up=o=>db.collection('chats').doc(c.id).update(o),m=s.m&&CV&&CV.M.find(x=>x.id===s.m);
- if(k==='open')chatOpen(s.em);else if(k==='new')chatNew();else if(k==='go')chatOpen($('e').value.trim().toLowerCase(),$('n').value.trim());else if(k==='retry')chatListen();
+async function chatAct(b){const s=b.dataset,k=s.ch,c=cvChat(),up=(...a)=>cRef(c).update(...a),m=s.m&&CV&&CV.M.find(x=>x.id===s.m);
+ if(k==='open'){if(s.g)chatOpenId(s.g);else chatOpen(s.em)}else if(k==='plus')plusSheet();else if(k==='new'){sheetClose();cpOpen()}else if(k==='newg'){sheetClose();cpOpen('grp')}else if(/^g(make|add|name|rm|leave|m)$/.test(k))await gAct(k,s,b);else if(k==='go')chatOpen($('e').value.trim().toLowerCase(),$('n').value.trim());else if(k==='retry')chatListen();
  else if(!CV)return;
  else if(k==='back')chatClose();else if(k==='menu')cvMenu();else if(k==='send')cvSendMsg();
+ else if(k==='mic')recStart();else if(k==='rcx')recStop(false);else if(k==='rcok')recStop(true);
+ else if(k==='emo'){const p=$('cve');p.hidden=!p.hidden;if(!p.innerHTML)p.innerHTML=EMO.map(x=>`<button data-ch="em">${x}</button>`).join('');if(!p.hidden)$('cvt').blur()}
+ else if(k==='em'){const x=$('cvt'),a=x.selectionStart,z=x.selectionEnd,q0=b.textContent;if(x.value.length+q0.length<=1000){x.setRangeText(q0,a,z,'end');cvGrow()}}
+ else if(k==='att')sheetOpen(`<div data-raw="1"><button class="mn" data-ch="af" data-i="1"><span>🖼️</span>${L('Сурат ё видео','Фото или видео')}</button><button class="mn" data-ch="af" data-i="2"><span>📷</span>${L('Камера','Камера')}</button><button class="mn" data-ch="af" data-i="3"><span>📄</span>${L('Файл','Файл')}</button><p style="color:var(--mu);font-size:13px;margin-top:10px">${L('То 20 МБ. Сурат ва овоз 180 рӯз, видео ва файлҳои аз 1 МБ калон 30 рӯз нигоҳ дошта мешаванд.','До 20 МБ. Фото и голосовые хранятся 180 дней, видео и файлы больше 1 МБ — 30 дней.')}</p>${closeB()}</div>`);
+ else if(k==='af'){sheetClose();$('cf'+s.i).click()}
+ else if(k==='vx')mClose();else if(k==='view'&&m)mView(m);else if(k==='msg'&&m){mClose();cvMsgSheet(m.id)}else if(k==='save'&&m){sheetClose();await fSave(m.f)}else if(k==='au'&&m)auTap(m.f.k,m.f.m);
+ else if(k==='upr'){const u=UPS.find(x=>x.id===s.u);if(u){u.err='';u.pct=0;cvMsgs();upNext()}}else if(k==='upx'){const u=UPS.find(x=>x.id===s.u);if(u){if(u.x&&!u.err&&!u.k)u.x.abort();else if(u.err){if(u.k)mDel({k:u.k});UPS=UPS.filter(x=>x!==u);cvMsgs()}}}
  else if(k==='quick'){$('cvt').value=DRF[CV.id]=b.textContent;cvFoot();$('cvt').focus()}
  else if(k==='rex'){CV.re=null;cvFoot()}
  else if(k==='invite')share(L(`Салом! Биёед дар «${AN()}» сӯҳбат мекунем. Бо Google (${CV.em}) ворид шавед: `,`Привет! Давай общаться в «${AN()}». Войдите через Google (${CV.em}): `)+location.origin+location.pathname);
- else if(m&&k==='reply'){sheetClose();CV.re={by:m.by,t:m.t};cvFoot();if($('cvt'))$('cvt').focus()}
+ else if(m&&k==='reply'){sheetClose();CV.re={by:m.by,t:m.t||fPrev(m.f)};cvFoot();if($('cvt'))$('cvt').focus()}
  else if(m&&k==='copy'){sheetClose();try{await navigator.clipboard.writeText(m.t);toast(L('Нусха шуд','Скопировано'))}catch(e){prompt(L('Нусха кунед:','Скопируйте:'),m.t)}}
- else if(m&&k==='del'){if(needNet())return;sheetClose();const last=CV.M[CV.M.length-1]===m&&c&&c.by===ME;await db.collection('chats').doc(CV.id).collection('msgs').doc(m.id).delete();if(last)await up({t:''}).catch(()=>{})}
+ else if(m&&k==='del'){if(needNet())return;sheetClose();const last=CV.M[CV.M.length-1]===m&&c&&c.by===ME;await cRef(c||{id:CV.id}).collection('msgs').doc(m.id).delete();mDel(m.f);if(last)await up({t:''}).catch(()=>{})}
  else if(!c)return;
- else if(k==='mute'){await up({['m'+ci(c)]:!cG(c,'m')});sheetClose()}
- else if(k==='clear'){if(needNet()||!confirm(L('Ҳамаи паёмҳо аз рӯйхати шумо пинҳон мешаванд. Дар тарафи дигар мемонанд. Идома медиҳед?','Все сообщения скроются у вас, но останутся у собеседника. Продолжить?')))return;await up({['c'+ci(c)]:FV.serverTimestamp(),['u'+ci(c)]:0});chatClose();sheetClose()}
+ else if(k==='mute'){await up(...cSet(c,'m',!cG(c,'m')));sheetClose()}
+ else if(k==='clear'){if(needNet()||!confirm(L('Ҳамаи паёмҳо аз рӯйхати шумо пинҳон мешаванд. Барои дигарон мемонанд. Идома медиҳед?','Все сообщения скроются у вас, но останутся у других. Продолжить?')))return;await up(...cSet(c,'c',FV.serverTimestamp()),...(c.g?[FP('s'),c.cnt]:['u'+ci(c),0]));chatClose();sheetClose()}
  else if(k==='block'){const on=!cG(c,'b');if(on&&!confirm(L('Ин шахс дигар ба шумо навишта наметавонад. Блок мекунед?','Этот человек больше не сможет вам писать. Заблокировать?')))return;await up({['b'+ci(c)]:on});sheetClose();toast(on?L('Блок шуд','Заблокирован'):L('Аз блок баромад','Разблокирован'))}}
 /* нест кардани ҳисоб: паёмҳои худам барои ҳарду нест мешаванд, номам ҳам */
-async function chatWipe(){for(const c of CH){try{const r=db.collection('chats').doc(c.id),q0=await r.collection('msgs').where('by','==',ME).get();
- for(let i=0;i<q0.docs.length;i+=400){const b=db.batch();q0.docs.slice(i,i+400).forEach(x=>b.delete(x.ref));await b.commit()}
- if(c.by===ME)await r.update({t:''});await r.update({['n'+ci(c)]:''})}catch(e){}}}
+async function chatWipe(){for(const c of CH){try{const r=cRef(c),q0=await r.collection('msgs').where('by','==',ME).get();
+ q0.docs.forEach(x=>mDel(x.data().f));for(let i=0;i<q0.docs.length;i+=400){const b=db.batch();q0.docs.slice(i,i+400).forEach(x=>b.delete(x.ref));await b.commit()}
+ if(c.by===ME)await r.update({t:''});if(c.g)await gLeave(c);else await r.update({['n'+ci(c)]:''})}catch(e){}}}
+document.addEventListener('contextmenu',e=>{const m=e.target.closest('#cvm [data-mi]');if(m&&CV&&!e.target.closest('a')){e.preventDefault();cvMsgSheet(m.dataset.mi)}});
+document.addEventListener('change',e=>{const m=/^cf([123])$/.exec(e.target.id||'');if(m&&e.target.files.length){const l=[...e.target.files];e.target.value='';upFiles(l,m[1]==='3').catch(x=>{mErr(x);logErr('files: '+x.message,x.stack)})}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');
  if(b){chatAct(b).catch(x=>{toast(L('Хато: ','Ошибка: ')+x.message);if(x.code!=='permission-denied')logErr('chat '+b.dataset.ch+': '+x.message,x.stack)});return}
  const m=e.target.closest('[data-mi]');if(m&&CV&&!e.target.closest('a')&&!String(getSelection()))cvMsgSheet(m.dataset.mi)});

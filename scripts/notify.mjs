@@ -61,6 +61,11 @@ for (const s of (await db.collection('chats').where('at', '>', new Date(last)).g
   if (i < 0 || d.nf === 'm' + d.at.toMillis() || d['m' + o] || d['b' + o] || !d['u' + o]) continue;
   add(d.emails[o], '💬 ' + (d['n' + i] || d.by), String(d.t || '').slice(0, 160), 'chat', s.id);
 }
+for (const s of (await db.collection('groups').where('at', '>', new Date(last)).get()).docs) {
+  const d = s.data();
+  if (!d.cnt || d.nf === 'm' + d.at.toMillis()) continue;
+  for (const e of d.emails) if (e !== d.by && !d.m?.[e] && d.cnt > (d.s?.[e] || 0)) add(e, '👥 ' + d.title, `${d.n?.[d.by] || d.by}: ${String(d.t || '').slice(0, 160)}`, 'chat', s.id);
+}
 // 3) Дархостҳои обуна → админ; тасдиқшуда → корбар
 for (const s of (await db.collection('payreq').where('at', '>', last).get()).docs) {
   const r = s.data();

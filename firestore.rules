@@ -107,6 +107,19 @@ service cloud.firestore {
       allow delete: if signed() && resource.data.by == me();
     }
 
+    // Паём (чат ва гурӯҳ): матн ва/ё файл. Худи файл дар Worker (KV) аст, ин ҷо танҳо калид ва тавсифаш
+    function okFile(f) {
+      return f is map && f.keys().hasOnly(['k', 'y', 'm', 's', 'n', 'w', 'h', 'd']) && f.k is string && f.k.matches('^[a-f0-9]{32}$')
+          && f.y in ['img', 'vid', 'aud', 'file'] && f.m is string && f.m.size() <= 100 && f.s is int
+          && f.get('n', '') is string && f.get('n', '').size() <= 120
+          && f.get('w', 0) is number && f.get('h', 0) is number && f.get('d', 0) is number;
+    }
+    function okMsg(d) {
+      return d.keys().hasOnly(['by', 't', 'at', 'rt', 'rb', 'f']) && d.by == me() && d.at == request.time
+          && d.t is string && d.t.size() <= 1000 && ('f' in d ? okFile(d.f) : d.t.size() > 0)
+          && d.get('rt', '') is string && d.get('rt', '').size() <= 160;
+    }
+
     // Чат: як ҳуҷҷат барои ҳар ҷуфт, id = "emailA|emailB" (A < B). Танҳо ҳамон ду нафар мебинанд, админ НЕ.
     // Майдонҳои рақамдор ба тараф тааллуқ доранд (0 = emails[0], 1 = emails[1]):
     // n — ном, r — вақти хондан, u — нохондаҳо, m — беовоз, b — ман тарафи дигарро бастам, c — тоза кардани таърих барои худ
@@ -148,12 +161,56 @@ service cloud.firestore {
         function chat() { return get(/databases/$(db)/documents/chats/$(cid)).data; }
         function chatAfter() { return getAfter(/databases/$(db)/documents/chats/$(cid)).data; }
         allow read: if signed() && me() in chat().emails;
-        allow create: if signed() && request.resource.data.keys().hasOnly(['by', 't', 'at', 'rt', 'rb'])
-                      && request.resource.data.by == me() && request.resource.data.at == request.time
-                      && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 1000
-                      && request.resource.data.get('rt', '') is string && request.resource.data.get('rt', '').size() <= 160
+        allow create: if signed() && okMsg(request.resource.data)
                       && me() in chatAfter().emails && request.resource.data.get('rb', me()) in chatAfter().emails
                       && chatAfter().by == me() && chatAfter().at == request.time;
+        allow delete: if signed() && resource.data.by == me();
+      }
+    }
+
+    // Гурӯҳ (то 30 нафар). Харитаҳои n (ном), r (вақти хондан), s (шумораи хондашуда), m (беовоз), c (тоза барои худ)
+    // бо калиди email; ҳар кас танҳо калиди худашро иваз мекунад. Нохонда = cnt - s[ман]
+    match /groups/{gid} {
+      function gd() { return request.resource.data; }
+      function gch() { return gd().diff(resource.data).affectedKeys(); }
+      function gshape() {
+        return gd().keys().hasOnly(['title', 'owner', 'emails', 'n', 'r', 's', 'm', 'c', 'at', 'by', 't', 'cnt', 'nf'])
+            && gd().title is string && gd().title.size() > 0 && gd().title.size() <= 60
+            && gd().emails is list && gd().emails.size() <= 30 && gd().emails.toSet().size() == gd().emails.size()
+            && gd().n is map && gd().n.size() <= 100 && gd().r is map && gd().s is map && gd().m is map && gd().c is map
+            && gd().cnt is int && gd().t is string && gd().t.size() <= 160 && gd().at is timestamp
+            && gd().n.get(me(), '') is string && gd().n.get(me(), '').size() <= 60 && gd().s.get(me(), 0) is int && gd().m.get(me(), false) is bool
+            && gd().r.get(me(), request.time) is timestamp && gd().c.get(me(), request.time) is timestamp;
+      }
+      function mineIn(f) { return gd()[f].diff(resource.data[f]).affectedKeys().hasOnly([me()]); }
+      function ownMaps() { return mineIn('n') && mineIn('r') && mineIn('s') && mineIn('m') && mineIn('c'); }
+      function gsent() { return gd().by == me() && gd().at == request.time && gd().cnt == resource.data.cnt + 1; }
+      // Соҳиб: ном ва аъзоён; номи танҳо онҳое, ки ҳозир илова ё хориҷ мешаванд
+      function manage() {
+        let was = resource.data.emails.toSet(); let now = gd().emails.toSet();
+        return resource.data.owner == me() && gch().hasOnly(['title', 'emails', 'n']) && me() in gd().emails
+            && gd().n.diff(resource.data.n).affectedKeys().hasOnly(was.difference(now).union(now.difference(was)));
+      }
+      function leave() {
+        return gch().hasOnly(['emails', 'owner']) && gd().emails == resource.data.emails.removeAll([me()])
+            && (gd().owner == resource.data.owner || (resource.data.owner == me() && gd().owner in gd().emails));
+      }
+      allow read: if signed() && me() in resource.data.emails;
+      allow create: if signed() && gshape() && gd().owner == me() && gd().by == me() && gd().at == request.time && gd().cnt == 0
+                    && me() in gd().emails && gd().emails.size() >= 2 && !('nf' in gd())
+                    && gd().r.size() == 0 && gd().s.size() == 0 && gd().m.size() == 0 && gd().c.size() == 0;
+      allow update: if signed() && me() in resource.data.emails && gshape()
+                    && ((gch().hasOnly(['n', 'r', 's', 'm', 'c']) && ownMaps())
+                        || (gch().hasOnly(['n', 'r', 's', 'at', 'by', 't', 'cnt']) && ownMaps() && gsent())
+                        || manage() || leave()
+                        || (gch().hasOnly(['t']) && resource.data.by == me()));
+      match /msgs/{mid} {
+        function grp() { return get(/databases/$(db)/documents/groups/$(gid)).data; }
+        function grpAfter() { return getAfter(/databases/$(db)/documents/groups/$(gid)).data; }
+        allow read: if signed() && me() in grp().emails;
+        allow create: if signed() && okMsg(request.resource.data) && me() in grpAfter().emails
+                      && request.resource.data.get('rb', '') is string && request.resource.data.get('rb', '').size() <= 120
+                      && grpAfter().by == me() && grpAfter().at == request.time;
         allow delete: if signed() && resource.data.by == me();
       }
     }

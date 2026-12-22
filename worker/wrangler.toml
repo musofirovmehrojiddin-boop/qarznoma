@@ -2,3 +2,8 @@ name = "qarznoma-push"
 main = "src/index.js"
 compatibility_date = "2025-11-01"
 workers_dev = true
+
+# Файлҳои чат (акс, овоз, видео, файл)
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "d575d27ea8d245d9a269413de16f72b8"

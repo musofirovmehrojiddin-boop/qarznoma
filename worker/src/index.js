@@ -9,7 +9,7 @@ const ADMIN = 'musofirovmehrojiddin@gmail.com';
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 const FRESH = 5 * 60e3; // танҳо амалҳои 5 дақиқаи охир
 
-const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Max-Age': '86400' };
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Max-Age': '86400' };
 const res = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'Content-Type': 'application/json', ...CORS } });
 
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -77,19 +77,20 @@ async function tokensOf(t, email) {
 }
 
 // ---- FCM ----
+const send = (t, tk, title, body, k, c) => fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
+  method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+  body: JSON.stringify({ message: {
+    token: tk, notification: { title, body }, data: { k: k || '', c: c || '' },
+    android: { priority: 'HIGH', ttl: '259200s', notification: { color: '#2F8CFF', channel_id: 'qarz', sound: 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX', ...(c ? { tag: 'chat:' + c } : {}) } },
+    webpush: { headers: { Urgency: 'high' }, notification: { icon: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/icon-192.png' }, fcm_options: { link: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/' } },
+  } }),
+});
 async function push(t, env, email, title, body, k, c) {
   const u = await tokensOf(t, email);
   if (!u || !u.tok.length) return 0;
   let n = 0; const dead = [];
   await Promise.all(u.tok.map(async tk => {
-    const r = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
-      method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: {
-        token: tk, notification: { title, body }, data: { k: k || '', c: c || '' },
-        android: { priority: 'HIGH', ttl: '259200s', notification: { color: '#2F8CFF', channel_id: 'qarz', sound: 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX', ...(c ? { tag: 'chat:' + c } : {}) } },
-        webpush: { headers: { Urgency: 'high' }, notification: { icon: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/icon-192.png' }, fcm_options: { link: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/' } },
-      } }),
-    });
+    const r = await send(t, tk, title, body, k, c);
     if (r.ok) n++;
     else { const e = await r.text(); if (/UNREGISTERED|INVALID_ARGUMENT|NOT_FOUND/.test(e)) dead.push(tk); }
   }));
@@ -187,9 +188,79 @@ async function onChat(t, env, me, cid) {
   return { sent: await push(t, env, d.emails[o], '💬 ' + (d['n' + i] || me), String(d.t || '').slice(0, 160), 'chat', cid) };
 }
 
+// ---- гурӯҳ: огоҳӣ ба ҳамаи аъзоён, ғайр аз онҳое, ки беовоз кардаанд ----
+// Нақшаи ройгони Cloudflare то 50 дархости дохилӣ медиҳад: токенҳоро бо як пурсиш мегирем ва то 40 огоҳӣ мефиристем.
+async function onGroup(t, env, me, id) {
+  const r = await fetch(`${FS}/groups/${id}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return { skip: 'no doc' };
+  const raw = await r.json(), d = obj(raw.fields), em = d.emails || [];
+  if (!em.includes(me)) return { skip: 'not yours' };
+  if (d.by !== me || !d.cnt || Date.now() - d.at > FRESH) return { skip: 'old' };
+  const nf = 'm' + d.at, to = em.filter(e => e !== me && !(d.m || {})[e]);
+  if (!to.length) return { skip: 'quiet' };
+  if (d.nf === nf) return { skip: 'done' };
+  if (!(await claim(t, 'groups/' + id, nf, raw.updateTime))) return { skip: 'race' };
+  const q = await fetch(`${FS}:runQuery`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'users' }], where: { fieldFilter: { field: { fieldPath: 'email' }, op: 'IN', value: { arrayValue: { values: to.map(e => ({ stringValue: e })) } } } }, select: { fields: [{ fieldPath: 'tok' }] } } }),
+  });
+  const T = (await q.json()).filter(x => x.document).map(x => (obj(x.document.fields).tok || []).slice().reverse()), toks = [];
+  for (let i = 0; i < 5; i++) for (const a of T) if (a[i]) toks.push(a[i]); // аввал дастгоҳи охирини ҳар кас
+  const title = '👥 ' + d.title, body = `${(d.n || {})[me] || me}: ${String(d.t || '').slice(0, 160)}`;
+  const ok = await Promise.all(toks.slice(0, 40).map(tk => send(t, tk, title, body, 'chat', id).then(x => x.ok, () => false)));
+  return { sent: ok.filter(Boolean).length };
+}
+
+// ---- файлҳои чат (KV): калид тасодуфӣ, дастрасӣ танҳо ба иштирокчиёни ҳамон чат/гурӯҳ ----
+const MAXF = 20 * 1024 * 1024, DAY = 86400;
+const PAIR = /^[^\s\/|]+@[^\s\/|]+\|[^\s\/|]+@[^\s\/|]+$/, GID = /^[A-Za-z0-9]{10,40}$/;
+async function inChat(env, me, c) {
+  if (PAIR.test(c)) return c.split('|').includes(me);
+  if (!GID.test(c)) return false;
+  const r = await fetch(`${FS}/groups/${c}`, { headers: { Authorization: 'Bearer ' + await access(env) } });
+  return r.ok && (obj((await r.json()).fields).emails || []).includes(me);
+}
+const upN = new Map(); // ҳифзи оддӣ аз сел: то 60 файл дар соат аз як корбар (дар як нусхаи Worker)
+async function onFile(req, env, me, url) {
+  if (!env.MEDIA) return res({ error: 'off' }, 503);
+  if (req.method === 'POST' && url.pathname === '/up') {
+    const c = url.searchParams.get('c') || '';
+    if (c.length > 250 || !(await inChat(env, me, c))) return res({ error: 'chat' }, 403);
+    if (+req.headers.get('Content-Length') > MAXF) return res({ error: 'big' }, 413);
+    const h = Math.floor(Date.now() / 3600e3), k0 = me + h, n = (upN.get(k0) || 0) + 1;
+    if (upN.size > 5000) upN.clear();
+    upN.set(k0, n);
+    if (n > 60) return res({ error: 'rate' }, 429);
+    const b = await req.arrayBuffer();
+    if (!b.byteLength || b.byteLength > MAXF) return res({ error: 'big' }, 413);
+    const k = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+    // хурдҳо (акс, овоз) 180 рӯз, калонҳо (видео, файл) 30 рӯз — то 1 ГБ-и ройгон пур нашавад
+    try { await env.MEDIA.put(k, b, { metadata: { c, by: me }, expirationTtl: (b.byteLength < 1024 * 1024 ? 180 : 30) * DAY }); } catch (e) { return res({ error: 'full' }, 507); }
+    return res({ k });
+  }
+  const m = url.pathname.match(/^\/f\/([a-f0-9]{32})$/);
+  if (!m) return res({ error: 'path' }, 404);
+  const { value, metadata } = await env.MEDIA.getWithMetadata(m[1], { type: 'stream' });
+  if (!value || !metadata) return res({ error: 'gone' }, 404);
+  if (req.method === 'DELETE') {
+    await value.cancel();
+    if (metadata.by !== me) return res({ error: 'not yours' }, 403);
+    await env.MEDIA.delete(m[1]);
+    return res({ ok: true });
+  }
+  if (req.method !== 'GET' || !(await inChat(env, me, metadata.c))) { await value.cancel(); return res({ error: 'chat' }, 403); }
+  return new Response(value, { headers: { ...CORS, 'Content-Type': 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': 'attachment', 'Cache-Control': 'private, max-age=31536000, immutable' } });
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    const url = new URL(req.url);
+    if (url.pathname === '/up' || url.pathname.startsWith('/f/')) {
+      let who;
+      try { who = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
+      try { return await onFile(req, env, who, url); } catch (e) { return res({ error: String(e.message || e).slice(0, 200) }, 500); }
+    }
     if (req.method !== 'POST') return res({ ok: true, name: 'qarznoma-push' });
     let me;
     try { me = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
@@ -197,7 +268,8 @@ export default {
       const b = await req.json();
       if (b.c) {
         const c = String(b.c);
-        if (c.length > 250 || !/^[^\s\/|]+@[^\s\/|]+\|[^\s\/|]+@[^\s\/|]+$/.test(c)) return res({ error: 'id' }, 400);
+        if (GID.test(c)) return res(await onGroup(await access(env), env, me, c));
+        if (c.length > 250 || !PAIR.test(c)) return res({ error: 'id' }, 400);
         return res(await onChat(await access(env), env, me, c));
       }
       const id = String(b.d || b.r || b.m || '');
