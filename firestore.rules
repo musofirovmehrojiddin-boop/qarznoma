@@ -107,6 +107,57 @@ service cloud.firestore {
       allow delete: if signed() && resource.data.by == me();
     }
 
+    // Чат: як ҳуҷҷат барои ҳар ҷуфт, id = "emailA|emailB" (A < B). Танҳо ҳамон ду нафар мебинанд, админ НЕ.
+    // Майдонҳои рақамдор ба тараф тааллуқ доранд (0 = emails[0], 1 = emails[1]):
+    // n — ном, r — вақти хондан, u — нохондаҳо, m — беовоз, b — ман тарафи дигарро бастам, c — тоза кардани таърих барои худ
+    match /chats/{cid} {
+      function side(d) { return d.emails[0] == me() ? '0' : '1'; }
+      function other(d) { return d.emails[0] == me() ? '1' : '0'; }
+      function shape(d) {
+        return d.keys().hasOnly(['emails', 'n0', 'n1', 'r0', 'r1', 'u0', 'u1', 'm0', 'm1', 'b0', 'b1', 'c0', 'c1', 'at', 'by', 't', 'nf'])
+            && d.n0 is string && d.n0.size() <= 80 && d.n1 is string && d.n1.size() <= 80
+            && d.u0 is int && d.u1 is int && d.t is string && d.t.size() <= 160 && d.at is timestamp
+            && d.get('m0', false) is bool && d.get('m1', false) is bool && d.get('b0', false) is bool && d.get('b1', false) is bool
+            && d.get('r0', request.time) is timestamp && d.get('r1', request.time) is timestamp
+            && d.get('c0', request.time) is timestamp && d.get('c1', request.time) is timestamp;
+      }
+      function own(s) { return ['n' + s, 'r' + s, 'u' + s, 'm' + s, 'b' + s, 'c' + s]; }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      // Паёми нав: вақт аз сервер, нохондаи тарафи дигар +1, ва тарафи дигар маро набастааст
+      function sent() {
+        let o = other(resource.data);
+        return changed().hasOnly(own(side(resource.data)).concat(['at', 'by', 't', 'u' + o]))
+            && request.resource.data.by == me() && request.resource.data.at == request.time
+            && request.resource.data['u' + o] == resource.data['u' + o] + 1
+            && resource.data.get('b' + o, false) == false;
+      }
+      allow read: if signed() && me() in resource.data.emails;
+      allow create: if signed() && request.resource.data.emails.size() == 2 && me() in request.resource.data.emails
+                    && request.resource.data.emails[0] < request.resource.data.emails[1]
+                    && cid == request.resource.data.emails[0] + '|' + request.resource.data.emails[1]
+                    && request.resource.data.keys().hasOnly(['emails', 'n0', 'n1', 'u0', 'u1', 'at', 'by', 't', 'r' + side(request.resource.data)])
+                    && shape(request.resource.data)
+                    && request.resource.data.by == me() && request.resource.data.at == request.time
+                    && request.resource.data['u' + side(request.resource.data)] == 0 && request.resource.data['u' + other(request.resource.data)] == 1;
+      allow update: if signed() && me() in resource.data.emails && shape(request.resource.data)
+                    && (changed().hasOnly(own(side(resource.data))) || sent()
+                        || (changed().hasOnly(['t']) && resource.data.by == me()));
+
+      // Паёмҳо иваз намешаванд; ҳар кас танҳо паёми худашро нест мекунад
+      match /msgs/{mid} {
+        function chat() { return get(/databases/$(db)/documents/chats/$(cid)).data; }
+        function chatAfter() { return getAfter(/databases/$(db)/documents/chats/$(cid)).data; }
+        allow read: if signed() && me() in chat().emails;
+        allow create: if signed() && request.resource.data.keys().hasOnly(['by', 't', 'at', 'rt', 'rb'])
+                      && request.resource.data.by == me() && request.resource.data.at == request.time
+                      && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 1000
+                      && request.resource.data.get('rt', '') is string && request.resource.data.get('rt', '').size() <= 160
+                      && me() in chatAfter().emails && request.resource.data.get('rb', me()) in chatAfter().emails
+                      && chatAfter().by == me() && chatAfter().at == request.time;
+        allow delete: if signed() && resource.data.by == me();
+      }
+    }
+
     // Дархости обуна: корбар чек мефиристад, админ тасдиқ мекунад
     match /payreq/{id} {
       allow read: if admin() || (signed() && resource.data.uid == request.auth.uid);

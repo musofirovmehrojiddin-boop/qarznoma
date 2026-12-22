@@ -26,8 +26,8 @@ const state = (await stateRef.get()).data() || {};
 const now = Date.now();
 // Бори аввал танҳо 15 дақиқаи охирро мебинем, то огоҳиҳои кӯҳна наоянд
 const last = state.last || now - 15 * 60e3;
-const out = []; // {email, title, body}
-const add = (email, title, body) => { if (email) out.push({ email: email.toLowerCase(), title, body }); };
+const out = []; // {email, title, body, k, c}
+const add = (email, title, body, k = '', c = '') => { if (email) out.push({ email: email.toLowerCase(), title, body, k, c }); };
 
 // 1) Қарзҳои нав → қарзгиранда тасдиқ кунад
 for (const s of (await db.collection('debts').where('createdAt', '>', last).get()).docs) {
@@ -54,6 +54,12 @@ for (const s of (await db.collection('debts').where('u', '>', last).get()).docs)
     settled: ['Қарз баста шуд ✅', `${who} қарзи ${fmt(d.amount)} ${un(d)}-ро пурра баста кард. Боқӣ: 0 ${un(d)}`],
   }[d.ev];
   if (T && to) add(to, T[0], T[1]);
+}
+// 2а) Паёмҳои чат, ки Worker нафиристод
+for (const s of (await db.collection('chats').where('at', '>', new Date(last)).get()).docs) {
+  const d = s.data(), i = d.emails.indexOf(d.by), o = 1 - i;
+  if (i < 0 || d.nf === 'm' + d.at.toMillis() || d['m' + o] || d['b' + o] || !d['u' + o]) continue;
+  add(d.emails[o], '💬 ' + (d['n' + i] || d.by), String(d.t || '').slice(0, 160), 'chat', s.id);
 }
 // 3) Дархостҳои обуна → админ; тасдиқшуда → корбар
 for (const s of (await db.collection('payreq').where('at', '>', last).get()).docs) {
@@ -144,6 +150,7 @@ for (const [email, msgs] of Object.entries(byEmail)) {
     const r = await fcm.sendEachForMulticast({
       tokens: tok,
       notification: { title: m.title, body: m.body },
+      data: { k: m.k, c: m.c },
       android: AND,
       webpush: { notification: { icon: SITE + 'icon-192.png', badge: SITE + 'icon-192.png' }, fcmOptions: { link: SITE } },
     });

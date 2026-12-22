@@ -77,7 +77,7 @@ async function tokensOf(t, email) {
 }
 
 // ---- FCM ----
-async function push(t, env, email, title, body, k) {
+async function push(t, env, email, title, body, k, c) {
   const u = await tokensOf(t, email);
   if (!u || !u.tok.length) return 0;
   let n = 0; const dead = [];
@@ -85,8 +85,8 @@ async function push(t, env, email, title, body, k) {
     const r = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
       method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: {
-        token: tk, notification: { title, body }, data: { k: k || '' },
-        android: { priority: 'HIGH', ttl: '259200s', notification: { color: '#2F8CFF', channel_id: 'qarz', sound: 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX' } },
+        token: tk, notification: { title, body }, data: { k: k || '', c: c || '' },
+        android: { priority: 'HIGH', ttl: '259200s', notification: { color: '#2F8CFF', channel_id: 'qarz', sound: 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX', ...(c ? { tag: 'chat:' + c } : {}) } },
         webpush: { headers: { Urgency: 'high' }, notification: { icon: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/icon-192.png' }, fcm_options: { link: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/' } },
       } }),
     });
@@ -173,6 +173,20 @@ async function onRemind(t, env, me, id) {
   return { sent: await push(t, env, d.borrowerEmail, 'Ёдоварӣ дар бораи қарз 🔔', `${d.lenderName || me}: шумо ${fmt(rest(d))} ${un(d)} қарздоред.${due}`, 'remind') };
 }
 
+// ---- чат: огоҳии паёми нав ба тарафи дигар (агар беовоз накарда ё набаста бошад) ----
+async function onChat(t, env, me, cid) {
+  const r = await fetch(`${FS}/chats/${encodeURIComponent(cid)}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return { skip: 'no doc' };
+  const raw = await r.json(), d = obj(raw.fields), i = (d.emails || []).indexOf(me);
+  if (i < 0) return { skip: 'not yours' };
+  if (d.by !== me || Date.now() - d.at > FRESH) return { skip: 'old' };
+  const o = 1 - i, nf = 'm' + d.at;
+  if (d['m' + o] || d['b' + o] || !d['u' + o]) return { skip: 'quiet' };
+  if (d.nf === nf) return { skip: 'done' };
+  if (!(await claim(t, 'chats/' + cid, nf, raw.updateTime))) return { skip: 'race' };
+  return { sent: await push(t, env, d.emails[o], '💬 ' + (d['n' + i] || me), String(d.t || '').slice(0, 160), 'chat', cid) };
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -180,7 +194,13 @@ export default {
     let me;
     try { me = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
     try {
-      const b = await req.json(), id = String(b.d || b.r || b.m || '');
+      const b = await req.json();
+      if (b.c) {
+        const c = String(b.c);
+        if (c.length > 250 || !/^[^\s\/|]+@[^\s\/|]+\|[^\s\/|]+@[^\s\/|]+$/.test(c)) return res({ error: 'id' }, 400);
+        return res(await onChat(await access(env), env, me, c));
+      }
+      const id = String(b.d || b.r || b.m || '');
       if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return res({ error: 'id' }, 400);
       const t = await access(env);
       return res(b.m ? await onRemind(t, env, me, id) : b.d ? await onDebt(t, env, me, id) : await onReq(t, env, me, id));
