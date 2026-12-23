@@ -120,6 +120,18 @@ service cloud.firestore {
           && d.get('rt', '') is string && d.get('rt', '').size() <= 160;
     }
 
+    // Ҳолати зинда: як майдони bool ва вақти сервер
+    function okLive(k) { return request.resource.data.keys().hasOnly([k, 'at']) && request.resource.data[k] is bool && request.resource.data.at == request.time; }
+
+    // Онлайн / охирин бор. Танҳо ҳамсӯҳбат мебинад: соҳиб чатро бо ӯ кушодааст (r) ва ӯро набастааст (b)
+    match /pres/{e} {
+      function pairChat() { return get(/databases/$(db)/documents/chats/$(me() < e ? me() + '|' + e : e + '|' + me())).data; }
+      function shows(d, s) { return ('r' + s) in d && d.get('b' + s, false) == false; }
+      allow get: if signed() && (me() == e || shows(pairChat(), e < me() ? '0' : '1'));
+      allow create, update: if signed() && me() == e && okLive('on');
+      allow delete: if signed() && me() == e;
+    }
+
     // Чат: як ҳуҷҷат барои ҳар ҷуфт, id = "emailA|emailB" (A < B). Танҳо ҳамон ду нафар мебинанд, админ НЕ.
     // Майдонҳои рақамдор ба тараф тааллуқ доранд (0 = emails[0], 1 = emails[1]):
     // n — ном, r — вақти хондан, u — нохондаҳо, m — беовоз, b — ман тарафи дигарро бастам, c — тоза кардани таърих барои худ
@@ -155,6 +167,14 @@ service cloud.firestore {
       allow update: if signed() && me() in resource.data.emails && shape(request.resource.data)
                     && (changed().hasOnly(own(side(resource.data))) || sent()
                         || (changed().hasOnly(['t']) && resource.data.by == me()));
+
+      // «Менависад…»: ҳар кас танҳо ҳолати худашро менависад, иштирокчиён мебинанд
+      match /live/{e} {
+        function members() { return get(/databases/$(db)/documents/chats/$(cid)).data.emails; }
+        allow read: if signed() && me() in members();
+        allow create, update: if signed() && me() == e && me() in members() && okLive('ty');
+        allow delete: if signed() && me() == e;
+      }
 
       // Паёмҳо иваз намешаванд; ҳар кас танҳо паёми худашро нест мекунад
       match /msgs/{mid} {
@@ -204,6 +224,13 @@ service cloud.firestore {
                         || (gch().hasOnly(['n', 'r', 's', 'at', 'by', 't', 'cnt']) && ownMaps() && gsent())
                         || manage() || leave()
                         || (gch().hasOnly(['t']) && resource.data.by == me()));
+      // «Менависад…»: ҳар кас танҳо ҳолати худашро менависад, иштирокчиён мебинанд
+      match /live/{e} {
+        function members() { return get(/databases/$(db)/documents/groups/$(gid)).data.emails; }
+        allow read: if signed() && me() in members();
+        allow create, update: if signed() && me() == e && me() in members() && okLive('ty');
+        allow delete: if signed() && me() == e;
+      }
       match /msgs/{mid} {
         function grp() { return get(/databases/$(db)/documents/groups/$(gid)).data; }
         function grpAfter() { return getAfter(/databases/$(db)/documents/groups/$(gid)).data; }
