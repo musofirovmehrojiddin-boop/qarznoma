@@ -66,7 +66,6 @@ button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer;b
 .u{display:flex;align-items:center;gap:10px;min-width:0}.u>div{min-width:0}
 .u b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.u small{display:block;color:var(--mu);overflow:hidden;text-overflow:ellipsis}
 .u img,.u i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--bl);display:grid;place-items:center;font-style:normal;font-weight:800;object-fit:cover}
-.on::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--g);margin-right:6px}
 .bd{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);color:var(--mu);margin-bottom:4px}
 .bd.p{background:rgba(255,200,87,.2);color:var(--y)}.bd.b{background:rgba(255,122,102,.2);color:var(--r)}
 .mt small{display:block;color:var(--mu);font-size:12.5px}
@@ -173,6 +172,24 @@ main.go>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}main.go>:nth-child(2
 .toast,[data-theme=light] .toast{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:none;max-width:496px;margin:0 auto;border-radius:12px;background:var(--toast);color:#fff;font-weight:500;padding:14px 16px}.modal-content,[data-theme=light] .modal-content{border:0;background:var(--sheet)}
 main.go>*{animation:fadein .16s ease-out both!important;animation-delay:0s!important}@keyframes fadein{from{opacity:0}}
 @media(max-width:760px){header,[data-theme=light] header{background:var(--hd);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--ln)}.modal-content{border-radius:18px 18px 0 0}.modal-content .btn{border-radius:12px}}
+/* ==== 5.1: админ-панел мисли барномаи телефон: рӯйхатҳо, саҳифаҳои танзимот, равзанаҳои поёнӣ ==== */
+button,header,.bottom-nav{user-select:none;-webkit-user-select:none}@media(pointer:coarse){::-webkit-scrollbar{display:none}}
+body.tl,[data-theme=light] body.tl{background:var(--hd)}body:has(.modal-overlay.show){overflow:hidden}
+header{min-height:56px}header h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .t{min-width:0}body:not([data-t=ov]) header :is(.lg,.me,small,#thb){display:none}body[data-t] #so{display:none}#thb{background:none!important;min-width:44px;min-height:44px;font-size:20px}
+@media(max-width:760px){header{padding-top:env(safe-area-inset-top,0px);padding-bottom:0}}
+.k div:last-child:nth-child(odd){grid-column:1/-1}.grp{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:12px}.grt{font-size:14px;font-weight:600;color:var(--ca);margin:18px 4px 8px}
+.mn{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:10px 14px;background:none;text-align:left;font-size:16px;font-weight:500;position:relative}button.mn:active,.ur:active{background:var(--csel)}.mn+.mn::before{content:"";position:absolute;top:0;left:60px;right:0;height:1px;background:var(--ln)}
+.mn .ri{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;font:18px/1 QI,QE,"Noto Sans",sans-serif}.mn .val{margin-left:auto;color:var(--mu);font-size:15px;font-weight:400;max-width:48%;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mn em{font-style:normal;color:var(--mu);font-size:20px;margin-left:auto}.mn .val+em{margin-left:-6px}.mn.dg{color:var(--r)}.mn.pl{min-height:46px;font-size:15px}.mn.pl+.mn.pl::before{left:14px}
+#cfs section{display:none}#cfs section.on{display:block}.insec #cfl{display:none}#cfs section>h3{display:none}#cfs section>.btn{width:100%;margin:12px 0 0;min-height:50px;font-size:16px;border-radius:12px}.f label.btn{display:grid;place-items:center;color:var(--ca);font-size:15px;margin:0;cursor:pointer}.vh{position:absolute!important;width:1px!important;height:1px!important;opacity:0;padding:0!important;overflow:hidden}.vh:focus-visible+label{outline:3px solid var(--y)}.f input,.f textarea{font-size:16px}.fl{justify-content:center}.fl button{min-width:52px;min-height:48px;font-size:20px}#fls{flex:1 0 100%;font-size:16px;border-radius:12px;margin:8px 0 0}
+.chips{margin:0 -16px;padding:0 12px}#ul{margin:0 -16px}.ur,[data-theme=light] .ur{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border-radius:0;margin:0;padding:9px 16px;position:relative;min-height:68px}.ur::after{content:"";position:absolute;left:78px;right:0;bottom:0;height:1px;background:var(--ln)}
+.avx{position:relative;flex:none;width:50px;height:50px}.avx img,.avx i{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--bl);color:#fff;font-style:normal;font-weight:700;font-size:20px}.avx.onl::after{content:"";position:absolute;right:0;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--g);border:2px solid var(--hd)}
+.ur .m{flex:1;min-width:0}.ur .m b{display:block;font-weight:600;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ur .m small{display:block;color:var(--mu);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}.ur .bd{flex:none;margin:0}
+.modal-overlay{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.55)}.modal-content{max-height:88vh;overflow:auto;overscroll-behavior:contain}.modal-content label{display:block;font-size:14px;font-weight:600;color:var(--mu);margin:14px 0 6px}.modal-content .s{font-size:16px;border:1px solid var(--inp2);margin:0;min-height:50px}.modal-content .btn-group .btn{min-height:50px;margin:0;font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--inp);border-radius:12px;padding:3px}.seg button{background:none;border-radius:10px;font-weight:600;min-height:50px;padding:6px 2px;line-height:1.25}.seg small{display:block;font-weight:400;color:var(--mu);font-size:13px}.seg [aria-pressed=true]{background:var(--bl);color:#fff}.seg [aria-pressed=true] small{color:inherit}
+.uh{display:grid;justify-items:center;text-align:center;gap:3px;margin-bottom:16px}.uh .avx{width:84px;height:84px;margin-bottom:8px}.uh .avx i{font-size:34px}.uh .avx.onl::after{width:16px;height:16px;right:3px;bottom:3px}.uh b{font-size:20px;font-weight:600;overflow-wrap:anywhere}.uh small{color:var(--mu);font-size:14.5px;overflow-wrap:anywhere}.uh .bd{margin:6px 0 0}#uSheet .grp{background:var(--inp)}#uSheet .seg{margin-bottom:12px}#uSheet .seg button{color:var(--ca)}
+.pr{min-height:52px}.pr>span{min-width:0;overflow-wrap:anywhere}.pr button{min-width:44px;min-height:44px}.rq .rb .btn{flex:1;margin:0;min-height:44px}
+.lgn{display:grid;justify-items:center;text-align:center;gap:8px;padding:18vh 8px 0}.lgn img{width:104px;height:104px;border-radius:26px;margin-bottom:14px}.lgn h2{font-size:24px;font-weight:700}.lgn .wb{width:100%;max-width:400px;margin-top:28px;min-height:52px;border-radius:12px;border:1px solid var(--ln)}
+#dlg{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.55)}#dlg .bx{width:100%;max-width:330px;max-height:80vh;overflow:auto;background:var(--sheet);border-radius:16px;padding:20px 22px 10px;animation:fadein .16s;outline:0}#dlg h3{font-size:18.5px;font-weight:600;margin-bottom:8px}#dlg p{font-size:16px;line-height:1.45;overflow-wrap:anywhere}#dlg input{width:100%;font-size:18px;margin-top:12px;padding:11px 14px;border:1px solid var(--inp2);border-radius:12px;background:var(--inp)}#dlg .r{display:flex;justify-content:flex-end;gap:4px;margin-top:14px}#dlg .r button{background:none;color:var(--ca);font-weight:600;font-size:15.5px;min-height:46px;padding:0 14px;border-radius:10px}#dlg .r .dg{color:var(--r)}.toast{z-index:500!important}
 </style>
 <script>(function(){try{var m=localStorage.getItem('th')||'dark',q=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)'),l=m==='light'||(m==='auto'&&q&&!q.matches);document.documentElement.dataset.theme=l?'light':'dark';var A={green:['#0E7F4B','#0A5E37'],purple:['#6D3FF0','#4C25C0'],orange:['#C2410C','#8F2F08'],pink:['#DB2777','#9D174D']}[localStorage.getItem('ac')];if(A){var R=document.documentElement.style;R.setProperty('--bl',A[0]);R.setProperty('--bl2',A[1]);R.setProperty('--bla',A[0]+'38')}var t=document.querySelector('meta[name=theme-color]');if(t)t.content=l?'#FFFFFF':'#17212B'}catch(e){}})()</script>
 </head>
@@ -197,23 +214,21 @@ main.go>*{animation:fadein .16s ease-out both!important;animation-delay:0s!impor
 </nav>
 <div id="iv"><img alt="Чек"></div>
 <div class="modal-overlay" id="addModal">
-    <div class="modal-content" style="position: relative;">
-        <button class="close-modal" id="closeModal">✕</button>
-        <h3>➕ Илова кардани обуна</h3>
-        <p class="mu" style="margin-bottom: 15px;">Email-и корбарро нависед ва миқдори моҳро интихоб кунед.</p>
-        <input type="email" id="modalEmail" class="s" placeholder="Email-и корбар...">
-        <select id="modalMonths" class="s" style="appearance: none; background: rgba(255,255,255,.08);">
-            <option value="1">1 моҳ (20 сомонӣ)</option>
-            <option value="3">3 моҳ (55 сомонӣ)</option>
-            <option value="12">12 моҳ (200 сомонӣ)</option>
-        </select>
-        <div class="btn-group">
-            <button class="btn g" id="modalAddBtn">Илова кардан</button>
-            <button class="btn o" id="modalCancelBtn">Бекор</button>
-        </div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Илова кардани обуна">
+        <h3>Илова кардани обуна</h3>
+        <label for="modalEmail">Email-и корбар</label>
+        <input type="email" id="modalEmail" class="s" placeholder="name@gmail.com" autocomplete="off">
+        <label>Мӯҳлат</label>
+        <input type="hidden" id="modalMonths" value="1">
+        <div class="seg" id="moSeg"><button data-mo="1" aria-pressed="true">1 моҳ<small>20 сом.</small></button><button data-mo="3" aria-pressed="false">3 моҳ<small>55 сом.</small></button><button data-mo="12" aria-pressed="false">12 моҳ<small>200 сом.</small></button></div>
         <div id="modalStatus" class="st" style="display: none;"></div>
+        <div class="btn-group">
+            <button class="btn o" id="modalCancelBtn">Бекор кардан</button>
+            <button class="btn g" id="modalAddBtn">Илова кардан</button>
+        </div>
     </div>
 </div>
+<div class="modal-overlay" id="uSheet"><div class="modal-content" role="dialog" aria-modal="true" aria-label="Корбар" id="uBox"></div></div>
 <script>
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
 const ADMIN='musofirovmehrojiddin@gmail.com',PRICE=20,DAY=864e5,PLAN={1:20,3:55,12:200},FREE=5;
@@ -225,6 +240,29 @@ firebase.initializeApp(CFG);const auth=firebase.auth(),db=firebase.firestore();
 const PUSH='https://qarznoma-push.qarznoma.workers.dev/',ping=o=>{try{const u=auth.currentUser;if(!PUSH||!u)return;u.getIdToken().then(t=>fetch(PUSH,{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(o),keepalive:true})).catch(()=>{})}catch(e){}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),dt=n=>new Date(n).toLocaleDateString('ru-RU'),fm=n=>Math.round(n).toLocaleString('ru-RU');
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)};
+/* равзанаи тасдиқ ба ҷои confirm/prompt/alert-и браузер; o.inp — майдони навиштан */
+function ask(t,o={}){return new Promise(ok=>{const p=$('dlg');if(p)p.no();const w=document.createElement('div'),was=document.activeElement;w.id='dlg';w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label',o.h||'Тасдиқ');
+ w.innerHTML=`<div class="bx" tabindex="-1"><h3></h3><p></p>${o.inp!==undefined?'<input inputmode="decimal">':''}<div class="r">${o.one?'':'<button data-y="0">Бекор кардан</button>'}<button data-y="1" class="${o.dg?'dg':''}"></button></div></div>`;
+ w.querySelector('h3').textContent=o.h||'Тасдиқ';w.querySelector('p').textContent=t;w.querySelector('[data-y="1"]').textContent=o.y||(o.one?'Фаҳмо':'Ҳа');const f=w.querySelector('input');if(f){f.value=o.inp;f.setAttribute('aria-label',t)}
+ const end=v=>{w.remove();if(was&&was.isConnected)try{was.focus({preventScroll:true})}catch(e){}ok(v&&f?f.value:v)};w.no=()=>end(false);
+ w.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)end(b.dataset.y==='1');else if(e.target===w)end(false)});
+ w.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();end(false)}else if(e.key==='Enter'&&e.target===f){e.preventDefault();end(true)}else if(e.key==='Tab'){const B=[...w.querySelectorAll('input,button')],i=B.indexOf(document.activeElement);e.preventDefault();B[(i+(e.shiftKey?B.length-1:1)+B.length)%B.length].focus()}});
+ document.body.appendChild(w);if(f){f.focus();f.select()}else w.querySelector('.bx').focus({preventScroll:true})})}
+const DG={dg:1,y:'Нест кардан'};
+const mn=(ic,c,l,at,v,x='')=>`<button class="mn ${x}" ${at}><span class="ri" style="background:${c}" aria-hidden="true">${ic}</span>${l}${v!==undefined&&v!==''?`<span class="val">${esc(v)}</span>`:''}<em>›</em></button>`;
+const avx=x=>`<span class="avx${onl(x)?' onl':''}">${x.photo?`<img src="${esc(x.photo)}" alt="" referrerpolicy="no-referrer">`:`<i>${esc((x.name||'?').charAt(0).toUpperCase())}</i>`}</span>`;
+const bdg=x=>{const p=prem(x);return `<span class="bd${x.blocked?' b':p?' p':''}">${x.blocked?'Баста':p?'Premium':'Ройгон'}</span>`};
+const SEC={brand:'Ном ва логотип',free:'Нусхаи ройгон',ver:'Нусхаи нав',note:'Эълон барои ҳама',qr:'Тарзи пардохт',push:'Огоҳиҳо',errs:'Хатогиҳо'},TT={users:'Корбарон',pay:'Пардохтҳо',cfg:'Танзимот'};
+let sec='',secY=0,uid='',busy='';
+/* сарсатр ва саҳифаи дохилии танзимот */
+function barSync(){if(tab!=='cfg')sec='';document.body.dataset.t=tab;document.body.classList.toggle('tl',tab==='users');M.classList.toggle('insec',!!sec);document.querySelectorAll('#cfs section').forEach(x=>x.classList.toggle('on',x.dataset.sec===sec));$('bh').textContent=sec?SEC[sec]:TT[tab]||cfg.appName||'Қарзнома'}
+function openSec(k){secY=scrollY;sec=k;barSync();scrollTo(0,0)}
+function closeSec(){sec='';barSync();scrollTo(0,secY)}
+/* равзанаи корбар */
+function drawU(){if(!uid)return;const x=us.find(y=>y.id===uid);if(!x){closeU();return}const p=prem(x),pl=(a,b)=>`<div class="mn pl">${a}<span class="val">${esc(b)}</span></div>`,i=`data-id="${esc(x.id)}"`;
+ $('uBox').innerHTML=`<div class="uh">${avx(x)}<b>${esc(x.name)}</b><small>${esc(x.email)}</small>${bdg(x)}</div><div class="grp">${pl('Охирин бор',ago(x.lastSeen))}${p?pl('Premium то',dt(x.premiumUntil)):''}${pl('Қарзҳои сабтшуда',(x.given||0)+(p?'':' / '+freeN()))}${pl('Нусхаи барнома',x.ver||'—')}${x.joined?pl('Сабт шуд',dt(x.joined)):''}</div><h3 class="grt">${p?'Дароз кардани Premium':'Додани Premium'}</h3><div class="seg">${[1,3,12].map(m=>`<button ${i} data-m="${m}">+${m} моҳ<small>${PLAN[m]} сом.</small></button>`).join('')}</div><div class="grp">${p?mn('🚫','#B45309','Қатъ кардани обуна',i+' data-x="cut"'):''}${x.given?mn('🔄','#0E7490','Ҳисобкунаки ройгон аз нав',i+' data-x="rg"'):''}${mn('🔒','#475569',x.blocked?'Кушодани ҳисоб':'Бастани ҳисоб',i+` data-x="${x.blocked?'unb':'blk'}"`)}${mn('🗑','#D93636','Нест кардан аз рӯйхат',i+' data-x="del"','','dg')}</div>`}
+function openU(id){uid=id;drawU();$('uBox').scrollTop=0;$('uSheet').classList.add('show')}
+function closeU(){uid='';$('uSheet').classList.remove('show')}
 const MN=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 let nf={},brTouched=false,bl='',flTouched=false,rqs=[],errs=[],us=[],pay=[],cfg={},pc={},pq='',tab='ov',flt='all',qs='',shown='',ready=false;
 const now=()=>Date.now(),prem=x=>(x.premiumUntil||0)>now(),onl=x=>now()-(x.lastSeen||0)<18e4,sum=a=>a.reduce((s,p)=>s+(p.amount||0),0);
@@ -232,14 +270,15 @@ const ago=t=>{if(!t)return'—';const m=Math.floor((now()-t)/6e4);if(m<3)return'
 const mail=id=>(us.find(x=>x.id===id)||{}).email||'';
 const bars=a=>{const mx=Math.max(1,...a.map(x=>x[1]));return a.map(x=>`<div class="bc"><b>${x[2]!==undefined?x[2]:x[1]}</b><i style="height:${Math.max(2,x[1]/mx*100*.7)}%"></i><span>${x[0]}</span></div>`).join('')};
 const SH={
- ov:()=>`<div class="k" id="k"></div><div class="g2"><section class="cd"><h3>Даромад (6 моҳи охир)</h3><div class="bars" id="rv"></div></section><section class="cd"><h3>Корбарони нав (7 рӯз)</h3><div class="bars" id="nu"></div></section></div><div class="g2"><section class="cd"><h3>Обунаҳое, ки ба поён мерасанд (7 рӯз)</h3><div id="ex"></div></section><section class="cd"><h3>Нусхаи барнома дар дасти корбарон</h3><div id="vr"></div></section></div><p class="pv">🔒 Махфият: админ қарзҳо, маблағҳо ва номи қарздорону қарздиҳандагонро намебинад. Фақат шумораи қарзҳои сабтшуда нишон дода мешавад.</p>`,
+ ov:()=>`<div id="rqn"></div><div class="k" id="k"></div><div class="g2"><section class="cd"><h3>Даромад (6 моҳи охир)</h3><div class="bars" id="rv"></div></section><section class="cd"><h3>Корбарони нав (7 рӯз)</h3><div class="bars" id="nu"></div></section></div><div class="g2"><section class="cd"><h3>Обунаҳое, ки ба поён мерасанд (7 рӯз)</h3><div id="ex"></div></section><section class="cd"><h3>Нусхаи барнома дар дасти корбарон</h3><div id="vr"></div></section></div><p class="pv">🔒 Махфият: админ қарзҳо, маблағҳо ва номи қарздорону қарздиҳандагонро намебинад. Фақат шумораи қарзҳои сабтшуда нишон дода мешавад.</p>`,
  users:()=>`<input id="s" class="s" placeholder="Ҷустуҷӯ аз рӯи ном ё email…" value="${esc(qs)}"><div class="chips" id="ch"></div><div id="ul"></div>`,
  pay:()=>`<section class="cd" style="margin-bottom:14px"><h3 id="rqt">&#xe009; Дархостҳои обуна</h3><div id="rql"></div></section><section class="cd"><div class="hd"><h3 id="pt">Пардохтҳо</h3><button class="btn o" id="csv">⬇ CSV</button></div><div id="pl"></div></section>`,
- cfg:()=>`<div class="g2 f"><section class="cd"><h3>&#xe00c; Ном ва логотипи барнома</h3><p class="mu">Дар экрани кушодашавӣ, воридшавӣ, қулф ва «Дар бораи барнома» нишон дода мешаванд. Иконаи барнома дар экрани телефон бо APK-и нав иваз мешавад.</p><div style="display:flex;gap:14px;align-items:center;margin-top:12px"><img id="blp" alt="Логотип" style="width:72px;height:72px;border-radius:18px;object-fit:cover;background:#fff;flex:none"><div style="flex:1;min-width:0"><label for="bn" style="margin-top:0">Номи барнома</label><input id="bn" maxlength="30" placeholder="Қарзнома"></div></div><label for="lf">Логотип (акс, беҳтараш мураббаъ)</label><input id="lf" type="file" accept="image/*"><button class="btn" id="bsv" style="margin-top:12px">Захира кардан</button><button class="btn o" id="brs" style="margin-top:12px">Стандартӣ</button><div class="st" id="bst"></div></section><section class="cd"><h3>&#xe00a; Нусхаи ройгон</h3><p class="mu">Корбари ройгон ҳамагӣ чанд қарз сабт карда метавонад (якумрӣ). Қарзи баргардонидашуда ҳам ҳисоб мешавад. Баъд аз ҳад барнома обунаро пешниҳод мекунад.</p><label>Ҳадди қарзҳои ройгон</label><div class="fl"><button class="btn o" data-fl="-1" aria-label="Кам кардан">−</button><b id="flv">5</b><button class="btn o" data-fl="1" aria-label="Зиёд кардан">+</button><button class="btn" id="fls">Захира кардан</button></div><div class="st" id="flst"></div></section><section class="cd"><h3>&#xe00d; Нусхаи нави барнома</h3><p class="mu">Файлҳои нав ба GitHub бор шуданд? Рақами нусхаро инҷо нависед (масалан 1.3). Дар барномаи ҳамаи корбароне, ки нусхаашон кӯҳна аст, баннери «Нав кардан» пайдо мешавад.</p><label for="lv">Нусхаи охирин</label><input id="lv" placeholder="1.3"><button class="btn" id="sv" style="margin-top:12px">Нашр кардан</button><div class="st" id="cs"></div></section><section class="cd"><h3>📢 Эълон барои ҳама</h3><p class="mu">Матн дар саҳифаи асосии ҳар корбар нишон дода мешавад. Корбар онро бо ✕ пӯшида метавонад.</p><label for="nt">Матн</label><textarea id="nt" rows="4" maxlength="300" placeholder="Масалан: Имкониятҳои нав илова шуданд!"></textarea><button class="btn g" id="sn" style="margin-top:12px">Фиристодан</button><button class="btn o" id="cn" style="margin-top:12px">Тоза кардан</button><div class="st" id="cn2"></div></section><section class="cd"><h3>💳 Тарзи пардохт</h3><p class="mu">QR-коди пардохт (Алиф Моби / DC Wallet). Корбар QR-ро скан карда пардохт мекунад ва акси чекро дар худи барнома мефиристад — дар «Пардохтҳо» пайдо мешавад.</p><label for="qf">QR-код (акс)</label><input id="qf" type="file" accept="image/*"><div class="qrp"><img id="qp" alt=""></div><button class="btn" id="sp" style="margin-top:12px">Захира кардан</button><div class="st" id="ps"></div></section><section class="cd"><h3>🔔 Огоҳиҳои push</h3><p class="mu">Огоҳиҳоро сервер (GitHub Actions) фиристад. GitHub онро на ҳар 10 дақиқа, балки баъзан ҳар 30–60 дақиқа иҷро мекунад.</p><div id="nfi" style="margin-top:10px"></div><button class="btn" id="tp" style="margin-top:12px">🔔 Огоҳии санҷишӣ ба худам</button><div class="st" id="tps"></div></section><section class="cd"><div class="hd"><h3 id="ert">&#xe00e; Хатогиҳои барнома</h3><button class="btn o" id="erc">Тоза кардан</button></div><div id="erl"></div></section></div>`
+ cfg:()=>`<div id="cfl"></div><div class="f" id="cfs"><section class="cd" data-sec="brand"><h3>&#xe00c; Ном ва логотипи барнома</h3><p class="mu">Дар экрани кушодашавӣ, воридшавӣ, қулф ва «Дар бораи барнома» нишон дода мешаванд. Иконаи барнома дар экрани телефон бо APK-и нав иваз мешавад.</p><div style="display:flex;gap:14px;align-items:center;margin-top:12px"><img id="blp" alt="Логотип" style="width:72px;height:72px;border-radius:18px;object-fit:cover;background:#fff;flex:none"><div style="flex:1;min-width:0"><label for="bn" style="margin-top:0">Номи барнома</label><input id="bn" maxlength="30" placeholder="Қарзнома"></div></div><p class="mu" style="margin:14px 0 6px">Логотип (акс, беҳтараш мураббаъ)</p><input id="lf" class="vh" type="file" accept="image/*"><label class="btn o" for="lf">Интихоби акс</label><button class="btn" id="bsv" style="margin-top:12px">Захира кардан</button><button class="btn o" id="brs" style="margin-top:12px">Стандартӣ</button><div class="st" id="bst"></div></section><section class="cd" data-sec="free"><h3>&#xe00a; Нусхаи ройгон</h3><p class="mu">Корбари ройгон ҳамагӣ чанд қарз сабт карда метавонад (якумрӣ). Қарзи баргардонидашуда ҳам ҳисоб мешавад. Баъд аз ҳад барнома обунаро пешниҳод мекунад.</p><label>Ҳадди қарзҳои ройгон</label><div class="fl"><button class="btn o" data-fl="-1" aria-label="Кам кардан">−</button><b id="flv">5</b><button class="btn o" data-fl="1" aria-label="Зиёд кардан">+</button><button class="btn" id="fls">Захира кардан</button></div><div class="st" id="flst"></div></section><section class="cd" data-sec="ver"><h3>&#xe00d; Нусхаи нави барнома</h3><p class="mu">Файлҳои нав ба GitHub бор шуданд? Рақами нусхаро инҷо нависед (масалан 1.3). Дар барномаи ҳамаи корбароне, ки нусхаашон кӯҳна аст, баннери «Нав кардан» пайдо мешавад.</p><label for="lv">Нусхаи охирин</label><input id="lv" placeholder="1.3"><button class="btn" id="sv" style="margin-top:12px">Нашр кардан</button><div class="st" id="cs"></div></section><section class="cd" data-sec="note"><h3>📢 Эълон барои ҳама</h3><p class="mu">Матн дар саҳифаи асосии ҳар корбар нишон дода мешавад. Корбар онро бо ✕ пӯшида метавонад.</p><label for="nt">Матн</label><textarea id="nt" rows="4" maxlength="300" placeholder="Масалан: Имкониятҳои нав илова шуданд!"></textarea><button class="btn g" id="sn" style="margin-top:12px">Фиристодан</button><button class="btn o" id="cn" style="margin-top:12px">Тоза кардан</button><div class="st" id="cn2"></div></section><section class="cd" data-sec="qr"><h3>💳 Тарзи пардохт</h3><p class="mu">QR-коди пардохт (Алиф Моби / DC Wallet). Корбар QR-ро скан карда пардохт мекунад ва акси чекро дар худи барнома мефиристад — дар «Пардохтҳо» пайдо мешавад.</p><p class="mu" style="margin:14px 0 6px">QR-код (акс)</p><input id="qf" class="vh" type="file" accept="image/*"><label class="btn o" for="qf">Интихоби акс</label><div class="qrp"><img id="qp" alt=""></div><button class="btn" id="sp" style="margin-top:12px">Захира кардан</button><div class="st" id="ps"></div></section><section class="cd" data-sec="push"><h3>🔔 Огоҳиҳои push</h3><p class="mu">Огоҳиҳоро сервер (GitHub Actions) фиристад. GitHub онро на ҳар 10 дақиқа, балки баъзан ҳар 30–60 дақиқа иҷро мекунад.</p><div id="nfi" style="margin-top:10px"></div><button class="btn" id="tp" style="margin-top:12px">🔔 Огоҳии санҷишӣ ба худам</button><div class="st" id="tps"></div></section><section class="cd" data-sec="errs"><div class="hd"><h3 id="ert">&#xe00e; Хатогиҳои барнома</h3><button class="btn o" id="erc">Тоза кардан</button></div><div id="erl"></div></section></div>`
 };
 const FILL={
  ov(){const n=now(),m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
   const pr=us.filter(prem).length,o=us.filter(onl).length,a24=us.filter(x=>n-(x.lastSeen||0)<DAY).length,nw=us.filter(x=>n-(x.joined||0)<7*DAY).length,nd=us.reduce((s,x)=>s+(x.nc||0),0);
+  $('rqn').innerHTML=rqs.length?`<div class="grp">${mn('\ue009','#D93636','Дархостҳои обуна','data-go="pay"',rqs.length)}</div>`:'';
   $('k').innerHTML=[['👥','Корбарон',us.length,''],['\ue006','Ҳозир дар барнома',o,'g'],['\ue007','Фаъол дар 24 соат',a24,''],['\ue005','Обуначиён',pr,'y'],['💰','Даромади моҳ',fm(sum(pay.filter(p=>p.at>=m0.getTime())))+' с.','g'],['\ue008','Даромади умумӣ',fm(sum(pay))+' с.','g'],['\ue009','Қарзҳои сабтшуда',nd,''],['\ue00a','Ҳадди ройгон',freeN()+' қарз',''],['\ue00b','Нав дар 7 рӯз',nw,'']].map((x,i)=>`<div class="${x[3]}"><span aria-hidden="true" style="--ib:${['#1D6FE0','#15803D','#0E7490','#B45309','#15803D','#0F766E','#7C3AED','#D93636','#C2410C'][i]||'#1D6FE0'}">${x[0]}</span><small>${x[1]}</small><b>${x[2]}</b></div>`).join('');
   const rv=[];for(let i=5;i>=0;i--){const a=new Date();a.setDate(1);a.setHours(0,0,0,0);a.setMonth(a.getMonth()-i);const b=new Date(a);b.setMonth(b.getMonth()+1);const v=sum(pay.filter(p=>p.at>=a.getTime()&&p.at<b.getTime()));rv.push([MN[a.getMonth()],v,v?fm(v):'0'])}
   $('rv').innerHTML=bars(rv);
@@ -251,11 +290,11 @@ const FILL={
   $('vr').innerHTML=Object.entries(vs).sort().reverse().map(([v,c])=>`<div class="vr"><span>${esc(v)}${v===cfg.latest?' ✓':''}</span><div><i style="width:${c/t*100}%"></i></div><b>${c}</b></div>`).join('')||'<div class="empty">Маълумот нест</div>'},
  users(){const L=us.filter(x=>({all:1,on:onl(x),pr:prem(x),fr:!prem(x),bl:x.blocked})[flt]).filter(x=>!qs||((x.name||'')+(x.email||'')).toLowerCase().includes(qs)).sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0));
   $('ch').innerHTML=[['all','Ҳама',us.length],['on','Онлайн',us.filter(onl).length],['pr','Premium',us.filter(prem).length],['fr','Ройгон',us.filter(x=>!prem(x)).length],['bl','Баста',us.filter(x=>x.blocked).length]].map(x=>`<button data-f="${x[0]}" aria-pressed="${flt===x[0]}">${x[1]} · ${x[2]}</button>`).join('');
-  $('ul').innerHTML=L.map(x=>{const p=prem(x);return `<div class="ur"><div class="u">${x.photo?`<img src="${esc(x.photo)}" alt="" referrerpolicy="no-referrer">`:`<i>${esc((x.name||'?').charAt(0).toUpperCase())}</i>`}<div><b class="${onl(x)?'on':''}">${esc(x.name)}${p?' 👑':''}</b><small>${esc(x.email)}</small></div></div><div class="mt"><span class="bd${x.blocked?' b':p?' p':''}">${x.blocked?'Баста':p?'Premium · то '+dt(x.premiumUntil):'Ройгон'}</span><small>Охирин: ${ago(x.lastSeen)} · нусха ${esc(x.ver||'—')}</small><small>Қарзҳо: ${x.given||0}${p?'':' / '+freeN()+' ройгон'}${x.joined?' · аз '+dt(x.joined):''}</small>${x.given?`<button class="btn o rg" style="padding:4px 10px;font-size:12px" data-id="${x.id}" data-x="rg">↺ Ҳисобкунак аз нав</button>`:''}</div><div class="ac"><button class="btn" data-id="${x.id}" data-m="1">+1 моҳ</button><button class="btn" data-id="${x.id}" data-m="3">+3</button><button class="btn" data-id="${x.id}" data-m="12">+12</button>${p?`<button class="btn y" data-id="${x.id}" data-x="cut">Қатъ</button>`:''}<button class="btn o" data-id="${x.id}" data-x="${x.blocked?'unb':'blk'}">${x.blocked?'Кушодан':'Бастан'}</button><button class="btn x" data-id="${x.id}" data-x="del">Нест</button></div></div>`}).join('')||'<div class="empty">Корбар ёфт нашуд</div>'},
- pay(){$('rqt').textContent='\ue009 Дархостҳои обуна · '+rqs.length;$('rql').innerHTML=rqs.slice().sort((a,b)=>a.at-b.at).map(r=>`<div class="rq">${r.img?`<img src="${esc(r.img)}" alt="Чек" data-zoom="1">`:'<span class="ni">бе чек</span>'}<div><b>${esc(r.name||r.email)}</b><small>${esc(r.email)}</small><small>${r.months} моҳ · ${fm(r.amount)} сом. · ${ago(r.at)}</small><div class="rb"><button class="btn g" data-rq="ok" data-id="${r.id}">✅ Фаъол кардан</button><button class="btn x" data-rq="no" data-id="${r.id}">Рад</button></div></div></div>`).join('')||'<div class="empty">Дархости нав нест</div>';
+  $('ul').innerHTML=L.map(x=>`<button class="ur" data-u="${esc(x.id)}">${avx(x)}<span class="m"><b>${esc(x.name)}</b><small>${onl(x)?'онлайн':ago(x.lastSeen)} · ${esc(x.email)}</small></span>${bdg(x)}</button>`).join('')||'<div class="empty">Корбар ёфт нашуд</div>'},
+ pay(){$('rqt').textContent='\ue009 Дархостҳои обуна · '+rqs.length;$('rql').innerHTML=rqs.slice().sort((a,b)=>a.at-b.at).map(r=>`<div class="rq">${r.img?`<img src="${esc(r.img)}" alt="Чек" data-zoom="1">`:'<span class="ni">бе чек</span>'}<div><b>${esc(r.name||r.email)}</b><small>${esc(r.email)}</small><small>${r.months} моҳ · ${fm(r.amount)} сом. · ${ago(r.at)}</small><div class="rb"><button class="btn g" data-rq="ok" data-id="${r.id}">Фаъол кардан</button><button class="btn x" data-rq="no" data-id="${r.id}">Рад</button></div></div></div>`).join('')||'<div class="empty">Дархости нав нест</div>';
   const L=pay.slice().sort((a,b)=>b.at-a.at);$('pt').textContent='Пардохтҳо · '+L.length+' · '+fm(sum(L))+' сом.';
   $('pl').innerHTML=L.map(p=>`<div class="pr"><span>${esc(p.email||mail(p.uid))}<small>${dt(p.at)} · ${p.months} моҳ</small></span><b>${fm(p.amount)} сом.</b><button data-pd="${p.id}" aria-label="Нест кардан">🗑</button></div>`).join('')||'<div class="empty">Ҳоло пардохт нест</div>'},
- cfg(){$('ert').textContent='\ue00e Хатогиҳо · '+errs.length;$('erl').innerHTML=errs.map(x=>`<div class="er"><b>${esc(x.m)}</b><small>${ago(x.t)} · нусха ${esc(x.v||'—')} · ${esc(mail(x.uid)||x.uid)}</small><small>${esc((x.ua||'').slice(0,90))}</small></div>`).join('')||'<div class="empty">Хато нест 🎉</div>';if(!flTouched)$('flv').textContent=freeN();$('flst').textContent='Ҳозира: '+freeN()+' қарзи ройгон';if(!$('lv').value)$('lv').value=cfg.latest||'';$('cs').textContent=cfg.latest?'Ҳозира нашр шудааст: '+cfg.latest:'Ҳоло нусха нашр нашудааст';$('qp').src=pq||pc.qr||'pay-qr.jpg';$('ps').textContent=pc.qr?'Ҳозира: QR-и шумо':'Ҳозира: QR-и стандартӣ';if(!brTouched){$('bn').value=cfg.appName||'';$('blp').src=bl||cfg.logo||'logo.png'}$('bst').textContent='Ҳозира: '+(cfg.appName||'Қарзнома')+(cfg.logo?' · логотипи шумо':' · логотипи стандартӣ');const tk=us.filter(x=>(x.tok||[]).length),meU=us.find(x=>(x.email||'').toLowerCase()===ADMIN);$('nfi').innerHTML=`<div class="pr"><span>Охирин фиристодан</span><b>${nf.ran?ago(nf.ran):'ҳеҷ гоҳ'}</b></div><div class="pr"><span>Корбарон бо огоҳӣ</span><b>${tk.length} / ${us.length}</b></div><div class="pr"><span>Телефони шумо</span><b>${meU&&(meU.tok||[]).length?'✅ сабт шуд':'❌ сабт нашуд'}</b></div>`;$('tps').textContent=cfg.testPush&&cfg.testPush>(nf.testSent||0)?'⏳ Санҷиш дар навбат — дар иҷрои навбатии сервер меояд':(nf.testSent?'Санҷиши охирин фиристода шуд: '+ago(nf.testSent):'Ҳоло санҷиш нашудааст');$('cn2').textContent=cfg.notice?'Ҳозира нишон дода мешавад: '+cfg.notice:'Эълони фаъол нест'}
+ cfg(){const li=document.documentElement.dataset.theme==='light';$('cfl').innerHTML=`<div class="grp">${mn('\ue00c','#1D6FE0',SEC.brand,'data-sc="brand"',cfg.appName||'Қарзнома')}${mn('\ue00a','#15803D',SEC.free,'data-sc="free"',freeN()+' қарз')}${mn('💳','#7C3AED',SEC.qr,'data-sc="qr"',pc.qr?'QR-и шумо':'Стандартӣ')}</div><h3 class="grt">Барои корбарон</h3><div class="grp">${mn('📢','#C2410C',SEC.note,'data-sc="note"',cfg.notice?'Фаъол':'Нест')}${mn('\ue00d','#0E7490',SEC.ver,'data-sc="ver"',cfg.latest||'—')}${mn('🔔','#D93636',SEC.push,'data-sc="push"',us.filter(x=>(x.tok||[]).length).length+' / '+us.length)}</div><h3 class="grt">Система</h3><div class="grp">${mn('\ue00e','#B45309',SEC.errs,'data-sc="errs"',errs.length)}${mn(li?'\ue004':'\ue003','#475569','Намуд','data-go="th"',li?'Рӯшан':'Торик')}</div><div class="grp">${mn('🚪','#D93636','Баромадан аз ҳисоб','data-go="out"','','dg')}</div>`;$('ert').textContent='\ue00e Хатогиҳо · '+errs.length;$('erl').innerHTML=errs.map(x=>`<div class="er"><b>${esc(x.m)}</b><small>${ago(x.t)} · нусха ${esc(x.v||'—')} · ${esc(mail(x.uid)||x.uid)}</small><small>${esc((x.ua||'').slice(0,90))}</small></div>`).join('')||'<div class="empty">Хато нест 🎉</div>';if(!flTouched)$('flv').textContent=freeN();$('flst').textContent='Ҳозира: '+freeN()+' қарзи ройгон';if(!$('lv').value)$('lv').value=cfg.latest||'';$('cs').textContent=cfg.latest?'Ҳозира нашр шудааст: '+cfg.latest:'Ҳоло нусха нашр нашудааст';$('qp').src=pq||pc.qr||'pay-qr.jpg';$('ps').textContent=pc.qr?'Ҳозира: QR-и шумо':'Ҳозира: QR-и стандартӣ';if(!brTouched){$('bn').value=cfg.appName||'';$('blp').src=bl||cfg.logo||'logo.png'}$('bst').textContent='Ҳозира: '+(cfg.appName||'Қарзнома')+(cfg.logo?' · логотипи шумо':' · логотипи стандартӣ');const tk=us.filter(x=>(x.tok||[]).length),meU=us.find(x=>(x.email||'').toLowerCase()===ADMIN);$('nfi').innerHTML=`<div class="pr"><span>Охирин фиристодан</span><b>${nf.ran?ago(nf.ran):'ҳеҷ гоҳ'}</b></div><div class="pr"><span>Корбарон бо огоҳӣ</span><b>${tk.length} / ${us.length}</b></div><div class="pr"><span>Телефони шумо</span><b>${meU&&(meU.tok||[]).length?'✅ сабт шуд':'❌ сабт нашуд'}</b></div>`;$('tps').textContent=cfg.testPush&&cfg.testPush>(nf.testSent||0)?'⏳ Санҷиш дар навбат — дар иҷрои навбатии сервер меояд':(nf.testSent?'Санҷиши охирин фиристода шуд: '+ago(nf.testSent):'Ҳоло санҷиш нашудааст');$('cn2').textContent=cfg.notice?'Ҳозира нишон дода мешавад: '+cfg.notice:'Эълони фаъол нест'}
 };
 function logoImg(f){return new Promise((res,rej)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const S=384,c=document.createElement('canvas'),k=S/Math.min(i.width,i.height),w=i.width*k,h=i.height*k;c.width=c.height=S;c.getContext('2d').drawImage(i,(S-w)/2,(S-h)/2,w,h);URL.revokeObjectURL(u);let d=c.toDataURL('image/png');if(d.length>300000)d=c.toDataURL('image/webp',.9);if(d.length>300000||d.indexOf('image/webp')<0&&d.length>300000)d=c.toDataURL('image/jpeg',.88);res(d)};i.onerror=rej;i.src=u})}
 function shrink(f,mx){return new Promise((res,rej)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,mx/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.92))};i.onerror=rej;i.src=u})}
@@ -269,7 +308,7 @@ function render(){badge();
             else b.classList.remove('active');
         });
     }
-    FILL[tab]();
+    barSync();FILL[tab]();drawU();
 }
 document.getElementById('bottomNav').onclick = e => {
     const b = e.target.closest('button');
@@ -281,14 +320,12 @@ document.getElementById('bottomNav').onclick = e => {
         return;
     }
     if(b.dataset.t) {
-        tab = b.dataset.t;
+        tab = b.dataset.t;sec='';
         render();
         scrollTo(0,0);
     }
 };
-document.getElementById('closeModal').onclick = () => {
-    document.getElementById('addModal').classList.remove('show');
-};
+$('moSeg').onclick=e=>{const b=e.target.closest('[data-mo]');if(!b)return;$('modalMonths').value=b.dataset.mo;document.querySelectorAll('#moSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 document.getElementById('modalCancelBtn').onclick = () => {
     document.getElementById('addModal').classList.remove('show');
 };
@@ -318,6 +355,7 @@ document.getElementById('modalAddBtn').onclick = async () => {
         statusDiv.style.color = 'var(--r)';
         return;
     }
+    const addB=$('modalAddBtn');if(addB.disabled)return;addB.disabled=true;
     statusDiv.textContent = 'Илова карда истодааст...';
     statusDiv.style.display = 'block';
     statusDiv.style.background = 'rgba(255,200,87,.2)';
@@ -346,53 +384,61 @@ document.getElementById('modalAddBtn').onclick = async () => {
         statusDiv.style.background = 'rgba(255,122,102,.2)';
         statusDiv.style.borderColor = 'rgba(255,122,102,.4)';
         statusDiv.style.color = 'var(--r)';
-    }
+    } finally { addB.disabled=false }
 };
 M.addEventListener('input',e=>{if(e.target.id==='bn')brTouched=true});
 M.addEventListener('change',async e=>{if(e.target.id==='lf'&&e.target.files[0]){try{bl=await logoImg(e.target.files[0]);if(bl.length>350000){toast('Логотип хеле калон аст');bl='';return}brTouched=true;$('blp').src=bl}catch(er){toast('Акс хонда нашуд')}return}if(e.target.id==='qf'&&e.target.files[0]){try{pq=await shrink(e.target.files[0],800);$('qp').src=pq}catch(er){toast('Акс хонда нашуд')}}});
 M.addEventListener('input',e=>{if(e.target.id==='s'){qs=e.target.value.toLowerCase();FILL.users()}});
 $('iv').onclick=()=>$('iv').classList.remove('show');
-M.addEventListener('click',async e=>{const b=e.target.closest('button,img[data-zoom]');if(!b)return;const d=b.dataset;
+const act=async e=>{const b=e.target.closest('button,img[data-zoom]');if(!b)return;const d=b.dataset;
  try{
   if(d.f){flt=d.f;FILL.users()}
+  else if(d.u)openU(d.u)
+  else if(d.sc)openSec(d.sc)
+  else if(d.go==='pay'){tab='pay';render();scrollTo(0,0)}
+  else if(d.go==='th'){$('thb').click();FILL.cfg()}
+  else if(d.go==='out'){if(await ask('Аз ҳисоби худ мебароед?',{dg:1,y:'Баромадан'}))$('so').click()}
   else if(d.zoom){$('iv').querySelector('img').src=b.src||'';$('iv').classList.add('show')}
-  else if(d.rq){const r=rqs.find(x=>x.id===d.id);if(!r)return;const DEL=firebase.firestore.FieldValue.delete();
-   if(d.rq==='ok'){const x=us.find(y=>y.id===r.uid);if(!x){toast('Корбар ёфт нашуд');return}if(!confirm(r.email+' — '+r.months+' моҳ Premium фаъол шавад?'))return;b.disabled=true;
-    await db.collection('users').doc(x.id).update({premiumUntil:Math.max(now(),x.premiumUntil||0)+r.months*30*DAY});
+  else if(d.rq){const r=rqs.find(x=>x.id===d.id);if(!r||busy)return;const DEL=firebase.firestore.FieldValue.delete();
+   if(d.rq==='ok'){const x=us.find(y=>y.id===r.uid);if(!x){toast('Корбар ёфт нашуд');return}if(!await ask(r.email+' — '+r.months+' моҳ Premium фаъол шавад?',{y:'Фаъол кардан'})||busy||!rqs.some(y=>y.id===r.id))return;busy=r.id;const x1=us.find(y=>y.id===r.uid)||x;
+    await db.collection('users').doc(x.id).update({premiumUntil:Math.max(now(),x1.premiumUntil||0)+r.months*30*DAY});
     await db.collection('payments').add({uid:x.id,email:x.email,amount:r.amount,months:r.months,at:now()});
     await db.collection('payreq').doc(r.id).update({status:'ok',done:now(),img:DEL});ping({r:r.id});toast('Обуна фаъол шуд 👑')}
-   else{if(!confirm('Дархости '+r.email+' рад шавад?'))return;await db.collection('payreq').doc(r.id).update({status:'no',done:now(),img:DEL});ping({r:r.id});toast('Рад шуд')}}
-  else if(b.id==='erc'){if(!errs.length||!confirm('Ҳамаи хатогиҳо тоза шаванд?'))return;const bt=db.batch();errs.forEach(x=>bt.delete(db.collection('errs').doc(x.id)));await bt.commit();toast('Тоза шуд')}
+   else{if(!await ask('Дархости '+r.email+' рад шавад?',{dg:1,y:'Рад кардан'})||busy||!rqs.some(y=>y.id===r.id))return;busy=r.id;await db.collection('payreq').doc(r.id).update({status:'no',done:now(),img:DEL});ping({r:r.id});toast('Рад шуд')}}
+  else if(b.id==='erc'){if(!errs.length||!await ask('Ҳамаи хатогиҳо тоза шаванд?',{dg:1,y:'Тоза кардан'}))return;const bt=db.batch();errs.forEach(x=>bt.delete(db.collection('errs').doc(x.id)));await bt.commit();toast('Тоза шуд')}
   else if(d.fl){flTouched=true;const e=$('flv');e.textContent=Math.max(0,Math.min(100,(+e.textContent||0)+(+d.fl)))}
   else if(b.id==='fls'){const n=+$('flv').textContent;await db.collection('config').doc('app').set({freeLimit:n},{merge:true});flTouched=false;toast('Ҳадди ройгон: '+n)}
-  else if(d.m){const m=+d.m,x=us.find(y=>y.id===d.id),a=parseFloat(prompt('Маблағи пардохтшуда (сомонӣ):',PLAN[m]||PRICE*m));if(!(a>=0))return;
+  else if(d.m){const m=+d.m,v=await ask('Маблағи пардохтшуда (сомонӣ):',{h:'Premium: '+m+' моҳ',y:'Фаъол кардан',inp:PLAN[m]||PRICE*m});if(v===false)return;const a=parseFloat(String(v).replace(',','.')),x=us.find(y=>y.id===d.id);if(!(a>=0)){toast('Маблағро бо рақам нависед');return}if(!x)return;
    await db.collection('users').doc(x.id).update({premiumUntil:Math.max(now(),x.premiumUntil||0)+m*30*DAY});
    await db.collection('payments').add({uid:x.id,email:x.email,amount:a,months:m,at:now()});toast('Обуна фаъол шуд')}
-  else if(d.x==='rg'){if(confirm('Ҳисобкунаки қарзҳои ройгони ин корбар аз нав (0) шавад?')){await db.collection('users').doc(d.id).update({given:0});toast('Аз нав шуд')}}
-  else if(d.x==='cut'){if(confirm('Обунаро қатъ мекунед?')){await db.collection('users').doc(d.id).update({premiumUntil:0});toast('Қатъ шуд')}}
+  else if(d.x==='rg'){if(await ask('Ҳисобкунаки қарзҳои ройгони ин корбар аз нав (0) шавад?')){await db.collection('users').doc(d.id).update({given:0});toast('Аз нав шуд')}}
+  else if(d.x==='cut'){if(await ask('Обунаро қатъ мекунед?',{dg:1,y:'Қатъ кардан'})){await db.collection('users').doc(d.id).update({premiumUntil:0});toast('Қатъ шуд')}}
   else if(d.x==='blk'||d.x==='unb'){await db.collection('users').doc(d.id).update({blocked:d.x==='blk'});toast(d.x==='blk'?'Ҳисоб баста шуд':'Ҳисоб кушода шуд')}
-  else if(d.x==='del'){const x=us.find(y=>y.id===d.id);if(confirm('Корбар '+x.email+' аз рӯйхат нест шавад? Қарзҳои ӯ нест намешаванд; бо воридшавӣ ӯ дубора пайдо мешавад.')){await db.collection('users').doc(d.id).delete();toast('Нест шуд')}}
-  else if(d.pd){if(confirm('Ин пардохтро аз ҳисобот нест мекунед?')){await db.collection('payments').doc(d.pd).delete();toast('Нест шуд')}}
+  else if(d.x==='del'){const x=us.find(y=>y.id===d.id);if(await ask('Корбар '+x.email+' аз рӯйхат нест шавад? Қарзҳои ӯ нест намешаванд; бо воридшавӣ ӯ дубора пайдо мешавад.',DG)){await db.collection('users').doc(d.id).delete();toast('Нест шуд')}}
+  else if(d.pd){if(await ask('Ин пардохтро аз ҳисобот нест мекунед?',DG)){await db.collection('payments').doc(d.pd).delete();toast('Нест шуд')}}
   else if(b.id==='csv'){const R=[['Сана','Email','Моҳ','Маблағ']].concat(pay.slice().sort((a,c)=>c.at-a.at).map(p=>[dt(p.at),p.email||mail(p.uid),p.months,p.amount])),csv='\ufeff'+R.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='payments.csv';a.click()}
   else if(b.id==='sv'){const v=$('lv').value.trim();if(!/^\d+(\.\d+){0,2}$/.test(v)){toast('Масалан: 1.3');return}await db.collection('config').doc('app').set({latest:v},{merge:true});toast('Нусха нашр шуд')}
   else if(b.id==='sp'){if(!pq){toast('Аввал акси QR-ро интихоб кунед');return}if(pq.length>900000){toast('Акс калон аст');return}await db.collection('config').doc('pay').set({qr:pq},{merge:true});pq='';toast('Захира шуд')}
   else if(b.id==='bsv'){const n=$('bn').value.trim().slice(0,30);await db.collection('config').doc('app').set({appName:n,...(bl?{logo:bl}:{})},{merge:true});bl='';brTouched=false;toast('Ном ва логотип нав шуданд')}
-  else if(b.id==='brs'){if(!confirm('Ном ва логотипи стандартӣ баргардонида шаванд?'))return;await db.collection('config').doc('app').set({appName:'',logo:''},{merge:true});bl='';brTouched=false;toast('Стандартӣ шуд')}
+  else if(b.id==='brs'){if(!await ask('Ном ва логотипи стандартӣ баргардонида шаванд?'))return;await db.collection('config').doc('app').set({appName:'',logo:''},{merge:true});bl='';brTouched=false;toast('Стандартӣ шуд')}
   else if(b.id==='tp'){await db.collection('config').doc('app').set({testPush:now()},{merge:true});toast('Санҷиш дар навбат ✅ Барномаро пӯшед ва интизор шавед')}
   else if(b.id==='sn'){const t=$('nt').value.trim();if(!t){toast('Матн нависед');return}await db.collection('config').doc('app').set({notice:t,noticeId:now()},{merge:true});$('nt').value='';toast('Эълон фиристода шуд')}
   else if(b.id==='cn'){await db.collection('config').doc('app').set({notice:'',noticeId:now()},{merge:true});toast('Эълон тоза шуд')}
- }catch(er){toast('Хато: '+er.message)}});
+ }catch(er){toast('Хато: '+er.message)}finally{if(d.rq&&busy===d.id)busy=''}};
+M.addEventListener('click',act);$('uBox').addEventListener('click',act);$('uSheet').addEventListener('click',e=>{if(e.target===$('uSheet'))closeU()});
+document.querySelector('header .bk').addEventListener('click',e=>{if(sec){e.preventDefault();e.stopImmediatePropagation();closeSec()}},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(sec||document.querySelector('#iv.show,.modal-overlay.show')))adminBack()});
 auth.onAuthStateChanged(u=>{
  if(!u){
      $('bottomNav').hidden=true;
      $('so').hidden=true;
      $('me').innerHTML='';
-     M.innerHTML='<div class="cd c"><p>Барои идома бо Google ворид шавед</p><button class="wb" id="g">Бо Google ворид шудан</button></div>';
+     M.innerHTML='<div class="lgn"><img src="logo.png" alt=""><h2>Админ-панел</h2><p class="mu">Барои идома бо Google ворид шавед</p><button class="wb" id="g">Бо Google ворид шудан</button></div>';
      $('g').onclick=async()=>{try{const CP=(window.Capacitor&&window.Capacitor.Plugins)||{},GA=CP.GoogleAuth,SL=CP.SocialLogin;
       if(SL){await SL.initialize({google:{webClientId:'1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com',skipAuthOnlyAuthorizationAfterSignIn:true}});const r=await SL.login({provider:'google',options:{}}),x=(r&&r.result)||{};await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(x.idToken||(x.credential&&x.credential.idToken)))}
       else if(GA){const g=await GA.signIn();await auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(g.authentication.idToken))}
       else{const pv=new firebase.auth.GoogleAuthProvider();try{await auth.signInWithPopup(pv)}catch(pe){if(pe&&(pe.code==='auth/popup-blocked'||pe.code==='auth/operation-not-supported-in-this-environment'))await auth.signInWithRedirect(pv);else throw pe}}
-     }catch(e){if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))return;alert(e.message||e)}};
+     }catch(e){if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))return;ask(String(e.message||e),{one:1,h:'Воридшавӣ нашуд'})}};
      return;
  }
  $('so').hidden=false;$('so').onclick=()=>auth.signOut().then(()=>{try{if(window.INF){parent.location.reload();return}}catch(e){}location.reload()});
@@ -404,7 +450,7 @@ auth.onAuthStateChanged(u=>{
  db.collection('users').onSnapshot(q=>{us=q.docs.map(d=>({id:d.id,...d.data()}));render()},er);
  db.collection('payments').onSnapshot(q=>{pay=q.docs.map(d=>({id:d.id,...d.data()}));render()},er);
  db.collection('config').doc('pay').onSnapshot(x=>{pc=x.data()||{};render()},er);
- db.collection('config').doc('app').onSnapshot(x=>{cfg=x.data()||{};$('bh').textContent=cfg.appName||'Қарзнома';document.querySelector('header img.lg').src=cfg.logo||'logo.png';render()},er);
+ db.collection('config').doc('app').onSnapshot(x=>{cfg=x.data()||{};document.querySelector('header img.lg').src=cfg.logo||'logo.png';render()},er);
  db.collection('config').doc('notify').onSnapshot(x=>{nf=x.data()||{};render()},()=>{});
  db.collection('payreq').where('status','==','new').onSnapshot(q=>{rqs=q.docs.map(d=>({id:d.id,...d.data()}));render()},er);
  db.collection('errs').orderBy('t','desc').limit(50).onSnapshot(q=>{errs=q.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
@@ -417,7 +463,10 @@ document.addEventListener('pointerdown',e=>{const t=e.target.closest('.btn,.chip
 /* Тугмаи «Назад»: тасвир/равзанаро мепӯшад → ба «Асосӣ» бармегардад → ба барнома мебарад */
 var INF=window.top!==window;window.INF=INF;
 function back(){var v=document.getElementById('iv');if(v&&v.classList.contains('show')){v.classList.remove('show');return true}
+ var g=document.getElementById('dlg');if(g){g.no();return true}
+ if(document.getElementById('uSheet').classList.contains('show')){closeU();return true}
  var m=document.getElementById('addModal');if(m&&m.classList.contains('show')){m.classList.remove('show');return true}
+ if(sec){closeSec();return true}
  if(typeof tab!=='undefined'&&tab!=='ov'&&!document.getElementById('bottomNav').hidden){tab='ov';render();scrollTo(0,0);return true}
  if(!INF)location.href='./';return false}
 window.adminBack=back;
