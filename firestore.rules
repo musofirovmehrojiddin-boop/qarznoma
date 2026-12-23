@@ -115,9 +115,24 @@ service cloud.firestore {
           && f.get('w', 0) is number && f.get('h', 0) is number && f.get('d', 0) is number;
     }
     function okMsg(d) {
-      return d.keys().hasOnly(['by', 't', 'at', 'rt', 'rb', 'f']) && d.by == me() && d.at == request.time
+      return d.keys().hasOnly(['by', 't', 'at', 'rt', 'rb', 'f', 'fw']) && d.by == me() && d.at == request.time
           && d.t is string && d.t.size() <= 1000 && ('f' in d ? okFile(d.f) : d.t.size() > 0)
-          && d.get('rt', '') is string && d.get('rt', '').size() <= 160;
+          && d.get('rt', '') is string && d.get('rt', '').size() <= 160
+          && d.get('fw', '') is string && d.get('fw', '').size() <= 60;
+    }
+    // Реаксия: ҳар кас танҳо реаксияи худашро мегузорад ё мебардорад
+    function okRx() {
+      let n = request.resource.data.get('rx', {}); let o = resource.data.get('rx', {});
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rx']) && n is map
+          && n.diff(o).affectedKeys().hasOnly([me()]) && (!(me() in n) || n[me()] in ['👍', '❤️', '😂', '🔥', '😮', '😢', '🙏', '👎']);
+    }
+    // Таҳрир: танҳо матни паёми худ, то 48 соат, бо нишонаи «таҳрир»
+    function okEd() {
+      return resource.data.by == me() && !('f' in resource.data) && !('fw' in resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['t', 'ed'])
+          && request.resource.data.ed == true && request.resource.data.t is string
+          && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 1000
+          && request.time < resource.data.at + duration.value(48, 'h');
     }
 
     // Ҳолати зинда: як майдони bool ва вақти сервер
@@ -191,7 +206,7 @@ service cloud.firestore {
         allow delete: if signed() && me() == e;
       }
 
-      // Паёмҳо иваз намешаванд; ҳар кас танҳо паёми худашро нест мекунад
+      // Ҳар кас танҳо паёми худашро таҳрир ё нест мекунад; реаксия мегузорад
       match /msgs/{mid} {
         function chat() { return get(/databases/$(db)/documents/chats/$(cid)).data; }
         function chatAfter() { return getAfter(/databases/$(db)/documents/chats/$(cid)).data; }
@@ -199,6 +214,7 @@ service cloud.firestore {
         allow create: if signed() && okMsg(request.resource.data)
                       && me() in chatAfter().emails && request.resource.data.get('rb', me()) in chatAfter().emails
                       && chatAfter().by == me() && chatAfter().at == request.time;
+        allow update: if signed() && me() in chat().emails && chat().get('b' + other(chat()), false) == false && (okRx() || okEd());
         allow delete: if signed() && resource.data.by == me();
       }
     }
@@ -253,6 +269,7 @@ service cloud.firestore {
         allow create: if signed() && okMsg(request.resource.data) && me() in grpAfter().emails
                       && request.resource.data.get('rb', '') is string && request.resource.data.get('rb', '').size() <= 120
                       && grpAfter().by == me() && grpAfter().at == request.time;
+        allow update: if signed() && me() in grp().emails && (okRx() || okEd());
         allow delete: if signed() && resource.data.by == me();
       }
     }
