@@ -77,11 +77,13 @@ async function tokensOf(t, email) {
 }
 
 // ---- FCM ----
+// Каналҳо бо оҳанги худамон (APK аз 4.2). Агар канал дар телефон набошад, Android канали 'qarz'-ро мегирад
+const SND = { call: 'qarz_call', chat: 'qarz_msg' };
 const send = (t, tk, title, body, k, c) => fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
   method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
   body: JSON.stringify({ message: {
     token: tk, notification: { title, body }, data: { k: k || '', c: c || '' },
-    android: { priority: 'HIGH', ttl: k === 'call' ? '40s' : '259200s', notification: { color: '#2F8CFF', channel_id: 'qarz', sound: 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX', ...(c ? { tag: 'chat:' + c } : {}) } },
+    android: { priority: 'HIGH', ttl: k === 'call' ? '40s' : '259200s', notification: { color: '#2F8CFF', channel_id: SND[k] || 'qarz', sound: SND[k] || 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX', ...(c ? { tag: 'chat:' + c } : {}) } },
     webpush: { headers: { Urgency: 'high', ...(k === 'call' ? { TTL: '40' } : {}) }, notification: { icon: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/icon-192.png' }, fcm_options: { link: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/' } },
   } }),
 });

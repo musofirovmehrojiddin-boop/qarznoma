@@ -22,11 +22,7 @@
       "logLevel": 1
     },
     "PushNotifications": {
-      "presentationOptions": [
-        "badge",
-        "sound",
-        "alert"
-      ]
+      "presentationOptions": []
     }
   }
 }
