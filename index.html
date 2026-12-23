@@ -9,7 +9,9 @@
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg2)}
 @media(max-width:760px){body{background-attachment:scroll}}
-body{background:radial-gradient(900px 500px at 50% -5%,var(--glow) 0,transparent 65%),linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;color:var(--tx);font:16px "Noto Sans",system-ui,sans-serif;max-width:520px;margin:0 auto;min-height:100vh}
+/* смайликҳои 3D: Microsoft Fluent Emoji (MIT), дар шрифти худамон; браузере, ки онро намефаҳмад, смайликҳои телефонро нишон медиҳад */
+@font-face{font-family:QE;src:url(img/emoji.ttf) format("truetype") tech(color-sbix);font-display:swap;unicode-range:U+2139,U+21A9,U+23F0,U+23F3,U+2600,U+2601,U+2615,U+261D,U+2696,U+26A0,U+26A1,U+26BD,U+26C8,U+2705,U+2708,U+2709,U+270A,U+270B,U+270C,U+270D,U+270F,U+2728,U+2744,U+274C,U+2753,U+2757,U+2764,U+2795,U+2B50,U+1F308,U+1F30D,U+1F310,U+1F313,U+1F319,U+1F31A,U+1F31E,U+1F31F,U+1F321,U+1F324,U+1F326,U+1F327,U+1F328,U+1F32B,U+1F333,U+1F337,U+1F338,U+1F339,U+1F33A,U+1F33B,U+1F340,U+1F347,U+1F349,U+1F34C,U+1F34E,U+1F34F,U+1F353,U+1F355,U+1F357,U+1F35A,U+1F35E,U+1F36C,U+1F36D,U+1F370,U+1F372,U+1F375,U+1F381,U+1F382,U+1F388,U+1F389,U+1F38A,U+1F393,U+1F3A4,U+1F3A8,U+1F3AC,U+1F3B5,U+1F3B6,U+1F3C1,U+1F3C3,U+1F3C6,U+1F3E0,U+1F3E5,U+1F3E6,U+1F3F7,U+1F40E,U+1F411,U+1F41E,U+1F431,U+1F436,U+1F43B,U+1F440,U+1F446,U+1F447,U+1F448,U+1F449,U+1F44A,U+1F44B,U+1F44C,U+1F44D,U+1F44E,U+1F44F,U+1F451,U+1F464,U+1F465,U+1F47B,U+1F480,U+1F483,U+1F48B,U+1F48E,U+1F490,U+1F493,U+1F494,U+1F495,U+1F496,U+1F497,U+1F498,U+1F499,U+1F49A,U+1F49B,U+1F49C,U+1F49E,U+1F4A4,U+1F4A5,U+1F4A7,U+1F4A9,U+1F4AA,U+1F4AB,U+1F4AC,U+1F4AF,U+1F4B0,U+1F4B1,U+1F4B3,U+1F4B5,U+1F4B8,U+1F4BC,U+1F4C4,U+1F4C5,U+1F4C7,U+1F4C8,U+1F4CA,U+1F4CB,U+1F4CD,U+1F4CE,U+1F4DA,U+1F4DC,U+1F4DD,U+1F4DE,U+1F4E1,U+1F4E2,U+1F4E4,U+1F4F1,U+1F4F7,U+1F4F9,U+1F4FF,U+1F501,U+1F504,U+1F507,U+1F512,U+1F514,U+1F515,U+1F525,U+1F54B,U+1F54C,U+1F553,U+1F57A,U+1F590,U+1F596,U+1F5A4,U+1F5BC,U+1F5D1,U+1F5D3,U+1F600,U+1F601,U+1F602,U+1F603,U+1F604,U+1F605,U+1F606,U+1F607,U+1F608,U+1F609,U+1F60A,U+1F60B,U+1F60C,U+1F60D,U+1F60E,U+1F60F,U+1F610,U+1F611,U+1F612,U+1F613,U+1F614,U+1F615,U+1F616,U+1F617,U+1F618,U+1F619,U+1F61A,U+1F61B,U+1F61C,U+1F61D,U+1F61E,U+1F61F,U+1F620,U+1F621,U+1F622,U+1F623,U+1F624,U+1F625,U+1F626,U+1F627,U+1F628,U+1F629,U+1F62A,U+1F62B,U+1F62C,U+1F62D,U+1F62E,U+1F62F,U+1F630,U+1F631,U+1F632,U+1F633,U+1F634,U+1F635,U+1F636,U+1F637,U+1F638,U+1F639,U+1F63A,U+1F63B,U+1F63C,U+1F63D,U+1F63E,U+1F63F,U+1F640,U+1F641,U+1F642,U+1F643,U+1F644,U+1F645,U+1F646,U+1F647,U+1F648,U+1F649,U+1F64A,U+1F64B,U+1F64C,U+1F64D,U+1F64E,U+1F64F,U+1F680,U+1F68C,U+1F695,U+1F697,U+1F6AA,U+1F6AB,U+1F6B2,U+1F6D2,U+1F6E0,U+1F7E2,U+1F90D,U+1F90E,U+1F910,U+1F911,U+1F912,U+1F913,U+1F914,U+1F915,U+1F916,U+1F917,U+1F918,U+1F919,U+1F91A,U+1F91B,U+1F91C,U+1F91D,U+1F91E,U+1F920,U+1F922,U+1F923,U+1F924,U+1F925,U+1F926,U+1F927,U+1F928,U+1F929,U+1F92A,U+1F92B,U+1F92C,U+1F92D,U+1F92E,U+1F92F,U+1F932,U+1F937,U+1F957,U+1F964,U+1F970,U+1F971,U+1F973,U+1F974,U+1F975,U+1F976,U+1F978,U+1F979,U+1F97A,U+1F981,U+1F9E1,U+1F9F9,U+1F9FE,U+1FAE0,U+1FAE1,U+1FAE2,U+1FAE3,U+1FAE4,U+1FAE5,U+1FAF6,U+FE0F}
+body{background:radial-gradient(900px 500px at 50% -5%,var(--glow) 0,transparent 65%),linear-gradient(180deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;color:var(--tx);font:16px QE,"Noto Sans",system-ui,sans-serif;max-width:520px;margin:0 auto;min-height:100vh}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .sun{position:fixed;inset:0;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:repeating-conic-gradient(from 0deg at 50% 36%,#1F6FD8 0 7.5deg,#1A63C6 7.5deg 15deg);z-index:5}
@@ -36,7 +38,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .cr{flex:none;display:grid;justify-items:end;gap:5px;align-self:start;padding-top:3px}.cr small{color:var(--mu);font-size:12px}.cr em{font-style:normal;background:var(--bl);color:#fff;font-size:12px;font-weight:800;border-radius:99px;min-width:22px;padding:2px 7px;text-align:center}.cr em.q{background:var(--mu);color:var(--bg2)}.cr i{font-style:normal;font-size:12px}
 .cvo,.cvo body{overflow:hidden}#cv{position:fixed;top:0;left:0;right:0;height:100%;max-width:520px;margin:0 auto;z-index:8;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg3));animation:cvin .2s}@keyframes cvin{from{transform:translateX(24px);opacity:0}}
 #cpk{position:fixed;inset:0;max-width:520px;margin:0 auto;z-index:10;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg1),var(--bg2) 60%,var(--bg3))}#cpk header{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 4px;font-size:19px}#cpk header button{width:44px;height:44px;font-size:28px;line-height:1}.cps{padding:4px 16px 8px}#cpl{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(20px + env(safe-area-inset-bottom,0px))}
-#cvh{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:var(--sheet);border-bottom:1px solid var(--ln)}#cvh>button{flex:none;width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1}#cvh .cav{width:42px;height:42px;font-size:17px}#cvh .cm small{font-size:12.5px;margin:0}#cvh .cm small.on{color:var(--g)}
+#cvh{display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:var(--sheet);border-bottom:1px solid var(--ln)}#cvh>button{flex:none;width:40px;height:44px;border-radius:50%;font-size:28px;line-height:1;display:grid;place-items:center}#cvh>[data-cl]{font-size:23px}#cvh .cm{padding-left:6px}#cvh .cav{width:42px;height:42px;font-size:17px}#cvh .cm small{font-size:12.5px;margin:0}#cvh .cm small.on{color:var(--g)}
 .cvd{display:flex;width:100%;align-items:center;gap:8px;padding:10px 16px;font-size:14px;background:var(--card);border-bottom:1px solid var(--ln);text-align:left}.cvd>span:first-child{flex:1}.cvd em{font-style:normal;color:var(--mu)}
 #cvm{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 12px;outline-offset:-2px}
 .cdy{text-align:center;margin:10px 0}.cdy span{background:var(--chip);color:var(--mu);font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 12px}
@@ -49,6 +51,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .cre{display:flex;align-items:center;gap:8px;border-left:3px solid var(--bl);padding:2px 0 2px 10px;margin:0 4px 8px}.cre span{flex:1;min-width:0}.cre b,.cre small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}.cre small{color:var(--mu)}.cre button{width:40px;height:40px}
 .cpv{color:var(--mu);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){#cv{animation:none}}
+#cl{position:fixed;inset:0;z-index:40;max-width:520px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#16235F,#0B1240 60%,#070B28);color:#fff;overflow:hidden}
+#cl~.toast{z-index:41}#clr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}#cl.vid #clr{opacity:1}#cll{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:104px;height:140px;object-fit:cover;border-radius:16px;z-index:2;background:#000}#cll[hidden]{display:none}#cll.mir{transform:scaleX(-1)}
+.cli0{position:relative;text-align:center;padding:calc(72px + env(safe-area-inset-top,0px)) 24px 0;text-shadow:0 1px 6px rgba(0,0,0,.6)}.cli0 .cav{width:112px;height:112px;font-size:44px;margin:0 auto 18px}.cli0 h2{font-size:24px;overflow-wrap:anywhere}.cli0 small{opacity:.8}.cli0 p{margin-top:10px;font-size:16px;font-variant-numeric:tabular-nums}#cl.vid .cli0{text-align:left;padding:calc(18px + env(safe-area-inset-top,0px)) 134px 0 18px}#cl.vid .cli0 .cav,#cl.vid .cli0 small{display:none}#cl.vid .cli0 h2{font-size:19px}
+#clb{position:relative;display:flex;justify-content:space-evenly;gap:8px;padding:24px 14px calc(34px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(4,7,28,.7))}#clb button{flex:1;max-width:120px;color:#fff;font-size:12.5px;font-weight:600;display:grid;justify-items:center;align-content:start;gap:8px}#clb i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;background:rgba(255,255,255,.18)}#clb .of i{background:#fff;color:#0B1240}#clb .rd i{background:#D93636}#clb .rd svg{transform:rotate(135deg)}#clb .gn i{background:#138A55}
 .sun small{margin-top:18px;opacity:.8;font-size:13px;max-width:320px}
 #ex{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,7,28,.62);animation:exf .18s}
 #ex .bx{width:100%;max-width:340px;background:var(--sheet);border:1px solid var(--ln);border-radius:26px;padding:24px 18px 18px;text-align:center;animation:fade .22s}
@@ -368,7 +374,7 @@ trNode(document.body);
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='4.0',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='4.1',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -481,7 +487,7 @@ auth.onAuthStateChanged(async u=>{
  let pk='';r.onSnapshot(x=>{P=x.data()||{};const pu=P.premiumUntil||0;if(prevPrem!==null&&pu>prevPrem&&pu>Date.now()){toast('👑 Premium фаъол шуд то '+dfmt(iso(pu)));notify('👑 Обуна фаъол шуд то '+dfmt(iso(pu)))}prevPrem=pu;const k=JSON.stringify({...P,lastSeen:0,ver:0});if(k===pk)return;pk=k;draw()},e=>toast('Хато: '+e.message));
  chatListen();
  setTimeout(()=>{const f=!CP().PushNotifications&&!LS.get('pq');LS.set('pq','1');pushChk(f)},2500);setTimeout(checkVer,4000);
- presStart();let pn=0;if(!window._pi)window._pi=setInterval(()=>{if(document.hidden)return;presSet(true);if(++pn%2===0&&UR)UR.update({lastSeen:Date.now(),ver:VER}).catch(()=>{})},60000);
+ presStart().then(clListen);let pn=0;if(!window._pi)window._pi=setInterval(()=>{if(document.hidden)return;presSet(true);if(++pn%2===0&&UR)UR.update({lastSeen:Date.now(),ver:VER}).catch(()=>{})},60000);
  db.collection('debts').where('emails','array-contains',ME).onSnapshot(s=>{
   s.docChanges().forEach(c=>{const d=c.doc.data();if(first)return;
    if(c.type==='added'&&d.createdByEmail!==ME)notify(d.createdByName+': '+fm(d,d.amount)+' — тасдиқ интизор аст');
@@ -494,7 +500,7 @@ async function pushInit(ask){try{const PN=CP().PushNotifications;
  if(PN){let st=await PN.checkPermissions();if(st.receive!=='granted'&&ask)st=await PN.requestPermissions();if(st.receive!=='granted')return false;
   /* канали «муҳим»: огоҳӣ ҳатто вақте барнома пӯшида аст, бо садо ва дар болои экран меояд */
   try{await PN.createChannel({id:'qarz',name:'Қарзнома',description:'Қарз, тасдиқ, пардохт ва мӯҳлат',importance:5,visibility:1,sound:'default',vibration:true,lights:true,lightColor:'#2F8CFF'})}catch(e){}
-  if(!window._pnl){window._pnl=1;PN.addListener('registration',t=>saveTok(t.value));PN.addListener('registrationError',e=>logErr('push register: '+(e&&e.error||JSON.stringify(e))));PN.addListener('pushNotificationReceived',n=>n.data&&n.data.k==='chat'?0:toast((n.title?n.title+': ':'')+(n.body||'')));PN.addListener('pushNotificationActionPerformed',a=>{const n=(a&&a.notification&&a.notification.data)||{},k=n.k;tab=k==='chat'?'chats':k?'home':'alerts';if(ME)draw();if(k==='chat'&&n.c)chatOpenId(n.c)})}
+  if(!window._pnl){window._pnl=1;PN.addListener('registration',t=>saveTok(t.value));PN.addListener('registrationError',e=>logErr('push register: '+(e&&e.error||JSON.stringify(e))));PN.addListener('pushNotificationReceived',n=>n.data&&/^(chat|call)$/.test(n.data.k)?0:toast((n.title?n.title+': ':'')+(n.body||'')));PN.addListener('pushNotificationActionPerformed',a=>{const n=(a&&a.notification&&a.notification.data)||{},k=n.k;tab=k==='chat'||k==='call'?'chats':k?'home':'alerts';if(ME)draw();if((k==='chat'||k==='call')&&n.c)chatOpenId(n.c)})}
   try{const LN=CP().LocalNotifications;if(LN){const l=await LN.checkPermissions();if(l.display!=='granted')await LN.requestPermissions()}}catch(e){}
   await PN.register();return true}
  if(!(window.Notification&&firebase.messaging&&firebase.messaging.isSupported&&firebase.messaging.isSupported()&&navigator.serviceWorker))return false;
@@ -785,7 +791,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(b.classList.contains('it')||b.classList.contains('evb'))detail(s.id);
  }catch(err){toast('Хато: '+err.message);if(err.code!=='permission-denied')logErr('click '+(s.a||b.id||Object.keys(s)[0]||'')+': '+err.message,err.stack)}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-function backStep(){if($('ex')){$('ex').remove();return true}if(SC){scanStop();return true}if(CP0){cpClose();return true}if($('cvw')){mClose();return true}if($('adm')){let k=false;try{const w=$('adm').querySelector('iframe').contentWindow;k=!!(w.adminBack&&w.adminBack())}catch(e){}if(!k)closeAdmin();return true}if($('lk').className==='on')return true;if($('sc').classList.contains('on')){sheetClose();return true}if(RC){recStop(false);return true}if(CV&&$('cve')&&!$('cve').hidden){$('cve').hidden=true;return true}if(CV){chatClose();return true}
+function backStep(){if(CL){toast(L('Аввал зангро анҷом диҳед','Сначала завершите звонок'));return true}if($('ex')){$('ex').remove();return true}if(SC){scanStop();return true}if(CP0){cpClose();return true}if($('cvw')){mClose();return true}if($('adm')){let k=false;try{const w=$('adm').querySelector('iframe').contentWindow;k=!!(w.adminBack&&w.adminBack())}catch(e){}if(!k)closeAdmin();return true}if($('lk').className==='on')return true;if($('sc').classList.contains('on')){sheetClose();return true}if(RC){recStop(false);return true}if(CV&&$('cve')&&!$('cve').hidden){$('cve').hidden=true;return true}if(CV){chatClose();return true}
  if(ME&&tab!=='home'){tab='home';animT=Date.now();draw();scrollTo(0,0);return true}return false}
 /* дар экрани асосӣ «Назад» → «Аз барнома мебароед?» → Ҳа: барнома пурра баста мешавад */
 function askExit(A){const o=document.createElement('div');o.id='ex';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','ext');
@@ -797,7 +803,7 @@ function askExit(A){const o=document.createElement('div');o.id='ex';o.setAttribu
   /* бори аввал пас аз насб: иҷозати огоҳиҳо фавран пурсида мешавад */
   const PN=CP().PushNotifications;if(PN)setTimeout(()=>PN.checkPermissions().then(s=>{if(/prompt/.test(s.receive))return PN.requestPermissions().then(()=>{if(ME)pushChk(false)})}).catch(()=>{}),1200);
   return}
- addEventListener('popstate',()=>{if(backStep()&&(tab!=='home'||$('sc').classList.contains('on')||SC||CV||CP0||$('adm')))arm()})})();
+ addEventListener('popstate',()=>{if(backStep()&&(tab!=='home'||$('sc').classList.contains('on')||SC||CV||CP0||CL||$('adm')))arm()})})();
 </script>
 <script>
 /* ==== 2.8: обу ҳаво (бо барф ва борон дар экран), қурби асъор, забон, ҳисобот ==== */
@@ -1268,7 +1274,7 @@ function cvBind(re){const c=cvChat(),v=CV;if(!v||!c||chNew.has(v.id)||(v.un&&!re
  v.un=q0.limit(v.lim).onSnapshot({includeMetadataChanges:true},s=>{if(CV!==v)return;v.M=s.docs.map(x=>({id:x.id,p:x.metadata.hasPendingWrites,...x.data({serverTimestamps:'estimate'})})).reverse();v.more=s.docs.length>=v.lim;cvMsgs()},
   e=>{v.un=null;if(e.code!=='permission-denied')logErr('msgs: '+e.message,e.stack)})}
 function cvHead(){const h=$('cvh');if(!h)return;const c=cvChat(),nm=CV.g?String(c?c.title:''):CV.nm||cName(CV.em,c),p=CV.g?null:people().find(x=>x.em===CV.em),k=p?Object.keys(p.by).filter(x=>p.by[x]):[];
- h.innerHTML=`<button data-ch="back" aria-label="${L('Ба қафо','Назад')}">‹</button>${cAv(CV.g?CV.id:CV.em,nm)}<div class="cm"><b>${esc(nm)}${c&&cG(c,'m')?' 🔕':''}</b><small id="cvs"></small></div><button data-ch="menu" aria-label="${L('Меню','Меню')}">⋮</button>`;
+ h.innerHTML=`<button data-ch="back" aria-label="${L('Ба қафо','Назад')}">‹</button>${cAv(CV.g?CV.id:CV.em,nm)}<div class="cm"><b>${esc(nm)}${c&&cG(c,'m')?' 🔕':''}</b><small id="cvs"></small></div>${CV.g?'':`<button data-cl="a" aria-label="${L('Занги овозӣ','Аудиозвонок')}">📞</button><button data-cl="v" aria-label="${L('Занги видео','Видеозвонок')}">📹</button>`}<button data-ch="menu" aria-label="${L('Меню','Меню')}">⋮</button>`;
  cvSub();$('cvb').innerHTML=k.length?`<button class="cvd" data-pe="${esc(CV.em)}"><span>💰 ${L('Ҳисоби қарз','Баланс долга')}</span><span class="pa">${balH(p)}</span><em>›</em></button>`:'';
  const bl=!!(c&&cG(c,'b'));if(CV.bl!==bl){if(CV.bl!==undefined)cvFoot();CV.bl=bl}}
 /* ---- 4.0: онлайн, охирин бор, «менависад…» ----
@@ -1294,7 +1300,7 @@ function cvSub(){const e=$('cvs'),v=CV;if(!e||!v)return;const c=cvChat(),w=[...(
  else if(w.length){on=true;t=!v.g?L('менависад…','печатает…'):w.length>1?w.length+' '+L('нафар менависанд…','чел. печатают…'):cName(w[0],c)+' '+L('менависад…','печатает…')}
  else if(v.g)t=(c?c.emails.length:0)+' '+L('аъзо','участн.');
  else if(p&&p.on&&srvNow()-p.at<13e4){on=true;t=L('онлайн','в сети')}
- else if(p&&p.at)t=L('охирин бор: ','был(а) в сети: ')+cDay(p.at).toLowerCase()+', '+hm(p.at);
+ else if(p&&p.at)t=(iso(p.at)===today()?L('охирин бор ','был(а) в '):L('буд ','был(а) ')+cDay(p.at).toLowerCase()+' ')+hm(p.at);
  else t=v.em;
  if(e.textContent!==t)e.textContent=t;e.classList.toggle('on',on)}
 const SND='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M3 20.5v-7l9-1.5-9-1.5v-7L22 12z"/></svg>';
@@ -1335,14 +1341,14 @@ async function cvSendMsg(){const x=$('cvt');if(!x||!CV||chSend)return;const t=x.
  catch(e){if(CV===v&&$('cvt')){v.re=re;if(!$('cvt').value)DRF[v.id]=$('cvt').value=t;cvFoot()}
   if(e.code==='permission-denied')toast(L('Паём нарафт. Шояд шуморо блок кардаанд.','Сообщение не отправлено. Возможно, вас заблокировали.'));else{toast(L('Паём нарафт, аз нав кӯшиш кунед','Не отправлено, попробуйте ещё раз'));logErr('chat send: '+e.message,e.stack)}}}
 /* v — {id,g,em,nm}; бе интернет commit то пайвастшавӣ интизор мемонад ва паём бо 🕓 намоён аст */
-async function cvPost(v,{t,f,re}){const c=CH.find(x=>x.id===v.id),nm=(P.name||ME.split('@')[0]).slice(0,60),now=FV.serverTimestamp(),bt=db.batch(),pv=(t||fPrev(f)).replace(/\s+/g,' ').slice(0,120),m={by:ME,t,at:now};
+async function cvPost(v,{t,f,re,quiet}){const c=CH.find(x=>x.id===v.id),nm=(P.name||ME.split('@')[0]).slice(0,60),now=FV.serverTimestamp(),bt=db.batch(),pv=(t||fPrev(f)).replace(/\s+/g,' ').slice(0,120),m={by:ME,t,at:now};
  if(f)m.f=f;if(re){m.rt=re.t.replace(/\s+/g,' ').slice(0,120);m.rb=re.by}
  if(!c&&v.g)throw new Error('group');const ref=c?cRef(c):db.collection('chats').doc(v.id),emails=[ME,v.em].sort(),i=emails.indexOf(ME),o=1-i;
  if(v.g)bt.update(ref,'at',now,'by',ME,'t',pv,'cnt',FV.increment(1),FP('s'),FV.increment(1),FP('n'),nm);
  else if(c)bt.update(ref,{at:now,by:ME,t:pv,['u'+o]:FV.increment(1),['n'+i]:nm});
  else{chNew.add(v.id);chSend=true;bt.set(ref,{emails,['n'+i]:nm,['n'+o]:(v.nm||cName(v.em)).slice(0,60),['u'+i]:0,['u'+o]:1,['r'+i]:now,at:now,by:ME,t:pv})}
  bt.set(ref.collection('msgs').doc(),m);
- try{await bt.commit();ping({c:v.id})}finally{if(!c){chNew.delete(v.id);chSend=false;if(CV&&CV.id===v.id){cvBind();cvLive()}}}}
+ try{await bt.commit();if(!quiet)ping({c:v.id})}finally{if(!c){chNew.delete(v.id);chSend=false;if(CV&&CV.id===v.id){cvBind();cvLive()}}}}
 function cvMsgSheet(id){const m=CV.M.find(x=>x.id===id);if(!m)return;
  sheetOpen(`<div data-raw="1"><p class="cpv">${esc(m.t.slice(0,300)||fLbl(m.f||{}))}</p><button class="mn" data-ch="reply" data-m="${id}"><span>↩️</span>${L('Ҷавоб додан','Ответить')}</button>${m.t?`<button class="mn" data-ch="copy" data-m="${id}"><span>📋</span>${L('Нусха кардан','Копировать')}</button>`:''}${m.f?`<button class="mn" data-ch="save" data-m="${id}"><span>⬇</span>${L('Захира ё фиристодан','Сохранить или переслать')}</button>`:''}${m.by===ME?`<button class="mn dg" data-ch="del" data-m="${id}"><span>🗑</span>${L('Барои ҳама нест кардан','Удалить у всех')}</button>`:''}${closeB()}</div>`)}
 function cvMenu(){if(CV.g){gInfo();return}const c=cvChat(),p=people().some(x=>x.em===CV.em);
@@ -1368,8 +1374,76 @@ async function chatAct(b){const s=b.dataset,k=s.ch,c=cvChat(),up=(...a)=>cRef(c)
  else if(k==='mute'){await up(...cSet(c,'m',!cG(c,'m')));sheetClose()}
  else if(k==='clear'){if(needNet()||!confirm(L('Ҳамаи паёмҳо аз рӯйхати шумо пинҳон мешаванд. Барои дигарон мемонанд. Идома медиҳед?','Все сообщения скроются у вас, но останутся у других. Продолжить?')))return;await up(...cSet(c,'c',FV.serverTimestamp()),...(c.g?[FP('s'),c.cnt]:['u'+ci(c),0]));chatClose();sheetClose()}
  else if(k==='block'){const on=!cG(c,'b');if(on&&!confirm(L('Ин шахс дигар ба шумо навишта наметавонад. Блок мекунед?','Этот человек больше не сможет вам писать. Заблокировать?')))return;await up({['b'+ci(c)]:on});sheetClose();toast(on?L('Блок шуд','Заблокирован'):L('Аз блок баромад','Разблокирован'))}}
+/* ==== 4.1: занги овозӣ ва видео (WebRTC, мустақим байни ду телефон; агар нашавад — тавассути TURN) ====
+   calls/{id}: by, to, v (видео), n (номи зангзананда), at, st: ring → on → end, why, offer, ans (SDP).
+   Ҳуҷҷат баъди занг нест мешавад; натиҷаро зангзананда дар чат менависад. */
+let CL=null,clOn=false;const clW=ms=>new Promise(r=>setTimeout(r,ms));
+const IC={ph:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',vd:'<path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11z"/>'};
+const icS=k=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">${IC[k]}</svg>`;
+/* садо: зангӯла ё «ту-у-ут» бе файл */
+let clT=null;function clTone(inn){clHush();try{const a=new (window.AudioContext||window.webkitAudioContext)(),p=()=>{const t=a.currentTime;(inn?[[0,880],[.22,1100],[.5,880],[.72,1100]]:[[0,425]]).forEach(([d,f])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(inn?.25:.08,t+d);g.gain.setValueAtTime(0,t+d+(inn?.18:1));o.connect(g).connect(a.destination);o.start(t+d);o.stop(t+d+(inn?.2:1.05))});if(inn&&navigator.vibrate)try{navigator.vibrate([400,200,400])}catch(e){}};p();clT={a,i:setInterval(p,inn?2200:4000)}}catch(e){}}
+function clHush(){if(!clT)return;clearInterval(clT.i);clT.a.close().catch(()=>{});clT=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+const clTxt=k=>k.t0?(k.bad?L('Пайваст аз нав барқарор мешавад…','Восстановление связи…'):fDur((Date.now()-k.t0)/1e3)):k.st==='join'?L('Пайваст мешавад…','Соединение…'):k.out?L('Занг зада мешавад…','Вызов…'):k.v?L('Занги видео','Видеозвонок'):L('Занги овозӣ','Аудиозвонок');
+function clOpen(){const k=CL,o=document.createElement('section');o.id='cl';o.dataset.raw='1';o.setAttribute('role','dialog');o.setAttribute('aria-label',L('Занг','Звонок'));
+ o.innerHTML=`<video id="clr" autoplay playsinline></video><video id="cll" autoplay playsinline muted hidden></video><div class="cli0">${cAv(k.em,k.nm)}<h2>${esc(k.nm)}</h2><small>${esc(k.em)}</small><p id="cls" role="status"></p></div><div id="clb"></div>`;document.body.appendChild(o);clDraw()}
+function clDraw(){const k=CL,b=$('clb');if(!k||!b)return;$('cls').textContent=clTxt(k);
+ const B=(a,ic,t,c)=>`<button data-cl="${a}" class="${c||''}"><i>${ic}</i>${t}</button>`;
+ b.innerHTML=!k.out&&k.st==='ring'?B('no',icS('ph'),L('Рад кардан','Отклонить'),'rd')+B('yes',icS(k.v?'vd':'ph'),L('Ҷавоб додан','Ответить'),'gn')
+  :B('mic',k.mu?'🔇':'🎤',k.mu?L('Микрофон хомӯш','Микрофон выкл.'):L('Микрофон','Микрофон'),k.mu?'of':'')+(k.vt?B('cam',icS('vd'),k.co?L('Камера хомӯш','Камера выкл.'):L('Камера','Камера'),k.co?'of':'')+B('flip','🔄',L('Гардондан','Повернуть')):'')+B('end',icS('ph'),L('Анҷом','Завершить'),'rd');
+ $('cll').hidden=!k.vt||!!k.co;$('cll').classList.toggle('mir',k.fac!=='environment');$('cl').classList.toggle('vid',!!(k.v&&k.t0))}
+async function clMedia(k){const md=navigator.mediaDevices;if(!md||!md.getUserMedia)throw new Error('media');k.ls=await md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+ if(k.v)try{k.fac='user';const s=await md.getUserMedia({video:clCam('user')});k.vt=s.getVideoTracks()[0];k.ls.addTrack(k.vt)}catch(e){toast(L('Камера дастрас нест','Камера недоступна'))}
+ if(CL!==k){k.ls.getTracks().forEach(t=>t.stop());return}
+ if(k.vt)$('cll').srcObject=new MediaStream([k.vt]);clDraw()}
+const clCam=f=>({facingMode:f,width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}});
+async function clIce(){const st=[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}];try{const r=await Promise.race([mTok().then(a=>fetch(PUSH+'ice',{headers:{Authorization:a}})).then(r=>r.ok?r.json():null),clW(4000)]);return r&&Array.isArray(r.iceServers)&&r.iceServers.length?r.iceServers:st}catch(e){return st}}
+async function clPc(k){const ice=await clIce();if(CL!==k)return;const pc=k.pc=new RTCPeerConnection({iceServers:ice}),rs=new MediaStream();$('clr').srcObject=rs;
+ k.ls.getTracks().forEach(t=>pc.addTrack(t,k.ls));if(k.v&&!k.vt&&k.out)pc.addTransceiver('video',{direction:'recvonly'});
+ pc.ontrack=e=>{rs.addTrack(e.track);const v=$('clr');if(v)v.play().catch(()=>{})};
+ pc.onconnectionstatechange=()=>{if(CL!==k)return;const s=pc.connectionState;if(s==='connected'){k.bad=false;clearTimeout(k.to);clHush();if(!k.t0){k.t0=Date.now();k.st='on';k.iv=setInterval(()=>{const e=$('cls');if(e)e.textContent=clTxt(k)},1000);buzz(20)}clDraw()}else if(s==='disconnected'){k.bad=true;clDraw()}else if(s==='failed')clEnd('net')}}
+/* SDP бо ҳамаи номзадҳои ICE якбора меравад; на бештар аз 3 сония интизор */
+const clGather=pc=>pc.iceGatheringState==='complete'?0:Promise.race([new Promise(r=>pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')r()})),clW(3000)]);
+function clWatch(k){k.un=k.ref.onSnapshot(x=>{if(CL!==k)return;const d=x.data();if(!d){if(!x.metadata.fromCache)clDone('end');return}
+  if(d.st==='end'){k.ref.delete().catch(()=>{});clDone(d.why);return}
+  if(d.st==='on'&&!k.out&&k.st==='ring'){clDone('');return} // дар дастгоҳи дигар ҷавоб доданд
+  if(d.st==='on'&&k.out&&d.ans&&!k.an){k.an=true;k.st='join';clHush();clJoinT(k);clDraw();k.pc.setRemoteDescription({type:'answer',sdp:d.ans}).catch(e=>clFail(k,e))}},e=>{if(CL===k)clFail(k,e)})}
+const clJoinT=k=>{clearTimeout(k.to);k.to=setTimeout(()=>{if(CL===k&&!k.t0)clEnd('net')},30000)};
+async function clAwake(k){try{const w=await navigator.wakeLock.request('screen');if(CL===k)k.wl=w;else w.release()}catch(e){}}
+async function clStart(v){const c=cvChat();if(!CV||CV.g||CL||needNet())return;if(!window.RTCPeerConnection){toast(L('Занг дар ин браузер дастрас нест','Звонки недоступны в этом браузере'));return}
+ if(RC)recStop(false);if(c&&cG(c,'b')){toast(L('Аввал аз блок бароред','Сначала разблокируйте'));return}
+ if(!c||!cO(c,'r')){toast(L('Аввал паём нависед. Занг вақте кор мекунад, ки ӯ чатро кушояд.','Сначала напишите. Позвонить можно, когда человек откроет чат.'));return}
+ AU.el.pause();const k=CL={out:true,em:CV.em,nm:CV.nm||cName(CV.em,c),v,st:'ring'};arm();clOpen();clAwake(k);
+ try{await clMedia(k);if(CL!==k)return;await clPc(k);if(CL!==k)return;await k.pc.setLocalDescription(await k.pc.createOffer());await clGather(k.pc);if(CL!==k)return;
+  k.to=setTimeout(()=>{if(CL===k&&k.st==='ring'){clEnd('miss');toast(L('Ҷавоб надод','Нет ответа'))}},45000);const ref=db.collection('calls').doc();
+  await ref.set({by:ME,to:k.em,v,n:(P.name||ME.split('@')[0]).slice(0,60),at:FV.serverTimestamp(),st:'ring',offer:k.pc.localDescription.sdp});
+  if(CL!==k){ref.delete().catch(()=>{});return}k.ref=ref;clTone(false);ping({k:ref.id});clWatch(k)}
+ catch(e){clFail(k,e)}}
+async function clAnswer(){const k=CL;if(!k||k.out||k.st!=='ring')return;k.st='join';clHush();clJoinT(k);clDraw();clAwake(k);AU.el.pause();
+ try{if(!(CV&&CV.id===cidOf(k.em)))chatOpen(k.em);await clMedia(k);if(CL!==k)return;await clPc(k);if(CL!==k)return;await k.pc.setRemoteDescription({type:'offer',sdp:k.offer});await k.pc.setLocalDescription(await k.pc.createAnswer());await clGather(k.pc);if(CL!==k)return;
+  await k.ref.update({st:'on',ans:k.pc.localDescription.sdp})}catch(e){clFail(k,e)}}
+function clFail(k,e){if(CL!==k)return;const n=e&&e.name,m=e&&e.message;toast(n==='NotAllowedError'||n==='NotFoundError'||m==='media'?L('Ба микрофон иҷозат диҳед. Агар иҷозат набошад, APK-и навро насб кунед.','Разрешите доступ к микрофону. Если такого разрешения нет, установите новый APK.'):L('Занг нашуд','Не удалось позвонить'));if(n!=='NotAllowedError')logErr('call: '+(m||e),e&&e.stack);clEnd('net')}
+function clEnd(why){const k=CL;if(!k)return;if(k.ref)k.ref.update({st:'end',why}).catch(()=>{});clDone(why,true)}
+function clDone(why,own){const k=CL;if(!k)return;CL=null;clHush();clearTimeout(k.to);clearInterval(k.iv);if(k.un)k.un();if(k.ls)k.ls.getTracks().forEach(t=>t.stop());if(k.pc){k.pc.onconnectionstatechange=null;k.pc.close()}if(k.wl)k.wl.release().catch(()=>{});const o=$('cl');if(o)o.remove();
+ if(!own){if(why==='busy')toast(L('Банд аст','Занято'));else if(why==='no')toast(L('Занг рад шуд','Звонок отклонён'));else if(k.t0)toast(L('Занг анҷом ёфт','Звонок завершён'))}else if(why==='net'&&k.st!=='ring')toast(L('Пайваст нашуд ё канда шуд','Связь не установлена или прервана'));;
+ if(k.out&&k.ref){const i=k.v?'📹 ':'📞 ',t=k.t0?i+(k.v?L('Занги видео','Видеозвонок'):L('Занги овозӣ','Аудиозвонок'))+' · '+fDur((Date.now()-k.t0)/1e3):i+(why==='no'?L('Занги радшуда','Отклонённый звонок'):L('Занги ҷавобнашуда','Пропущенный звонок'));
+  cvPost({id:cidOf(k.em),g:false,em:k.em,nm:k.nm},{t,quiet:!!k.t0}).catch(()=>{})}
+ if(CV)setTimeout(cvRead,300)}
+function clFlip(){const k=CL;if(!k||!k.vt||k.fl)return;k.fl=true;const go=async f=>{const s=await navigator.mediaDevices.getUserMedia({video:clCam(f)}),t=s.getVideoTracks()[0];if(CL!==k){t.stop();return}t.enabled=!k.co;const sn=k.pc&&k.pc.getSenders().find(x=>x.track===k.vt);k.ls.removeTrack(k.vt);k.ls.addTrack(t);if(sn)await sn.replaceTrack(t);k.vt=t;k.fac=f;$('cll').srcObject=new MediaStream([t]);clDraw()};
+ const old=k.fac,nw=old==='environment'?'user':'environment';k.vt.stop();go(nw).catch(()=>go(old)).catch(()=>toast(L('Камера дастрас нест','Камера недоступна'))).finally(()=>{k.fl=false})}
+/* зангҳои воридшаванда: то вақте барнома кушода аст; дигар вақт огоҳӣ (push) меояд */
+function clListen(){if(clOn||!ME)return;clOn=true;
+ db.collection('calls').where('by','==',ME).get().then(s=>s.docs.forEach(x=>{if(srvNow()-ms(x.data().at)>216e5)x.ref.delete().catch(()=>{})})).catch(()=>{});
+ db.collection('calls').where('to','==',ME).where('st','==','ring').onSnapshot(s=>{if(s.metadata.fromCache)return;s.docs.forEach(x=>{const d=x.data({serverTimestamps:'estimate'});if(srvNow()-ms(d.at)>6e4||(CL&&CL.ref&&CL.ref.id===x.id))return;
+   if(CL||!window.RTCPeerConnection){x.ref.update({st:'end',why:'busy'}).catch(()=>{});return}
+   const c=CH.find(y=>y.id===cidOf(d.by)),k=CL={out:false,em:d.by,nm:cPeople().get(d.by)||String(d.n||'')||cName(d.by,c),v:d.v===true,st:'ring',ref:x.ref,offer:d.offer};if(RC)recStop(false);arm();clOpen();clTone(true);clWatch(k);k.to=setTimeout(()=>{if(CL===k&&k.st==='ring')clDone('')},6e4)})},
+  e=>{clOn=false;if(e.code!=='permission-denied')logErr('calls: '+e.message,e.stack)})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;const a=b.dataset.cl,k=CL;if(a==='a'||a==='v'){clStart(a==='v');return}if(!k)return;
+ if(a==='yes')clAnswer();else if(a==='no')clEnd('no');else if(a==='end')clEnd(k.t0?'end':'miss');else if(a==='flip')clFlip();
+ else if(a==='mic'){k.mu=!k.mu;if(k.ls)k.ls.getAudioTracks().forEach(t=>{t.enabled=!k.mu});clDraw()}else if(a==='cam'){k.co=!k.co;if(k.vt)k.vt.enabled=!k.co;clDraw()}});
+addEventListener('pagehide',()=>{if(CL)clEnd(CL.t0?'end':'miss')});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CL)clAwake(CL)});
 /* нест кардани ҳисоб: паёмҳои худам барои ҳарду нест мешаванд, номам ҳам */
-async function chatWipe(){presOn=false;await db.collection('pres').doc(ME).delete().catch(()=>{});for(const c of CH){try{const r=cRef(c);await r.collection('live').doc(ME).delete().catch(()=>{});const q0=await r.collection('msgs').where('by','==',ME).get();
+async function chatWipe(){presOn=false;for(const f of ['by','to'])try{for(const x of (await db.collection('calls').where(f,'==',ME).get()).docs)await x.ref.delete()}catch(e){}await db.collection('pres').doc(ME).delete().catch(()=>{});for(const c of CH){try{const r=cRef(c);await r.collection('live').doc(ME).delete().catch(()=>{});const q0=await r.collection('msgs').where('by','==',ME).get();
  q0.docs.forEach(x=>mDel(x.data().f));for(let i=0;i<q0.docs.length;i+=400){const b=db.batch();q0.docs.slice(i,i+400).forEach(x=>b.delete(x.ref));await b.commit()}
  if(c.by===ME)await r.update({t:''});if(c.g)await gLeave(c);else await r.update({['n'+ci(c)]:''})}catch(e){}}}
 document.addEventListener('contextmenu',e=>{const m=e.target.closest('#cvm [data-mi]');if(m&&CV&&!e.target.closest('a')){e.preventDefault();cvMsgSheet(m.dataset.mi)}});

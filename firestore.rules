@@ -132,6 +132,21 @@ service cloud.firestore {
       allow delete: if signed() && me() == e;
     }
 
+    // Занг (WebRTC): танҳо ду тараф; занг задан мумкин аст, агар шахс чатро бо ман кушода бошад ва касе касеро набастааст
+    match /calls/{id} {
+      function cd() { return request.resource.data; }
+      function cch() { return cd().diff(resource.data).affectedKeys(); }
+      function pairOf(o) { return get(/databases/$(db)/documents/chats/$(me() < o ? me() + '|' + o : o + '|' + me())).data; }
+      function canCall(d, s) { return ('r' + s) in d && d.get('b0', false) == false && d.get('b1', false) == false; }
+      allow read, delete: if signed() && (resource.data.by == me() || resource.data.to == me());
+      allow create: if signed() && cd().keys().hasOnly(['by', 'to', 'v', 'n', 'at', 'st', 'offer']) && cd().by == me() && cd().to is string && cd().to != me()
+                    && cd().v is bool && cd().n is string && cd().n.size() <= 60 && cd().at == request.time && cd().st == 'ring'
+                    && cd().offer is string && cd().offer.size() < 60000 && canCall(pairOf(cd().to), cd().to < me() ? '0' : '1');
+      allow update: if signed() && (
+                       (resource.data.to == me() && resource.data.st == 'ring' && cch().hasOnly(['st', 'ans']) && cd().st == 'on' && cd().ans is string && cd().ans.size() < 60000)
+                    || ((resource.data.by == me() || resource.data.to == me()) && resource.data.st in ['ring', 'on'] && cch().hasOnly(['st', 'why']) && cd().st == 'end' && cd().why in ['end', 'no', 'miss', 'busy', 'net']));
+    }
+
     // Чат: як ҳуҷҷат барои ҳар ҷуфт, id = "emailA|emailB" (A < B). Танҳо ҳамон ду нафар мебинанд, админ НЕ.
     // Майдонҳои рақамдор ба тараф тааллуқ доранд (0 = emails[0], 1 = emails[1]):
     // n — ном, r — вақти хондан, u — нохондаҳо, m — беовоз, b — ман тарафи дигарро бастам, c — тоза кардани таърих барои худ

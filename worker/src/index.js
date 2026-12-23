@@ -81,8 +81,8 @@ const send = (t, tk, title, body, k, c) => fetch(`https://fcm.googleapis.com/v1/
   method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
   body: JSON.stringify({ message: {
     token: tk, notification: { title, body }, data: { k: k || '', c: c || '' },
-    android: { priority: 'HIGH', ttl: '259200s', notification: { color: '#2F8CFF', channel_id: 'qarz', sound: 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX', ...(c ? { tag: 'chat:' + c } : {}) } },
-    webpush: { headers: { Urgency: 'high' }, notification: { icon: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/icon-192.png' }, fcm_options: { link: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/' } },
+    android: { priority: 'HIGH', ttl: k === 'call' ? '40s' : '259200s', notification: { color: '#2F8CFF', channel_id: 'qarz', sound: 'default', default_vibrate_timings: true, visibility: 'PUBLIC', notification_priority: 'PRIORITY_MAX', ...(c ? { tag: 'chat:' + c } : {}) } },
+    webpush: { headers: { Urgency: 'high', ...(k === 'call' ? { TTL: '40' } : {}) }, notification: { icon: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/icon-192.png' }, fcm_options: { link: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/' } },
   } }),
 });
 async function push(t, env, email, title, body, k, c) {
@@ -188,6 +188,28 @@ async function onChat(t, env, me, cid) {
   return { sent: await push(t, env, d.emails[o], '💬 ' + (d['n' + i] || me), String(d.t || '').slice(0, 160), 'chat', cid) };
 }
 
+// ---- занг: огоҳӣ ба шахсе, ки ба ӯ занг мезананд (ҳуҷҷатро қоидаҳои Firestore аллакай санҷидаанд) ----
+async function onCall(t, env, me, id) {
+  const r = await fetch(`${FS}/calls/${id}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return { skip: 'no doc' };
+  const raw = await r.json(), d = obj(raw.fields);
+  if (d.by !== me) return { skip: 'not yours' };
+  if (d.st !== 'ring' || d.nf || Date.now() - d.at > 45e3) return { skip: 'old' };
+  if (!(await claim(t, 'calls/' + id, 'k', raw.updateTime))) return { skip: 'race' };
+  return { sent: await push(t, env, d.to, (d.v ? '📹 ' : '📞 ') + (d.n || me), 'Занг мезанад. Барои ҷавоб пахш кунед', 'call', [me, d.to].sort().join('|')) };
+}
+// Серверҳои ICE: бо калиди TURN-и Cloudflare маълумоти муваққатӣ медиҳем; бе калид барнома танҳо STUN истифода мебарад
+async function onIce(env) {
+  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) return res({ iceServers: [] });
+  const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + env.TURN_KEY_API_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify({ ttl: 14400 }),
+  });
+  if (!r.ok) return res({ iceServers: [], error: 'turn ' + r.status });
+  // порти 53-ро браузерҳо мебанданд ва пайвастшавиро суст мекунад
+  const L = (await r.json()).iceServers || [];
+  return res({ iceServers: (Array.isArray(L) ? L : [L]).map(s => ({ ...s, urls: [].concat(s.urls).filter(u => !/:53(\?|$)/.test(u)) })).filter(s => s.urls.length) });
+}
+
 // ---- гурӯҳ: огоҳӣ ба ҳамаи аъзоён, ғайр аз онҳое, ки беовоз кардаанд ----
 // Нақшаи ройгони Cloudflare то 50 дархости дохилӣ медиҳад: токенҳоро бо як пурсиш мегирем ва то 40 огоҳӣ мефиристем.
 async function onGroup(t, env, me, id) {
@@ -261,6 +283,10 @@ export default {
       try { who = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
       try { return await onFile(req, env, who, url); } catch (e) { return res({ error: String(e.message || e).slice(0, 200) }, 500); }
     }
+    if (url.pathname === '/ice') {
+      try { await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
+      try { return await onIce(env); } catch (e) { return res({ iceServers: [] }); }
+    }
     if (req.method !== 'POST') return res({ ok: true, name: 'qarznoma-push' });
     let me;
     try { me = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
@@ -272,10 +298,10 @@ export default {
         if (c.length > 250 || !PAIR.test(c)) return res({ error: 'id' }, 400);
         return res(await onChat(await access(env), env, me, c));
       }
-      const id = String(b.d || b.r || b.m || '');
+      const id = String(b.d || b.r || b.m || b.k || '');
       if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return res({ error: 'id' }, 400);
       const t = await access(env);
-      return res(b.m ? await onRemind(t, env, me, id) : b.d ? await onDebt(t, env, me, id) : await onReq(t, env, me, id));
+      return res(b.k ? await onCall(t, env, me, id) : b.m ? await onRemind(t, env, me, id) : b.d ? await onDebt(t, env, me, id) : await onReq(t, env, me, id));
     } catch (e) { return res({ error: String(e.message || e).slice(0, 200) }, 500); }
   },
 };
