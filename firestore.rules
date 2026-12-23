@@ -70,9 +70,10 @@ service cloud.firestore {
 
     match /users/{u} {
       allow read: if signed() && request.auth.uid == u || admin();
-      allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0
+      // email танҳо Gmail-и худи корбар: он дар рӯйхати чат ва барои огоҳиҳо истифода мешавад
+      allow create: if signed() && request.auth.uid == u && request.resource.data.premiumUntil == 0 && request.resource.data.email == me()
                     && request.resource.data.get('given', 0) == (exists(gonePath()) ? get(gonePath()).data.get('given', 0) : 0);
-      allow update: if signed() && request.auth.uid == u
+      allow update: if signed() && request.auth.uid == u && request.resource.data.email == me()
                     && request.resource.data.premiumUntil == resource.data.premiumUntil
                     && request.resource.data.get('blocked', false) == resource.data.get('blocked', false)
                     && (request.resource.data.get('given', 0) >= resource.data.get('given', 0) || refundOk())

@@ -225,6 +225,23 @@ async function onDecline(env, id, key) {
   });
   return res({ ok: w.ok });
 }
+// Рӯйхати сабтшудагон барои чат: танҳо ном ва Gmail. Пинҳоншудагон (hid) ва басташудагон намеоянд. Кеш 5 дақиқа
+let dirL = null, dirAt = 0;
+async function onDir(env, me) {
+  if (!dirL || Date.now() - dirAt > 5 * 60e3) {
+    const t = await access(env), L = []; let p = '';
+    for (let i = 0; i < 20; i++) {
+      const r = await fetch(`${FS}/users?pageSize=300${['name', 'email', 'hid', 'blocked'].map(x => '&mask.fieldPaths=' + x).join('')}${p ? '&pageToken=' + encodeURIComponent(p) : ''}`, { headers: { Authorization: 'Bearer ' + t } });
+      if (!r.ok) throw new Error('dir ' + r.status);
+      const j = await r.json();
+      (j.documents || []).forEach(d => { const u = obj(d.fields); if (u.email) L.push({ e: String(u.email).toLowerCase(), n: String(u.name || '').slice(0, 60), h: u.hid === true || u.blocked === true, b: u.blocked === true }); });
+      p = j.nextPageToken; if (!p) break;
+    }
+    dirL = L; dirAt = Date.now();
+  }
+  if (!dirL.some(u => u.e === me && !u.b)) return { users: [] };
+  return { users: dirL.filter(u => !u.h && u.e !== me).map(u => ({ e: u.e, n: u.n })) };
+}
 // Санҷиши огоҳӣ аз профил: баъди 8 сония ба дастгоҳҳои ХУДИ корбар; натиҷа дар барнома нишон дода мешавад
 const testAt = new Map();
 async function onTest(t, env, me, kind) {
@@ -352,6 +369,7 @@ export default {
     try { me = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
     try {
       const b = await req.json();
+      if (b.dir) return res(await onDir(env, me));
       if (b.test) return res(await onTest(await access(env), env, me, b.test === 'call' ? 'call' : 'msg'));
       if (b.c) {
         const c = String(b.c);
