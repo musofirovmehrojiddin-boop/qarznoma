@@ -374,7 +374,7 @@ trNode(document.body);
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='4.2',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='4.3',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -495,7 +495,8 @@ auth.onAuthStateChanged(async u=>{
    const od=D.find(x=>x.id===c.doc.id);if(c.type==='modified'&&od&&od.status==='pending'&&d.status!=='pending'&&d.createdByEmail===ME)notify(oth(d)+(d.status==='confirmed'?' қарзро тасдиқ кард ✅':' қарзро рад кард ❌'))});
   first=false;D=s.docs.map(x=>({id:x.id,...x.data()})).filter(d=>!(d.hiddenFor||[]).includes(ME));const nc=D.filter(d=>d.createdByEmail===ME).length;if(nc!==lastNc){lastNc=nc;if(P.nc!==nc)r.update({nc}).catch(()=>{})}draw()},e=>toast('Хато: '+e.message))});
 /* ---- 6: push-огоҳиҳо (FCM) ---- */
-function saveTok(t){if(!UR||!t)return;const L=(P.tok||[]).filter(x=>x!==t);if((P.tok||[]).includes(t))return;L.push(t);UR.update({tok:L.slice(-5)}).catch(()=>{})}
+function saveTok(t){if(!UR||!t)return;if(QC()&&!(P.ctok||[]).includes(t))UR.update({ctok:FV.arrayUnion(t)}).catch(()=>{}); // ctok — телефонҳое, ки занги экрани қулфро медонанд
+ const L=(P.tok||[]).filter(x=>x!==t);if((P.tok||[]).includes(t))return;L.push(t);UR.update({tok:L.slice(-5)}).catch(()=>{})}
 async function pushInit(ask){try{const PN=CP().PushNotifications;
  if(PN){let st=await PN.checkPermissions();if(st.receive!=='granted'&&ask)st=await PN.requestPermissions();if(st.receive!=='granted')return false;
   /* канали «муҳим»: огоҳӣ ҳатто вақте барнома пӯшида аст, бо садо ва дар болои экран меояд */
@@ -504,6 +505,7 @@ async function pushInit(ask){try{const PN=CP().PushNotifications;
    const ap=await CP().App.getInfo();if(!newer('4.2',ap.version))for(const [id,name,sound] of [['qarz_call',L('Зангҳо','Звонки'),'qarz_call.mp3'],['qarz_msg',L('Паёмҳо','Сообщения'),'qarz_msg.mp3']])await PN.createChannel({id,name,importance:5,visibility:1,sound,vibration:true,lights:true,lightColor:'#2F8CFF'})}catch(e){}
   if(!window._pnl){window._pnl=1;PN.addListener('registration',t=>saveTok(t.value));PN.addListener('registrationError',e=>logErr('push register: '+(e&&e.error||JSON.stringify(e))));PN.addListener('pushNotificationReceived',n=>n.data&&/^(chat|call)$/.test(n.data.k)?0:toast((n.title?n.title+': ':'')+(n.body||'')));PN.addListener('pushNotificationActionPerformed',a=>{const n=(a&&a.notification&&a.notification.data)||{},k=n.k;tab=k==='chat'||k==='call'?'chats':k?'home':'alerts';if(ME)draw();if((k==='chat'||k==='call')&&n.c)chatOpenId(n.c)})}
   try{const LN=CP().LocalNotifications;if(LN){const l=await LN.checkPermissions();if(l.display!=='granted')await LN.requestPermissions()}}catch(e){}
+  const qc=QC();if(qc)try{const s=await qc.setup({lang:LANG()});if(!s.full&&ask){toast(L('Барои занг дар экрани қулф иҷозат диҳед','Разрешите звонки на экране блокировки'));await qc.openFull()}}catch(e){}
   await PN.register();return true}
  if(!(window.Notification&&firebase.messaging&&firebase.messaging.isSupported&&firebase.messaging.isSupported()&&navigator.serviceWorker))return false;
  let pm=Notification.permission;if(pm==='default'&&ask)pm=await Notification.requestPermission();if(pm!=='granted')return false;
@@ -1390,6 +1392,11 @@ function snd(n,vol,loop){try{const a=sndA(n);a.loop=!!loop;a.volume=vol;a.curren
 function clRing(){clHush();const vb=()=>{if(navigator.vibrate)try{navigator.vibrate([400,200,400])}catch(e){}};vb();clT={r:snd('qarz_call',1,true),i:setInterval(vb,2200)}}
 function clTone(){clHush();try{const a=new (window.AudioContext||window.webkitAudioContext)(),p=()=>{const t=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.frequency.value=425;g.gain.setValueAtTime(.08,t);g.gain.setValueAtTime(0,t+1);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.05)};p();clT={a,i:setInterval(p,4000)}}catch(e){}}
 function clHush(){if(!clT)return;clearInterval(clT.i);if(clT.a)clT.a.close().catch(()=>{});if(clT.r)clT.r.pause();clT=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+/* APK аз 4.3: занг дар экрани қулф (QarzCall). «Ҷавоб додан» дар он ҷо → ҳодисаи answer → инҷо худкор ҷавоб медиҳем */
+const QC=()=>window.Capacitor&&Capacitor.isPluginAvailable&&Capacitor.isPluginAvailable('QarzCall')?CP().QarzCall:null;
+const qcSt=on=>{const q=QC();if(q)q.state({on}).catch(()=>{})};let clAns='';
+function clAuto(){const k=CL;if(!clAns||!k||k.out||k.st!=='ring'||k.ref.id!==clAns)return false;clAns='';clAnswer();return true}
+{const q=QC();if(q)q.addListener('answer',e=>{clAns=e.id;if(!clAuto())setTimeout(()=>{if(clAns===e.id){clAns='';qcSt(false);toast(L('Занг аллакай тамом шуд','Звонок уже завершён'))}},25000)})}
 const clTxt=k=>k.t0?(k.bad?L('Пайваст аз нав барқарор мешавад…','Восстановление связи…'):fDur((Date.now()-k.t0)/1e3)):k.st==='join'?L('Пайваст мешавад…','Соединение…'):k.out?L('Занг зада мешавад…','Вызов…'):k.v?L('Занги видео','Видеозвонок'):L('Занги овозӣ','Аудиозвонок');
 function clOpen(){const k=CL,o=document.createElement('section');o.id='cl';o.dataset.raw='1';o.setAttribute('role','dialog');o.setAttribute('aria-label',L('Занг','Звонок'));
  o.innerHTML=`<video id="clr" autoplay playsinline></video><video id="cll" autoplay playsinline muted hidden></video><div class="cli0">${cAv(k.em,k.nm)}<h2>${esc(k.nm)}</h2><small>${esc(k.em)}</small><p id="cls" role="status"></p></div><div id="clb"></div>`;document.body.appendChild(o);clDraw()}
@@ -1425,12 +1432,12 @@ async function clStart(v){const c=cvChat();if(!CV||CV.g||CL||needNet())return;if
   await ref.set({by:ME,to:k.em,v,n:(P.name||ME.split('@')[0]).slice(0,60),at:FV.serverTimestamp(),st:'ring',offer:k.pc.localDescription.sdp});
   if(CL!==k){ref.delete().catch(()=>{});return}k.ref=ref;clTone();ping({k:ref.id});clWatch(k)}
  catch(e){clFail(k,e)}}
-async function clAnswer(){const k=CL;if(!k||k.out||k.st!=='ring')return;k.st='join';clHush();clJoinT(k);clDraw();clAwake(k);AU.el.pause();
+async function clAnswer(){const k=CL;if(!k||k.out||k.st!=='ring')return;k.st='join';qcSt(true);clHush();clJoinT(k);clDraw();clAwake(k);AU.el.pause();
  try{if(!(CV&&CV.id===cidOf(k.em)))chatOpen(k.em);await clMedia(k);if(CL!==k)return;await clPc(k);if(CL!==k)return;await k.pc.setRemoteDescription({type:'offer',sdp:k.offer});await k.pc.setLocalDescription(await k.pc.createAnswer());await clGather(k.pc);if(CL!==k)return;
-  await k.ref.update({st:'on',ans:k.pc.localDescription.sdp})}catch(e){clFail(k,e)}}
+  await k.ref.update({st:'on',ans:k.pc.localDescription.sdp});ping({ks:k.ref.id})}catch(e){clFail(k,e)}}
 function clFail(k,e){if(CL!==k)return;const n=e&&e.name,m=e&&e.message;toast(n==='NotAllowedError'||n==='NotFoundError'||m==='media'?L('Ба микрофон иҷозат диҳед. Агар иҷозат набошад, APK-и навро насб кунед.','Разрешите доступ к микрофону. Если такого разрешения нет, установите новый APK.'):L('Занг нашуд','Не удалось позвонить'));if(n!=='NotAllowedError')logErr('call: '+(m||e),e&&e.stack);clEnd('net')}
-function clEnd(why){const k=CL;if(!k)return;if(k.ref)k.ref.update({st:'end',why}).catch(()=>{});clDone(why,true)}
-function clDone(why,own){const k=CL;if(!k)return;CL=null;clHush();clearTimeout(k.to);clearInterval(k.iv);if(k.un)k.un();if(k.ls)k.ls.getTracks().forEach(t=>t.stop());if(k.pc){k.pc.onconnectionstatechange=null;k.pc.close()}if(k.wl)k.wl.release().catch(()=>{});const o=$('cl');if(o)o.remove();
+function clEnd(why){const k=CL;if(!k)return;if(k.ref)k.ref.update({st:'end',why}).then(()=>{if(k.out&&!k.t0)ping({ks:k.ref.id})}).catch(()=>{});clDone(why,true)}
+function clDone(why,own){const k=CL;if(!k)return;CL=null;clHush();qcSt(false);clearTimeout(k.to);clearInterval(k.iv);if(k.un)k.un();if(k.ls)k.ls.getTracks().forEach(t=>t.stop());if(k.pc){k.pc.onconnectionstatechange=null;k.pc.close()}if(k.wl)k.wl.release().catch(()=>{});const o=$('cl');if(o)o.remove();
  if(!own){if(why==='busy')toast(L('Банд аст','Занято'));else if(why==='no')toast(L('Занг рад шуд','Звонок отклонён'));else if(k.t0)toast(L('Занг анҷом ёфт','Звонок завершён'))}else if(why==='net'&&k.st!=='ring')toast(L('Пайваст нашуд ё канда шуд','Связь не установлена или прервана'));;
  if(k.out&&k.ref){const i=k.v?'📹 ':'📞 ',t=k.t0?i+(k.v?L('Занги видео','Видеозвонок'):L('Занги овозӣ','Аудиозвонок'))+' · '+fDur((Date.now()-k.t0)/1e3):i+(why==='no'?L('Занги радшуда','Отклонённый звонок'):L('Занги ҷавобнашуда','Пропущенный звонок'));
   cvPost({id:cidOf(k.em),g:false,em:k.em,nm:k.nm},{t,quiet:!!k.t0}).catch(()=>{})}
@@ -1442,13 +1449,13 @@ function clListen(){if(clOn||!ME)return;clOn=true;sndA('qarz_call');sndA('qarz_m
  db.collection('calls').where('by','==',ME).get().then(s=>s.docs.forEach(x=>{if(srvNow()-ms(x.data().at)>216e5)x.ref.delete().catch(()=>{})})).catch(()=>{});
  db.collection('calls').where('to','==',ME).where('st','==','ring').onSnapshot(s=>{if(s.metadata.fromCache)return;s.docs.forEach(x=>{const d=x.data({serverTimestamps:'estimate'});if(srvNow()-ms(d.at)>6e4||(CL&&CL.ref&&CL.ref.id===x.id))return;
    if(CL||!window.RTCPeerConnection){x.ref.update({st:'end',why:'busy'}).catch(()=>{});return}
-   const c=CH.find(y=>y.id===cidOf(d.by)),k=CL={out:false,em:d.by,nm:cPeople().get(d.by)||String(d.n||'')||cName(d.by,c),v:d.v===true,st:'ring',ref:x.ref,offer:d.offer};if(RC)recStop(false);arm();clOpen();if(!(document.hidden&&CP().PushNotifications))clRing();clWatch(k);k.to=setTimeout(()=>{if(CL===k&&k.st==='ring')clDone('')},6e4)})},
+   const c=CH.find(y=>y.id===cidOf(d.by)),k=CL={out:false,em:d.by,nm:cPeople().get(d.by)||String(d.n||'')||cName(d.by,c),v:d.v===true,st:'ring',ref:x.ref,offer:d.offer};if(RC)recStop(false);arm();clOpen();if(!clAuto()&&!(document.hidden&&CP().PushNotifications))clRing();clWatch(k);k.to=setTimeout(()=>{if(CL===k&&k.st==='ring')clDone('')},6e4)})},
   e=>{clOn=false;if(e.code!=='permission-denied')logErr('calls: '+e.message,e.stack)})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;const a=b.dataset.cl,k=CL;if(a==='a'||a==='v'){clStart(a==='v');return}if(!k)return;
  if(a==='yes')clAnswer();else if(a==='no')clEnd('no');else if(a==='end')clEnd(k.t0?'end':'miss');else if(a==='flip')clFlip();
  else if(a==='mic'){k.mu=!k.mu;if(k.ls)k.ls.getAudioTracks().forEach(t=>{t.enabled=!k.mu});clDraw()}else if(a==='cam'){k.co=!k.co;if(k.vt)k.vt.enabled=!k.co;clDraw()}});
 addEventListener('pagehide',()=>{if(CL)clEnd(CL.t0?'end':'miss')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden||!CL)return;clAwake(CL);if(!CL.out&&CL.st==='ring'){clPushOff();if(!clT)clRing()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!CL)return;clAwake(CL);if(!CL.out&&CL.st==='ring'&&!clAuto()){qcSt(true);clPushOff();if(!clT)clRing()}});
 /* огоҳии занг дар панели телефон садо медиҳад — вақте барнома кушода шуд, онро мегирем */
 function clPushOff(){const PN=CP().PushNotifications;if(PN)PN.getDeliveredNotifications().then(r=>{const n=(r.notifications||[]).filter(x=>/^[📞📹]/u.test(x.title||''));if(n.length)return PN.removeDeliveredNotifications({notifications:n})}).catch(()=>{})}
 /* нест кардани ҳисоб: паёмҳои худам барои ҳарду нест мешаванд, номам ҳам */

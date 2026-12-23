@@ -73,7 +73,9 @@ async function tokensOf(t, email) {
     body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'users' }], where: { fieldFilter: { field: { fieldPath: 'email' }, op: 'EQUAL', value: { stringValue: email } } }, limit: 1 } }),
   });
   const row = (await r.json()).find(x => x.document);
-  return row ? { name: row.document.name, tok: obj(row.document.fields).tok || [] } : null;
+  if (!row) return null;
+  const f = obj(row.document.fields), tok = f.tok || [];
+  return { name: row.document.name, tok, ctok: (f.ctok || []).filter(x => tok.includes(x)) };
 }
 
 // ---- FCM ----
@@ -87,12 +89,17 @@ const send = (t, tk, title, body, k, c) => fetch(`https://fcm.googleapis.com/v1/
     webpush: { headers: { Urgency: 'high', ...(k === 'call' ? { TTL: '40' } : {}) }, notification: { icon: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/icon-192.png' }, fcm_options: { link: 'https://musofirovmehrojiddin-boop.github.io/qarznoma/' } },
   } }),
 });
-async function push(t, env, email, title, body, k, c) {
+// Танҳо data: APK аз 4.3 худаш экрани зангро мекушояд (QarzMessaging.java)
+const sendData = (t, tk, data) => fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
+  method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+  body: JSON.stringify({ message: { token: tk, data, android: { priority: 'HIGH', ttl: '40s' } } }),
+});
+async function push(t, env, email, title, body, k, c, call) {
   const u = await tokensOf(t, email);
   if (!u || !u.tok.length) return 0;
   let n = 0; const dead = [];
   await Promise.all(u.tok.map(async tk => {
-    const r = await send(t, tk, title, body, k, c);
+    const r = await (call && u.ctok.includes(tk) ? sendData(t, tk, call) : send(t, tk, title, body, k, c));
     if (r.ok) n++;
     else { const e = await r.text(); if (/UNREGISTERED|INVALID_ARGUMENT|NOT_FOUND/.test(e)) dead.push(tk); }
   }));
@@ -198,7 +205,35 @@ async function onCall(t, env, me, id) {
   if (d.by !== me) return { skip: 'not yours' };
   if (d.st !== 'ring' || d.nf || Date.now() - d.at > 45e3) return { skip: 'old' };
   if (!(await claim(t, 'calls/' + id, 'k', raw.updateTime))) return { skip: 'race' };
-  return { sent: await push(t, env, d.to, (d.v ? '📹 ' : '📞 ') + (d.n || me), 'Занг мезанад. Барои ҷавоб пахш кунед', 'call', [me, d.to].sort().join('|')) };
+  return { sent: await push(t, env, d.to, (d.v ? '📹 ' : '📞 ') + (d.n || me), 'Занг мезанад. Барои ҷавоб пахш кунед', 'call', [me, d.to].sort().join('|'),
+    { k: 'call', t: 'ring', id, n: String(d.n || me), v: d.v ? '1' : '0', x: await callKey(env, id) }) };
+}
+// Калиди якдафъаина барои «Рад кардан» аз экрани қулф: танҳо телефони қабулкунанда онро мегирад
+async function callKey(env, id) {
+  const k = await crypto.subtle.importKey('raw', enc(env.FIREBASE_SA), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64u(await crypto.subtle.sign('HMAC', k, enc('decline:' + id)));
+}
+async function onDecline(env, id, key) {
+  if (!/^[A-Za-z0-9]{10,40}$/.test(id) || key !== await callKey(env, id)) return res({ error: 'key' }, 403);
+  const t = await access(env), r = await fetch(`${FS}/calls/${id}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return res({ skip: 'no doc' });
+  const raw = await r.json();
+  if (obj(raw.fields).st !== 'ring') return res({ skip: 'over' });
+  const w = await fetch(`${FS.replace(/\/documents$/, '')}/documents:commit`, {
+    method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ writes: [{ update: { name: raw.name, fields: { st: { stringValue: 'end' }, why: { stringValue: 'no' } } }, updateMask: { fieldPaths: ['st', 'why'] }, currentDocument: { updateTime: raw.updateTime } }] }),
+  });
+  return res({ ok: w.ok });
+}
+// Занг бекор шуд ё дар дастгоҳи дигар ҷавоб доданд → садоро дар телефонҳо қатъ мекунем
+async function onCallStop(t, me, id) {
+  const r = await fetch(`${FS}/calls/${id}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return { skip: 'no doc' };
+  const d = obj((await r.json()).fields);
+  if ((d.by !== me && d.to !== me) || d.st === 'ring') return { skip: 'no' };
+  const u = await tokensOf(t, d.to);
+  await Promise.all((u ? u.ctok : []).map(tk => sendData(t, tk, { k: 'call', t: 'stop', id })));
+  return { ok: true };
 }
 // Серверҳои ICE: бо калиди TURN-и Cloudflare маълумоти муваққатӣ медиҳем; бе калид барнома танҳо STUN истифода мебарад
 async function onIce(env) {
@@ -285,6 +320,9 @@ export default {
       try { who = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
       try { return await onFile(req, env, who, url); } catch (e) { return res({ error: String(e.message || e).slice(0, 200) }, 500); }
     }
+    if (url.pathname === '/decline' && req.method === 'POST') {
+      try { const b = await req.json(); return await onDecline(env, String(b.k || ''), String(b.x || '')); } catch (e) { return res({ error: 'bad' }, 400); }
+    }
     if (url.pathname === '/ice') {
       try { await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
       try { return await onIce(env); } catch (e) { return res({ iceServers: [] }); }
@@ -300,10 +338,10 @@ export default {
         if (c.length > 250 || !PAIR.test(c)) return res({ error: 'id' }, 400);
         return res(await onChat(await access(env), env, me, c));
       }
-      const id = String(b.d || b.r || b.m || b.k || '');
+      const id = String(b.d || b.r || b.m || b.k || b.ks || '');
       if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return res({ error: 'id' }, 400);
       const t = await access(env);
-      return res(b.k ? await onCall(t, env, me, id) : b.m ? await onRemind(t, env, me, id) : b.d ? await onDebt(t, env, me, id) : await onReq(t, env, me, id));
+      return res(b.ks ? await onCallStop(t, me, id) : b.k ? await onCall(t, env, me, id) : b.m ? await onRemind(t, env, me, id) : b.d ? await onDebt(t, env, me, id) : await onReq(t, env, me, id));
     } catch (e) { return res({ error: String(e.message || e).slice(0, 200) }, 500); }
   },
 };

@@ -59,6 +59,9 @@ jobs:
           grep -q "default_notification_channel_id" $M || sed -i 's#</application>#    <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="qarz" />\n    </application>#' $M
           cat $M
 
+      - name: Incoming calls on the lock screen
+        run: node scripts/android-call.mjs
+
       - name: Version and build settings
         run: |
           G=android/app/build.gradle
