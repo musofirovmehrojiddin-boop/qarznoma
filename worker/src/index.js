@@ -342,12 +342,19 @@ async function inChat(env, me, c) {
   const r = await fetch(`${FS}/groups/${c}`, { headers: { Authorization: 'Bearer ' + await access(env) } });
   return r.ok && (obj((await r.json()).fields).emails || []).includes(me);
 }
+// Файли история (c = 'st'): танҳо касе мебинад, ки дар stories/{калиди файл}.to ҳаст, ва танҳо 24 соат
+async function inStory(env, me, k) {
+  const r = await fetch(`${FS}/stories/${k}`, { headers: { Authorization: 'Bearer ' + await access(env) } });
+  if (!r.ok) return false;
+  const s = obj((await r.json()).fields);
+  return (s.to || []).includes(me) && Date.now() - s.at < DAY * 1000;
+}
 const upN = new Map(); // ҳифзи оддӣ аз сел: то 60 файл дар соат аз як корбар (дар як нусхаи Worker)
 async function onFile(req, env, me, url) {
   if (!env.MEDIA) return res({ error: 'off' }, 503);
   if (req.method === 'POST' && url.pathname === '/up') {
     const c = url.searchParams.get('c') || '';
-    if (c.length > 250 || !(await inChat(env, me, c))) return res({ error: 'chat' }, 403);
+    if (c !== 'st' && (c.length > 250 || !(await inChat(env, me, c)))) return res({ error: 'chat' }, 403);
     if (+req.headers.get('Content-Length') > MAXF) return res({ error: 'big' }, 413);
     const h = Math.floor(Date.now() / 3600e3), k0 = me + h, n = (upN.get(k0) || 0) + 1;
     if (upN.size > 5000) upN.clear();
@@ -357,7 +364,7 @@ async function onFile(req, env, me, url) {
     if (!b.byteLength || b.byteLength > MAXF) return res({ error: 'big' }, 413);
     const k = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
     // хурдҳо (акс, овоз) 180 рӯз, калонҳо (видео, файл) 30 рӯз — то 1 ГБ-и ройгон пур нашавад
-    try { await env.MEDIA.put(k, b, { metadata: { c, by: me }, expirationTtl: (b.byteLength < 1024 * 1024 ? 180 : 30) * DAY }); } catch (e) { return res({ error: 'full' }, 507); }
+    try { await env.MEDIA.put(k, b, { metadata: { c, by: me }, expirationTtl: (c === 'st' ? 2 : b.byteLength < 1024 * 1024 ? 180 : 30) * DAY }); } catch (e) { return res({ error: 'full' }, 507); }
     return res({ k });
   }
   const m = url.pathname.match(/^\/f\/([a-f0-9]{32})$/);
@@ -370,7 +377,7 @@ async function onFile(req, env, me, url) {
     await env.MEDIA.delete(m[1]);
     return res({ ok: true });
   }
-  if (req.method !== 'GET' || !(await inChat(env, me, metadata.c))) { await value.cancel(); return res({ error: 'chat' }, 403); }
+  if (req.method !== 'GET' || !(await (metadata.c === 'st' ? inStory(env, me, m[1]) : inChat(env, me, metadata.c)))) { await value.cancel(); return res({ error: 'chat' }, 403); }
   return new Response(value, { headers: { ...CORS, 'Content-Type': 'application/octet-stream', 'X-Content-Type-Options': 'nosniff', 'Content-Disposition': 'attachment', 'Cache-Control': 'private, max-age=31536000, immutable' } });
 }
 

@@ -177,5 +177,7 @@ for (const back of [1, 0]) {
   const row = back ? { ...was, a, n } : { a, n, t: allU.length, p: allU.filter(u => (u.premiumUntil || 0) > now).length };
   if (!DRY && JSON.stringify(row) !== JSON.stringify(was)) await ref.set({ d: { [key]: row } }, { merge: true });
 }
+// 8) Историяҳои аз 24 соат кӯҳна (файлашон дар Worker худаш баъди 48 соат нест мешавад)
+if (!DRY) for (const s of (await db.collection('stories').where('at', '<', new Date(now - 864e5)).limit(200).get()).docs) await db.recursiveDelete(s.ref);
 if (!DRY) await stateRef.set({ last: now, dueDay: dueDay || null, ran: now, noticeSent: noticeSent ?? null, latestSent: latestSent ?? null, testSent: testSent ?? null, tokUsers: allU.filter(u => (u.tok || []).length).length }, { merge: true });
 console.log(`Огоҳиҳо: ${out.length}, фиристода: ${sent}, токени кӯҳна: ${dead}`);

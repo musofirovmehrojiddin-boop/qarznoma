@@ -121,10 +121,11 @@ service cloud.firestore {
 
     // Паём (чат ва гурӯҳ): матн ва/ё файл. Худи файл дар Worker (KV) аст, ин ҷо танҳо калид ва тавсифаш
     function okFile(f) {
-      return f is map && f.keys().hasOnly(['k', 'y', 'm', 's', 'n', 'w', 'h', 'd']) && f.k is string && f.k.matches('^[a-f0-9]{32}$')
+      return f is map && f.keys().hasOnly(['k', 'y', 'm', 's', 'n', 'w', 'h', 'd', 'wv']) && f.k is string && f.k.matches('^[a-f0-9]{32}$')
           && f.y in ['img', 'vid', 'aud', 'file'] && f.m is string && f.m.size() <= 100 && f.s is int
           && f.get('n', '') is string && f.get('n', '').size() <= 120
-          && f.get('w', 0) is number && f.get('h', 0) is number && f.get('d', 0) is number;
+          && f.get('w', 0) is number && f.get('h', 0) is number && f.get('d', 0) is number
+          && f.get('wv', '') is string && f.get('wv', '').matches('^[0-9a-f]{0,64}$'); // wv — мавҷи овоз
     }
     function okMsg(d) {
       return d.keys().hasOnly(['by', 't', 'at', 'rt', 'rb', 'f', 'fw']) && d.by == me() && d.at == request.time
@@ -233,6 +234,28 @@ service cloud.firestore {
 
     // Гурӯҳ (то 30 нафар). Харитаҳои n (ном), r (вақти хондан), s (шумораи хондашуда), m (беовоз), c (тоза барои худ)
     // бо калиди email; ҳар кас танҳо калиди худашро иваз мекунад. Нохонда = cnt - s[ман]
+    // История: танҳо касоне мебинанд, ки соҳиб дар to гузоштааст. Баъди 24 соат нест мешавад (барнома ё notify.mjs)
+    match /stories/{sid} {
+      function st() { return request.resource.data; }
+      allow read: if signed() && me() in resource.data.to;
+      allow create: if signed() && st().keys().hasOnly(['by', 'to', 'at', 't', 'bg', 'f']) && st().by == me() && st().at == request.time
+                    && st().to is list && st().to.size() <= 101 && me() in st().to
+                    && st().t is string && st().t.size() <= 500 && st().bg is int && st().bg >= 0 && st().bg <= 5
+                    && ('f' in st() ? (okFile(st().f) && st().f.y in ['img', 'vid'] && st().f.k == sid) : st().t.size() > 0);
+      // танҳо кам кардани бинандаҳо (масалан ҳангоми блок)
+      allow update: if signed() && resource.data.by == me() && st().diff(resource.data).affectedKeys().hasOnly(['to'])
+                    && st().to is list && me() in st().to && resource.data.to.hasAll(st().to);
+      allow delete: if signed() && resource.data.by == me();
+      match /views/{e} {
+        function story() { return get(/databases/$(db)/documents/stories/$(sid)).data; }
+        allow read: if signed() && story().by == me();
+        allow create: if signed() && e == me() && me() in story().to && story().by != me()
+                      && request.resource.data.keys().hasOnly(['at', 'n']) && request.resource.data.at == request.time
+                      && request.resource.data.n is string && request.resource.data.n.size() <= 60;
+        allow delete: if signed() && story().by == me();
+      }
+    }
+
     match /groups/{gid} {
       function gd() { return request.resource.data; }
       function gch() { return gd().diff(resource.data).affectedKeys(); }
