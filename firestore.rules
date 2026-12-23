@@ -68,6 +68,17 @@ service cloud.firestore {
           || (paidOff() && otherHid());
     }
 
+    // Дафтари шахсӣ: танҳо худи корбар мехонад ва менависад (ҳатто админ не)
+    match /users/{u}/notes/{n} {
+      function okNote(d) {
+        return d.keys().hasOnly(['k', 't', 'n', 'a', 'cur', 'dir', 'due', 'pd', 'done', 'at', 'u']) && d.k in ['n', 'd']
+            && d.t is string && d.t.size() <= 4000 && d.at is number && d.u is number && d.done is bool
+            && (d.k == 'n' ? d.t.size() > 0 : d.n is string && d.n.size() > 0 && d.n.size() <= 60 && d.a is number && d.a > 0 && d.a <= 1000000000
+              && d.pd is number && d.pd >= 0 && d.pd <= d.a && d.cur is string && d.cur.size() <= 5 && d.dir in ['lent', 'borrowed'] && d.due is string && d.due.size() <= 10);
+      }
+      allow read, delete: if signed() && request.auth.uid == u;
+      allow create, update: if signed() && request.auth.uid == u && okNote(request.resource.data);
+    }
     match /users/{u} {
       allow read: if signed() && request.auth.uid == u || admin();
       // email танҳо Gmail-и худи корбар: он дар рӯйхати чат ва барои огоҳиҳо истифода мешавад
