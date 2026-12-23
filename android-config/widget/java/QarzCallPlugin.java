@@ -44,7 +44,18 @@ public class QarzCallPlugin extends Plugin {
     /** Android 14+: танзимоти «Огоҳиҳо дар экрани пурра» */
     @PluginMethod
     public void openFull(PluginCall call) {
-        if (Build.VERSION.SDK_INT >= 34) getActivity().startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getContext().getPackageName())));
+        if (Build.VERSION.SDK_INT < 34) {
+            openApp(call);
+            return;
+        }
+        getActivity().startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getContext().getPackageName())));
+        call.resolve();
+    }
+
+    /** Танзимоти барнома: огоҳиҳо, автозапуск, батарея */
+    @PluginMethod
+    public void openApp(PluginCall call) {
+        getActivity().startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getContext().getPackageName())));
         call.resolve();
     }
 

@@ -225,6 +225,26 @@ async function onDecline(env, id, key) {
   });
   return res({ ok: w.ok });
 }
+// Санҷиши огоҳӣ аз профил: баъди 8 сония ба дастгоҳҳои ХУДИ корбар; натиҷа дар барнома нишон дода мешавад
+const testAt = new Map();
+async function onTest(t, env, me, kind) {
+  if (Date.now() - (testAt.get(me) || 0) < 15e3) return { error: 'wait' };
+  if (testAt.size > 5000) testAt.clear();
+  testAt.set(me, Date.now());
+  const u = await tokensOf(t, me);
+  if (!u || !u.tok.length) return { sent: 0, total: 0, lock: 0 };
+  await new Promise(r => setTimeout(r, 8000));
+  const id = 'test' + Date.now(), errs = new Set(), x = await callKey(env, id);
+  const ok = await Promise.all(u.tok.map(async tk => {
+    const r = await (kind === 'call' && u.ctok.includes(tk) ? sendData(t, tk, { k: 'call', t: 'ring', id, n: 'Қарзнома', v: '0', x })
+      : send(t, tk, kind === 'call' ? '📞 Қарзнома' : '💬 Қарзнома', 'Санҷиш: огоҳӣ расид ✅', kind === 'call' ? 'call' : 'chat', ''));
+    if (r.ok) return true;
+    const e = await r.json().catch(() => ({}));
+    errs.add(String((e.error && ((e.error.details || []).map(d => d.errorCode).find(Boolean) || e.error.status)) || r.status));
+    return false;
+  }));
+  return { sent: ok.filter(Boolean).length, total: u.tok.length, lock: u.ctok.length, errs: [...errs] };
+}
 // Занг бекор шуд ё дар дастгоҳи дигар ҷавоб доданд → садоро дар телефонҳо қатъ мекунем
 async function onCallStop(t, me, id) {
   const r = await fetch(`${FS}/calls/${id}`, { headers: { Authorization: 'Bearer ' + t } });
@@ -332,6 +352,7 @@ export default {
     try { me = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
     try {
       const b = await req.json();
+      if (b.test) return res(await onTest(await access(env), env, me, b.test === 'call' ? 'call' : 'msg'));
       if (b.c) {
         const c = String(b.c);
         if (GID.test(c)) return res(await onGroup(await access(env), env, me, c));
