@@ -3,6 +3,10 @@ main = "src/index.js"
 compatibility_date = "2025-11-01"
 workers_dev = true
 
+# Барои санҷиши сарфи TURN (secret: CF_ANALYTICS_TOKEN — танҳо хондани омор)
+[vars]
+CF_ACCOUNT_ID = "6497575d7568192b7af1cd4b73cc4512"
+
 # Файлҳои чат (акс, овоз, видео, файл)
 [[kv_namespaces]]
 binding = "MEDIA"

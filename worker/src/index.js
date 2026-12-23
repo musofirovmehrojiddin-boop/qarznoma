@@ -272,11 +272,37 @@ async function onCallStop(t, me, id) {
   await Promise.all((u ? u.ctok : []).map(tk => sendData(t, tk, { k: 'call', t: 'stop', id })));
   return { ok: true };
 }
+// Ҳифз аз хароҷот: Cloudflare дар як моҳ 1000 ГБ-и TURN-ро ройгон медиҳад, баъд пулакӣ. Пеш аз додани маълумот сарфи воқеии
+// 31 рӯзи охирро мепурсем (аз ҳар моҳи ҳисоб васеътар) ва дар 800 ГБ TURN-ро мебандем — занг танҳо мустақим мемонад.
+// Агар сарфро фаҳмида нашавад, TURN дода намешавад: беҳтар занг пайваст нашавад, аз он ки пул гирифта шавад.
+const TURN_CAP = 800e9, TURN_TTL = 7200, TURN_DAY = 40;
+let useAt = 0, useB = 0;
+async function turnUsed(env) {
+  if (Date.now() - useAt < 60e3) return useB;
+  const d = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + env.CF_ANALYTICS_TOKEN, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: 'query($a:String!,$f:Date!,$t:Date!){viewer{accounts(filter:{accountTag:$a}){callsTurnUsageAdaptiveGroups(limit:1,filter:{date_geq:$f,date_leq:$t}){sum{egressBytes}}}}}', variables: { a: env.CF_ACCOUNT_ID, f: d(-31), t: d(0) } }),
+  });
+  const j = await r.json(), g = j.data?.viewer?.accounts?.[0]?.callsTurnUsageAdaptiveGroups;
+  if (!r.ok || j.errors?.length || !Array.isArray(g)) throw new Error('usage ' + r.status + ' ' + String(j.errors?.[0]?.message || '').slice(0, 120));
+  const b = g.length ? Number(g[0].sum.egressBytes) : 0;
+  if (!Number.isFinite(b)) throw new Error('usage value');
+  useB = b; useAt = Date.now();
+  return b;
+}
 // Серверҳои ICE: бо калиди TURN-и Cloudflare маълумоти муваққатӣ медиҳем; бе калид барнома танҳо STUN истифода мебарад
-async function onIce(env) {
-  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) return res({ iceServers: [] });
+async function onIce(env, me) {
+  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN || !env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID || !env.MEDIA) return res({ iceServers: [] });
+  let used;
+  try { used = await turnUsed(env); } catch (e) { console.log('TURN off:', e.message); return res({ iceServers: [], error: 'usage' }); }
+  if (used >= TURN_CAP) { console.log('TURN off: cap', used); return res({ iceServers: [], error: 'cap' }); }
+  // як корбар дар як рӯз то 40 бор — то касе бо ҳисоби худ ҳамаи ҳаҷмро сарф накунад
+  const k = `ice:${new Date().toISOString().slice(0, 10)}:${me}`, n = +(await env.MEDIA.get(k)) || 0;
+  if (n >= TURN_DAY) return res({ iceServers: [], error: 'rate' });
+  await env.MEDIA.put(k, String(n + 1), { expirationTtl: 2 * 86400 });
   const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`, {
-    method: 'POST', headers: { Authorization: 'Bearer ' + env.TURN_KEY_API_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify({ ttl: 14400 }),
+    method: 'POST', headers: { Authorization: 'Bearer ' + env.TURN_KEY_API_TOKEN, 'Content-Type': 'application/json' }, body: JSON.stringify({ ttl: TURN_TTL }),
   });
   if (!r.ok) return res({ iceServers: [], error: 'turn ' + r.status });
   // порти 53-ро браузерҳо мебанданд ва пайвастшавиро суст мекунад
@@ -361,8 +387,9 @@ export default {
       try { const b = await req.json(); return await onDecline(env, String(b.k || ''), String(b.x || '')); } catch (e) { return res({ error: 'bad' }, 400); }
     }
     if (url.pathname === '/ice') {
-      try { await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
-      try { return await onIce(env); } catch (e) { return res({ iceServers: [] }); }
+      let who;
+      try { who = await verifyId((req.headers.get('Authorization') || '').replace(/^Bearer /, '')); } catch (e) { return res({ error: 'auth' }, 401); }
+      try { return await onIce(env, who); } catch (e) { return res({ iceServers: [] }); }
     }
     if (req.method !== 'POST') return res({ ok: true, name: 'qarznoma-push' });
     let me;
