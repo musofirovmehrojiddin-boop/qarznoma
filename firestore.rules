@@ -307,6 +307,9 @@ service cloud.firestore {
 
     match /payments/{id} { allow read, write: if admin(); }
 
+    // Омори рӯзона (танҳо шумораҳо): скрипти огоҳиҳо менависад, админ мехонад
+    match /stat/{id} { allow read: if admin(); }
+
     // Нусхаи охирин ва эълон барои ҳама корбарон
     match /config/{id} {
       allow read: if id == 'app' || signed();

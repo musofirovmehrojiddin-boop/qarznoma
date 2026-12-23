@@ -166,5 +166,16 @@ for (const [email, msgs] of Object.entries(byEmail)) {
     if (bad.length) { dead += bad.length; await us.ref.update({ tok: FieldValue.arrayRemove(...bad) }); tok.splice(0, tok.length, ...tok.filter(x => !bad.includes(x))); if (!tok.length) break; }
   }
 }
-if (!DRY) await stateRef.set({ last: now, dueDay: dueDay || null, ran: now, noticeSent: noticeSent ?? null, latestSent: latestSent ?? null, testSent: testSent ?? null, tokUsers: (await db.collection('users').get()).docs.filter(u => (u.data().tok || []).length).length }, { merge: true });
+const allU = (await db.collection('users').get()).docs.map(u => u.data());
+// 7) Омори рӯзона барои админ: танҳо шумораҳо, бе ном ва email. a — ворид шуданд, n — нав, t — ҳамагӣ, p — Premium
+// Дирӯзро низ нигоҳ мекунем: касе, ки баъди иҷрои охирини дирӯз ворид шуд, гум намешавад.
+for (const back of [1, 0]) {
+  const day = tjDate(now - back * 864e5), t0 = Date.parse(day + 'T00:00:00+05:00'), t1 = t0 + 864e5, inDay = x => x >= t0 && x < t1;
+  const ref = db.collection('stat').doc(day.slice(0, 7)), key = day.slice(8), was = ((await ref.get()).data()?.d || {})[key];
+  if (back && !was) continue; // рӯзе, ки ҳисоб набуд, ноқис навишта намешавад
+  const a = Math.max(was?.a || 0, allU.filter(u => inDay(u.lastSeen || 0)).length), n = allU.filter(u => inDay(u.joined || 0)).length;
+  const row = back ? { ...was, a, n } : { a, n, t: allU.length, p: allU.filter(u => (u.premiumUntil || 0) > now).length };
+  if (!DRY && JSON.stringify(row) !== JSON.stringify(was)) await ref.set({ d: { [key]: row } }, { merge: true });
+}
+if (!DRY) await stateRef.set({ last: now, dueDay: dueDay || null, ran: now, noticeSent: noticeSent ?? null, latestSent: latestSent ?? null, testSent: testSent ?? null, tokUsers: allU.filter(u => (u.tok || []).length).length }, { merge: true });
 console.log(`Огоҳиҳо: ${out.length}, фиристода: ${sent}, токени кӯҳна: ${dead}`);
