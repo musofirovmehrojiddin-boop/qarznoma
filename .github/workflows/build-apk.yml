@@ -79,7 +79,7 @@ jobs:
           node scripts/brand.mjs
 
       - name: Generate app icons
-        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0B1240' --splashBackgroundColor '#0B1240'
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#0B1240' --splashBackgroundColor '#17212B'
 
       - name: Sync Capacitor
         run: npx cap sync android

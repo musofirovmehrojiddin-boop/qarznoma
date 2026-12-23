@@ -9,7 +9,7 @@
     "errorPath": "offline.html"
   },
   "android": {
-    "backgroundColor": "#0B1240"
+    "backgroundColor": "#17212B"
   },
   "plugins": {
     "SocialLogin": {
@@ -25,4 +25,4 @@
       "presentationOptions": []
     }
   }
-}
+}

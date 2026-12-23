@@ -52,6 +52,16 @@ public class QarzCallPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Рахи болои телефон ва паси саҳифа ба ранги барнома */
+    @PluginMethod
+    public void bars(PluginCall call) {
+        boolean light = call.getBoolean("light", false);
+        getActivity().runOnUiThread(() -> {
+            MainActivity.paintBars(getActivity(), light);
+            call.resolve();
+        });
+    }
+
     /** Танзимоти барнома: огоҳиҳо, автозапуск, батарея */
     @PluginMethod
     public void openApp(PluginCall call) {

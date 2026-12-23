@@ -18,6 +18,17 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(QarzContactsPlugin.class); // контактҳои телефон
         registerPlugin(QarzCallPlugin.class); // занг дар экрани қулф
         super.onCreate(savedInstanceState);
+        paintBars(this, false);
+    }
+
+    static void paintBars(android.app.Activity a, boolean light) {
+        android.view.View v = a.getWindow().getDecorView();
+        int c = light ? 0xFFFFFFFF : 0xFF17212B;
+        a.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(c));
+        v.setBackgroundColor(c);
+        androidx.core.view.WindowInsetsControllerCompat w = androidx.core.view.WindowCompat.getInsetsController(a.getWindow(), v);
+        w.setAppearanceLightStatusBars(light);
+        w.setAppearanceLightNavigationBars(light);
     }
 
     // BridgeActivity инро аз onCreate низ мехонад
