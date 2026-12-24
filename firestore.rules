@@ -46,8 +46,10 @@ service cloud.firestore {
     // Хомӯш бошад, паёмҳои кӯҳна хонда ва нест карда мешаванд, вале навиштан, занг задан ва история гузоштан манъ аст
     function chatOn() {
       return (!exists(cfgPath()) || get(cfgPath()).data.get('chatOff', false) == false)
-          && get(uPath()).data.get('chatOff', false) == false;
+          && get(uPath()).data.get('chatOff', false) == false && open();
     }
+    // Ҳисоби баста (админ → «Бастани ҳисоб») чизе навишта наметавонад
+    function open() { return !exists(uPath()) || get(uPath()).data.get('blocked', false) == false; }
     function gonePath() { return /databases/$(db)/documents/gone/$(me()); }
     function debtPath(id) { return /databases/$(db)/documents/debts/$(id); }
     function freeLimit() { return exists(cfgPath()) ? get(cfgPath()).data.get('freeLimit', 5) : 5; }
@@ -97,7 +99,7 @@ service cloud.firestore {
                     && (request.resource.data.get('given', 0) >= resource.data.get('given', 0) || refundOk())
                     || admin();
       // Корбар ҳисобашро худаш нест мекунад; шумораи қарзҳои ройгон дар gone/{email} мемонад
-      allow delete: if admin() || (signed() && request.auth.uid == u
+      allow delete: if admin() || (signed() && request.auth.uid == u && resource.data.get('blocked', false) == false
                     && getAfter(gonePath()).data.get('given', -1) == resource.data.get('given', 0));
     }
 
@@ -111,8 +113,8 @@ service cloud.firestore {
     // Админ қарзҳоро НАМЕБИНАД (на маблағ, на номҳо)
     match /debts/{id} {
       allow read: if signed() && me() in resource.data.emails;
-      allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && canGive() && request.resource.data.paid == 0 && request.resource.data.amount > 0;
-      allow update: if signed() && me() in resource.data.emails && logOk() && ((base() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt() || proposeEdit() || dropEdit())) || acceptEdit());
+      allow create: if signed() && me() in request.resource.data.emails && request.resource.data.createdByEmail == me() && request.resource.data.lenderEmail == me() && request.resource.data.emails == [request.resource.data.lenderEmail, request.resource.data.borrowerEmail] && request.resource.data.lenderEmail != request.resource.data.borrowerEmail && request.resource.data.status == 'pending' && request.resource.data.get('pendingPay', null) == null && canGive() && request.resource.data.paid == 0 && request.resource.data.amount > 0 && open();
+      allow update: if signed() && me() in resource.data.emails && open() && logOk() && ((base() && (answerDebt() || proposePay() || acceptPay() || dropPay() || hideIt() || proposeEdit() || dropEdit())) || acceptEdit());
       allow delete: if signed() && me() in resource.data.emails && canDelete();
     }
 
@@ -122,7 +124,7 @@ service cloud.firestore {
       allow create: if signed() && request.resource.data.by == me() && exists(debtPath(request.resource.data.d))
                     && request.resource.data.emails == get(debtPath(request.resource.data.d)).data.emails
                     && me() in request.resource.data.emails
-                    && request.resource.data.img is string && request.resource.data.img.size() < 700000;
+                    && request.resource.data.img is string && request.resource.data.img.size() < 700000 && open();
       allow delete: if signed() && resource.data.by == me();
     }
 
@@ -321,9 +323,24 @@ service cloud.firestore {
       allow read: if admin() || (signed() && resource.data.uid == request.auth.uid);
       allow create: if signed() && request.resource.data.uid == request.auth.uid && request.resource.data.email == me()
                     && request.resource.data.status == 'new' && request.resource.data.months in [1, 3, 12]
-                    && request.resource.data.get('img', '').size() < 800000;
+                    && request.resource.data.get('img', '').size() < 800000 && open();
       allow update: if admin();
       allow delete: if admin() || (signed() && resource.data.uid == request.auth.uid && resource.data.status == 'new');
+    }
+
+    // Шикоят аз чат: танҳо админ мебинад. Матн (t) ва навъи файл (fy) бояд айнан мисли худи паём бошанд, то касе далели сохта нафиристад.
+    // Як паём — як шикоят (id = ман|ӯ|паём); m == '' — шикоят аз худи шахс
+    match /reports/{id} {
+      function rd() { return request.resource.data; }
+      function members() { return rd().g ? get(/databases/$(db)/documents/groups/$(rd().c)).data.emails : get(/databases/$(db)/documents/chats/$(rd().c)).data.emails; }
+      function msg() { return rd().g ? get(/databases/$(db)/documents/groups/$(rd().c)/msgs/$(rd().m)).data : get(/databases/$(db)/documents/chats/$(rd().c)/msgs/$(rd().m)).data; }
+      function same(m) { return m.by == rd().em && m.t == rd().t && m.get('f', {}).get('y', '') == rd().fy; }
+      allow get: if admin() || (signed() && (resource == null || resource.data.by == me()));
+      allow list, delete: if admin();
+      allow create: if signed() && rd().keys().hasOnly(['by', 'em', 'c', 'g', 'm', 't', 'fy', 'why', 'at']) && rd().by == me() && rd().at == request.time
+                    && rd().em is string && rd().em != me() && rd().c is string && rd().g is bool && rd().m is string && rd().why is int && rd().why >= 0 && rd().why <= 4
+                    && id == me() + '|' + rd().em + '|' + rd().m && me() in members()
+                    && (rd().m == '' ? (rd().em in members() && rd().t == '' && rd().fy == '') : same(msg())) && open();
     }
 
     // Хатогиҳои барнома (барои админ)

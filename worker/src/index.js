@@ -75,16 +75,16 @@ async function tokensOf(t, email) {
   const row = (await r.json()).find(x => x.document);
   if (!row) return null;
   const f = obj(row.document.fields), tok = f.tok || [];
-  return { name: row.document.name, off: f.chatOff === true, tok, ctok: (f.ctok || []).filter(x => tok.includes(x)) };
+  return { name: row.document.name, off: f.chatOff === true, blk: f.blocked === true, tok, ctok: (f.ctok || []).filter(x => tok.includes(x)) };
 }
 
-// Чат аз панели админ хомӯш аст? Мисли chatOn() дар firestore.rules: барои ҳама (config/app) ё барои ҳамин корбар.
+// Чат аз панели админ хомӯш аст? Мисли chatOn() дар firestore.rules: барои ҳама (config/app), барои ҳамин корбар, ё ҳисобаш баста аст.
 // Агар фаҳмида нашавад, хомӯш мешуморем.
 async function chatOff(env, email) {
   const t = await access(env);
   const [r, u] = await Promise.all([fetch(`${FS}/config/app`, { headers: { Authorization: 'Bearer ' + t } }), tokensOf(t, email)]);
   if (!r.ok && r.status !== 404) throw new Error('config ' + r.status);
-  return (r.ok && obj((await r.json()).fields).chatOff === true) || !u || u.off;
+  return (r.ok && obj((await r.json()).fields).chatOff === true) || !u || u.off || u.blk;
 }
 
 // ---- FCM ----
@@ -174,6 +174,18 @@ async function onReq(t, env, me, id) {
   return { sent: await push(t, env, to, title, body) };
 }
 
+// ---- шикоят аз чат → огоҳӣ ба админ ----
+const WHY = ['Фиреб', 'Таҳдид ё таҳқир', 'Мӯҳтавои номуносиб', 'Спам', 'Дигар'];
+async function onReport(t, env, me, id) {
+  const r = await fetch(`${FS}/reports/${encodeURIComponent(id)}`, { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) return { skip: 'no doc' };
+  const raw = await r.json(), d = obj(raw.fields);
+  if (d.by !== me) return { skip: 'not yours' };
+  if (d.nf || Date.now() - d.at > FRESH) return { skip: 'old' };
+  if (!(await claim(t, 'reports/' + id, 'r', raw.updateTime))) return { skip: 'race' };
+  return { sent: await push(t, env, ADMIN, 'Шикоят ⚠️', `${WHY[d.why] || WHY[4]}: ${d.by} аз ${d.em}`) };
+}
+
 // ---- ёдоварӣ: қарздиҳанда ба қарзгиранда огоҳӣ мефиристад (на зиёда аз 1 бор дар соат барои ҳар қарз) ----
 const REM_GAP = 3600e3;
 async function onRemind(t, env, me, id) {
@@ -181,6 +193,7 @@ async function onRemind(t, env, me, id) {
   if (!r.ok) return { skip: 'no doc' };
   const raw = await r.json(), d = obj(raw.fields), now = Date.now();
   if (d.lenderEmail !== me || !d.borrowerEmail) return { skip: 'not lender' };
+  if ((await tokensOf(t, me))?.blk) return { skip: 'blocked' };
   if (d.status !== 'confirmed' || rest(d) <= 0) return { skip: 'closed' };
   if (now - (d.rm || 0) < REM_GAP) return { wait: Math.ceil((REM_GAP - (now - d.rm)) / 60e3) };
   const name = `projects/${PROJECT}/databases/(default)/documents/debts/${id}`;
@@ -235,16 +248,17 @@ async function onDecline(env, id, key) {
   });
   return res({ ok: w.ok });
 }
-// Рӯйхати сабтшудагон барои чат: танҳо ном ва Gmail. Пинҳоншудагон (hid) ва басташудагон намеоянд. Кеш 5 дақиқа
+// Рӯйхати сабтшудагон барои чат: танҳо ном ва Gmail. Танҳо онҳое, ки худашон намоён шуданро интихоб кардаанд (hid == false); басташудагон намеоянд. Чат хомӯш бошад, рӯйхат холӣ аст. Кеш 5 дақиқа
 let dirL = null, dirAt = 0;
 async function onDir(env, me) {
+  if (await chatOff(env, me)) return { users: [] };
   if (!dirL || Date.now() - dirAt > 5 * 60e3) {
     const t = await access(env), L = []; let p = '';
     for (let i = 0; i < 20; i++) {
       const r = await fetch(`${FS}/users?pageSize=300${['name', 'email', 'hid', 'blocked'].map(x => '&mask.fieldPaths=' + x).join('')}${p ? '&pageToken=' + encodeURIComponent(p) : ''}`, { headers: { Authorization: 'Bearer ' + t } });
       if (!r.ok) throw new Error('dir ' + r.status);
       const j = await r.json();
-      (j.documents || []).forEach(d => { const u = obj(d.fields); if (u.email) L.push({ e: String(u.email).toLowerCase(), n: String(u.name || '').slice(0, 60), h: u.hid === true || u.blocked === true, b: u.blocked === true }); });
+      (j.documents || []).forEach(d => { const u = obj(d.fields); if (u.email) L.push({ e: String(u.email).toLowerCase(), n: String(u.name || '').slice(0, 60), h: u.hid !== false || u.blocked === true, b: u.blocked === true }); });
       p = j.nextPageToken; if (!p) break;
     }
     dirL = L; dirAt = Date.now();
@@ -422,6 +436,11 @@ export default {
         if (GID.test(c)) return res(await onGroup(await access(env), env, me, c));
         if (c.length > 250 || !PAIR.test(c)) return res({ error: 'id' }, 400);
         return res(await onChat(await access(env), env, me, c));
+      }
+      if (b.p) {
+        const p = String(b.p);
+        if (p.length > 600 || p.includes('/') || !p.startsWith(me + '|')) return res({ error: 'id' }, 400);
+        return res(await onReport(await access(env), env, me, p));
       }
       const id = String(b.d || b.r || b.m || b.k || b.ks || '');
       if (!/^[A-Za-z0-9_-]{1,64}$/.test(id)) return res({ error: 'id' }, 400);
