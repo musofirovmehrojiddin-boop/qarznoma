@@ -78,6 +78,15 @@ async function tokensOf(t, email) {
   return { name: row.document.name, off: f.chatOff === true, tok, ctok: (f.ctok || []).filter(x => tok.includes(x)) };
 }
 
+// Чат аз панели админ хомӯш аст? Мисли chatOn() дар firestore.rules: барои ҳама (config/app) ё барои ҳамин корбар.
+// Агар фаҳмида нашавад, хомӯш мешуморем.
+async function chatOff(env, email) {
+  const t = await access(env);
+  const [r, u] = await Promise.all([fetch(`${FS}/config/app`, { headers: { Authorization: 'Bearer ' + t } }), tokensOf(t, email)]);
+  if (!r.ok && r.status !== 404) throw new Error('config ' + r.status);
+  return (r.ok && obj((await r.json()).fields).chatOff === true) || !u || u.off;
+}
+
 // ---- FCM ----
 // Каналҳо бо оҳанги худамон (APK аз 4.2). Агар канал дар телефон набошад, Android канали 'qarz'-ро мегирад
 const SND = { call: 'qarz_call', chat: 'qarz_msg' };
@@ -295,6 +304,7 @@ async function turnUsed(env) {
 // Серверҳои ICE: бо калиди TURN-и Cloudflare маълумоти муваққатӣ медиҳем; бе калид барнома танҳо STUN истифода мебарад
 async function onIce(env, me) {
   if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN || !env.CF_ANALYTICS_TOKEN || !env.CF_ACCOUNT_ID || !env.MEDIA) return res({ iceServers: [] });
+  if (await chatOff(env, me)) return res({ iceServers: [], error: 'chatoff' });
   let used;
   try { used = await turnUsed(env); } catch (e) { console.log('TURN off:', e.message); return res({ iceServers: [], error: 'usage' }); }
   if (used >= TURN_CAP) { console.log('TURN off: cap', used); return res({ iceServers: [], error: 'cap' }); }
@@ -361,6 +371,7 @@ async function onFile(req, env, me, url) {
     if (upN.size > 5000) upN.clear();
     upN.set(k0, n);
     if (n > 60) return res({ error: 'rate' }, 429);
+    if (await chatOff(env, me)) return res({ error: 'chatoff' }, 403);
     const b = await req.arrayBuffer();
     if (!b.byteLength || b.byteLength > MAXF) return res({ error: 'big' }, 413);
     const k = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');

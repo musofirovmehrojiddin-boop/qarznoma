@@ -19,7 +19,7 @@ self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(Promise.all([
   // нусхаи саҳифаҳо танҳо агар ҳоло набошад (SW-и нав нусхаи кории корбарро иваз намекунад)
   caches.open(SH).then(c=>Promise.all(SHELL.map(u=>c.match(u).then(m=>m||fetch(u,{cache:'reload'}).then(x=>{if(x.ok&&!x.redirected)return c.put(u,x)})).catch(()=>{})))),
   caches.open(C).then(c=>Promise.all([
-    c.addAll(['logo.png','manifest.json','icon-192.png','privacy.html','img/emoji.ttf','img/icons.ttf','img/chat-bg.svg','sound/qarz_call.mp3','sound/qarz_msg.mp3']).catch(()=>{}),
+    c.addAll(['logo.png','manifest.json','icon-192.png','privacy.html','terms.html','img/emoji.ttf','img/icons.ttf','img/chat-bg.svg','sound/qarz_call.mp3','sound/qarz_msg.mp3']).catch(()=>{}),
     ...['morning','day','evening','night'].map(n=>c.add('img/hi-'+n+'.webp').catch(()=>{})),
     ...CDN.map(u=>c.add(new Request(u,{mode:'cors'})).catch(()=>{}))]))]))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==SH).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
