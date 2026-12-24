@@ -42,6 +42,12 @@ service cloud.firestore {
     // Ҳисобкунаки якумрии қарзҳои додашуда: ҳар қарзи нав given-ро +1 мекунад
     function uPath() { return /databases/$(db)/documents/users/$(request.auth.uid); }
     function cfgPath() { return /databases/$(db)/documents/config/app; }
+    // Чат аз панели админ: config/app.chatOff — барои ҳама, users/{uid}.chatOff — барои як корбар.
+    // Хомӯш бошад, паёмҳои кӯҳна хонда ва нест карда мешаванд, вале навиштан, занг задан ва история гузоштан манъ аст
+    function chatOn() {
+      return (!exists(cfgPath()) || get(cfgPath()).data.get('chatOff', false) == false)
+          && get(uPath()).data.get('chatOff', false) == false;
+    }
     function gonePath() { return /databases/$(db)/documents/gone/$(me()); }
     function debtPath(id) { return /databases/$(db)/documents/debts/$(id); }
     function freeLimit() { return exists(cfgPath()) ? get(cfgPath()).data.get('freeLimit', 5) : 5; }
@@ -87,6 +93,7 @@ service cloud.firestore {
       allow update: if signed() && request.auth.uid == u && request.resource.data.email == me()
                     && request.resource.data.premiumUntil == resource.data.premiumUntil
                     && request.resource.data.get('blocked', false) == resource.data.get('blocked', false)
+                    && request.resource.data.get('chatOff', false) == resource.data.get('chatOff', false)
                     && (request.resource.data.get('given', 0) >= resource.data.get('given', 0) || refundOk())
                     || admin();
       // Корбар ҳисобашро худаш нест мекунад; шумораи қарзҳои ройгон дар gone/{email} мемонад
@@ -169,7 +176,7 @@ service cloud.firestore {
       allow read, delete: if signed() && (resource.data.by == me() || resource.data.to == me());
       allow create: if signed() && cd().keys().hasOnly(['by', 'to', 'v', 'n', 'at', 'st', 'offer']) && cd().by == me() && cd().to is string && cd().to != me()
                     && cd().v is bool && cd().n is string && cd().n.size() <= 60 && cd().at == request.time && cd().st == 'ring'
-                    && cd().offer is string && cd().offer.size() < 60000 && canCall(pairOf(cd().to), cd().to < me() ? '0' : '1');
+                    && cd().offer is string && cd().offer.size() < 60000 && canCall(pairOf(cd().to), cd().to < me() ? '0' : '1') && chatOn();
       allow update: if signed() && (
                        (resource.data.to == me() && resource.data.st == 'ring' && cch().hasOnly(['st', 'ans']) && cd().st == 'on' && cd().ans is string && cd().ans.size() < 60000)
                     || ((resource.data.by == me() || resource.data.to == me()) && resource.data.st in ['ring', 'on'] && cch().hasOnly(['st', 'why']) && cd().st == 'end' && cd().why in ['end', 'no', 'miss', 'busy', 'net']));
@@ -197,7 +204,7 @@ service cloud.firestore {
         return changed().hasOnly(own(side(resource.data)).concat(['at', 'by', 't', 'u' + o]))
             && request.resource.data.by == me() && request.resource.data.at == request.time
             && request.resource.data['u' + o] == resource.data['u' + o] + 1
-            && resource.data.get('b' + o, false) == false;
+            && resource.data.get('b' + o, false) == false && chatOn();
       }
       allow read: if signed() && me() in resource.data.emails;
       allow create: if signed() && request.resource.data.emails.size() == 2 && me() in request.resource.data.emails
@@ -206,10 +213,10 @@ service cloud.firestore {
                     && request.resource.data.keys().hasOnly(['emails', 'n0', 'n1', 'u0', 'u1', 'at', 'by', 't', 'r' + side(request.resource.data)])
                     && shape(request.resource.data)
                     && request.resource.data.by == me() && request.resource.data.at == request.time
-                    && request.resource.data['u' + side(request.resource.data)] == 0 && request.resource.data['u' + other(request.resource.data)] == 1;
+                    && request.resource.data['u' + side(request.resource.data)] == 0 && request.resource.data['u' + other(request.resource.data)] == 1 && chatOn();
       allow update: if signed() && me() in resource.data.emails && shape(request.resource.data)
                     && (changed().hasOnly(own(side(resource.data))) || sent()
-                        || (changed().hasOnly(['t']) && resource.data.by == me()));
+                        || (changed().hasOnly(['t']) && resource.data.by == me() && (request.resource.data.t == '' || chatOn())));
 
       // «Менависад…»: ҳар кас танҳо ҳолати худашро менависад, иштирокчиён мебинанд
       match /live/{e} {
@@ -226,8 +233,8 @@ service cloud.firestore {
         allow read: if signed() && me() in chat().emails;
         allow create: if signed() && okMsg(request.resource.data)
                       && me() in chatAfter().emails && request.resource.data.get('rb', me()) in chatAfter().emails
-                      && chatAfter().by == me() && chatAfter().at == request.time;
-        allow update: if signed() && me() in chat().emails && chat().get('b' + other(chat()), false) == false && (okRx() || okEd());
+                      && chatAfter().by == me() && chatAfter().at == request.time && chatOn();
+        allow update: if signed() && me() in chat().emails && chat().get('b' + other(chat()), false) == false && (okRx() || okEd()) && chatOn();
         allow delete: if signed() && resource.data.by == me();
       }
     }
@@ -241,7 +248,7 @@ service cloud.firestore {
       allow create: if signed() && st().keys().hasOnly(['by', 'to', 'at', 't', 'bg', 'f']) && st().by == me() && st().at == request.time
                     && st().to is list && st().to.size() <= 101 && me() in st().to
                     && st().t is string && st().t.size() <= 500 && st().bg is int && st().bg >= 0 && st().bg <= 5
-                    && ('f' in st() ? (okFile(st().f) && st().f.y in ['img', 'vid'] && st().f.k == sid) : st().t.size() > 0);
+                    && ('f' in st() ? (okFile(st().f) && st().f.y in ['img', 'vid'] && st().f.k == sid) : st().t.size() > 0) && chatOn();
       // танҳо кам кардани бинандаҳо (масалан ҳангоми блок)
       allow update: if signed() && resource.data.by == me() && st().diff(resource.data).affectedKeys().hasOnly(['to'])
                     && st().to is list && me() in st().to && resource.data.to.hasAll(st().to);
@@ -284,12 +291,12 @@ service cloud.firestore {
       allow read: if signed() && me() in resource.data.emails;
       allow create: if signed() && gshape() && gd().owner == me() && gd().by == me() && gd().at == request.time && gd().cnt == 0
                     && me() in gd().emails && gd().emails.size() >= 2 && !('nf' in gd())
-                    && gd().r.size() == 0 && gd().s.size() == 0 && gd().m.size() == 0 && gd().c.size() == 0;
+                    && gd().r.size() == 0 && gd().s.size() == 0 && gd().m.size() == 0 && gd().c.size() == 0 && chatOn();
       allow update: if signed() && me() in resource.data.emails && gshape()
                     && ((gch().hasOnly(['n', 'r', 's', 'm', 'c']) && ownMaps())
-                        || (gch().hasOnly(['n', 'r', 's', 'at', 'by', 't', 'cnt']) && ownMaps() && gsent())
-                        || manage() || leave()
-                        || (gch().hasOnly(['t']) && resource.data.by == me()));
+                        || (gch().hasOnly(['n', 'r', 's', 'at', 'by', 't', 'cnt']) && ownMaps() && gsent() && chatOn())
+                        || (manage() && chatOn()) || leave()
+                        || (gch().hasOnly(['t']) && resource.data.by == me() && (gd().t == '' || chatOn())));
       // «Менависад…»: ҳар кас танҳо ҳолати худашро менависад, иштирокчиён мебинанд
       match /live/{e} {
         function members() { return get(/databases/$(db)/documents/groups/$(gid)).data.emails; }
@@ -303,8 +310,8 @@ service cloud.firestore {
         allow read: if signed() && me() in grp().emails;
         allow create: if signed() && okMsg(request.resource.data) && me() in grpAfter().emails
                       && request.resource.data.get('rb', '') is string && request.resource.data.get('rb', '').size() <= 120
-                      && grpAfter().by == me() && grpAfter().at == request.time;
-        allow update: if signed() && me() in grp().emails && (okRx() || okEd());
+                      && grpAfter().by == me() && grpAfter().at == request.time && chatOn();
+        allow update: if signed() && me() in grp().emails && (okRx() || okEd()) && chatOn();
         allow delete: if signed() && resource.data.by == me();
       }
     }
