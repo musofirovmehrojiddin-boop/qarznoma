@@ -152,7 +152,7 @@ for (const [email, msgs] of Object.entries(byEmail)) {
   const us = (await db.collection('users').where('email', '==', email).limit(1).get()).docs[0];
   const tok = us && (us.data().tok || []);
   if (!tok || !tok.length) continue;
-  for (const m of msgs.slice(0, 5)) {
+  for (const m of msgs.filter(m => m.k !== 'chat' || us.data().chatOff !== true).slice(0, 5)) { // чаташ хомӯш → огоҳии чат не
     if (DRY) { console.log('[dry]', email, m.title, '—', m.body); continue; }
     const r = await fcm.sendEachForMulticast({
       tokens: tok,

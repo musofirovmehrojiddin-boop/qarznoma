@@ -444,7 +444,7 @@ trNode(document.body);
 const _e=t=>{document.getElementById('app').innerHTML='<div style="padding:40px 16px;text-align:center;line-height:1.5">'+t+'</div>'};
 if(location.protocol==='file:'){_e('<b>Файл дар худи телефон кушода шудааст.</b><br>Лутфан сайтро бо суроғаи https:// кушоед.');throw new Error('file')}
 const CFG={apiKey:"AIzaSyBRIDdyDoDk_HrvZnBOHGaB29Nv310lhV0",authDomain:"qarz-7b9e7.firebaseapp.com",projectId:"qarz-7b9e7",storageBucket:"qarz-7b9e7.firebasestorage.app",messagingSenderId:"1074034171770",appId:"1:1074034171770:web:6653e6e16ccd40fdbf80c3"};
-const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='5.5',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
+const ADMIN='musofirovmehrojiddin@gmail.com',DEV='musofirovmehrojiddin@gmail.com',FREE=5,VER='5.6',TG='',WCID='1074034171770-ovt48k2f654umfgg0d7p09ct1v6skbj8.apps.googleusercontent.com';
 const PLANS=[['1 моҳ',20],['3 моҳ',55],['12 моҳ',200]];
 const QT=[['Ҷони мӯъмин то адо шудани қарзаш овезон мемонад.','Ҳадис'],['Дер адо кардани қарз аз ҷониби касе, ки қодир аст, зулм аст.','Ҳадис'],['Ҳар кӣ ба қарздори танг муҳлат диҳад ё қарзашро бибахшад, Худо ӯро дар сояи Худ нигоҳ медорад.','Ҳадис'],['Қарзро сари вақт баргардон: эътимод аз тилло қиматтар аст.','Ҳикмат'],['Ҳисоби равшан — дӯстии дароз.','Ҳикмат'],['Ҳар қарзи хурд ҳам қарз аст: онро сабт кун, то фаромӯш нашавад.','Маслиҳат'],['Қарз гирифтан осон аст, баргардонидан — аз ҷавонмардӣ.','Ҳикмат'],['Бе қарз зиндагӣ кардан — озодии ҳақиқӣ.','Ҳикмат']];
 const MN=['Январ','Феврал','Март','Апрел','Май','Июн','Июл','Август','Сентябр','Октябр','Ноябр','Декабр'],DN=['Якшанбе','Душанбе','Сешанбе','Чоршанбе','Панҷшанбе','Ҷумъа','Шанбе'];
@@ -771,7 +771,7 @@ async function refresh(){if(ptrBusy)return;ptrBusy=true;const t0=Date.now();
 /* чатро админ хомӯш кардааст: барои ҳама (config/app) ё танҳо барои ин корбар (users/{uid}) */
 let CUT=false;const chCut=()=>AC.chatOff===true||P.chatOff===true,chCutT=()=>AC.chatOff===true?L('Чат муваққатан хомӯш аст','Чат временно отключён'):L('Админ чатро барои шумо хомӯш кардааст','Администратор отключил вам чат');
 function cutSync(){const k=chCut()?chCutT():'';if(k===CUT)return;CUT=k;document.documentElement.classList.toggle('nochat',!!k);if(!k)return;
- const was=tab==='chats'||CV;if(RC)recStop(false);stX();stNewX();if(CP0)cpClose();if(CV){sheetClose();chatClose()}if(tab==='chats')tab='home';if(was)chatToast(k)}
+ const was=tab==='chats'||CV||CL;if(CL){if(!CL.out&&CL.st==='ring')clDone('');else clEnd(CL.t0?'end':'miss')}if(RC)recStop(false);stX();stNewX();if(CP0)cpClose();if(CV){sheetClose();chatClose()}if(tab==='chats')tab='home';if(was)chatToast(k)}
 function draw(){if(!ME)return;cutSync();if(CUT&&tab==='chats')tab='home';if(P.blocked){$('app').innerHTML='<div class="sun"><img class="logo" data-br src="'+esc(LOGO())+'" alt=""><h1>Ҳисоб баста шудааст</h1><p>Барои маълумот бо барномасоз тамос гиред: '+esc(DEV)+'</p><button class="wbtn" data-a="out">Баромадан</button></div>';return}
  const fq=document.activeElement&&(document.activeElement.id==='q'||document.activeElement.id==='cq')?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
  if(tab!=='chats')CHS=null;else regLoad();document.documentElement.classList.toggle('tc',tab==='chats');document.documentElement.classList.toggle('tl',tab==='chats'||tab==='debts');calc();const v={home,debts,alerts,chats,me:profile,notes}[tab](),go=Date.now()-animT<900;
@@ -1796,7 +1796,7 @@ function clFlip(){const k=CL;if(!k||!k.vt||k.fl)return;k.fl=true;const go=async 
 /* зангҳои воридшаванда: то вақте барнома кушода аст; дигар вақт огоҳӣ (push) меояд */
 function clListen(){if(clOn||!ME)return;clOn=true;sndA('qarz_call');sndA('qarz_msg');
  db.collection('calls').where('by','==',ME).get().then(s=>s.docs.forEach(x=>{if(srvNow()-ms(x.data().at)>216e5)x.ref.delete().catch(()=>{})})).catch(()=>{});
- db.collection('calls').where('to','==',ME).where('st','==','ring').onSnapshot(s=>{if(s.metadata.fromCache)return;s.docs.forEach(x=>{const d=x.data({serverTimestamps:'estimate'});if(srvNow()-ms(d.at)>6e4||(CL&&CL.ref&&CL.ref.id===x.id))return;
+ db.collection('calls').where('to','==',ME).where('st','==','ring').onSnapshot(s=>{if(s.metadata.fromCache||chCut())return;s.docs.forEach(x=>{const d=x.data({serverTimestamps:'estimate'});if(srvNow()-ms(d.at)>6e4||(CL&&CL.ref&&CL.ref.id===x.id))return;
    if(CL||!window.RTCPeerConnection){x.ref.update({st:'end',why:'busy'}).catch(()=>{});return}
    const c=CH.find(y=>y.id===cidOf(d.by)),k=CL={out:false,em:d.by,nm:cPeople().get(d.by)||String(d.n||'')||cName(d.by,c),v:d.v===true,st:'ring',ref:x.ref,offer:d.offer};if(RC)recStop(false);arm();clOpen();if(!clAuto()&&!(document.hidden&&CP().PushNotifications))clRing();clWatch(k);k.to=setTimeout(()=>{if(CL===k&&k.st==='ring')clDone('')},6e4)})},
   e=>{clOn=false;if(e.code!=='permission-denied')logErr('calls: '+e.message,e.stack)})}

@@ -75,7 +75,7 @@ async function tokensOf(t, email) {
   const row = (await r.json()).find(x => x.document);
   if (!row) return null;
   const f = obj(row.document.fields), tok = f.tok || [];
-  return { name: row.document.name, tok, ctok: (f.ctok || []).filter(x => tok.includes(x)) };
+  return { name: row.document.name, off: f.chatOff === true, tok, ctok: (f.ctok || []).filter(x => tok.includes(x)) };
 }
 
 // ---- FCM ----
@@ -97,6 +97,7 @@ const sendData = (t, tk, data) => fetch(`https://fcm.googleapis.com/v1/projects/
 async function push(t, env, email, title, body, k, c, call) {
   const u = await tokensOf(t, email);
   if (!u || !u.tok.length) return 0;
+  if (u.off && (k === 'chat' || k === 'call')) return 0; // админ чатро барои ин корбар хомӯш кардааст
   let n = 0; const dead = [];
   await Promise.all(u.tok.map(async tk => {
     const r = await (call && u.ctok.includes(tk) ? sendData(t, tk, call) : send(t, tk, title, body, k, c));
@@ -324,9 +325,9 @@ async function onGroup(t, env, me, id) {
   if (!(await claim(t, 'groups/' + id, nf, raw.updateTime))) return { skip: 'race' };
   const q = await fetch(`${FS}:runQuery`, {
     method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'users' }], where: { fieldFilter: { field: { fieldPath: 'email' }, op: 'IN', value: { arrayValue: { values: to.map(e => ({ stringValue: e })) } } } }, select: { fields: [{ fieldPath: 'tok' }] } } }),
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'users' }], where: { fieldFilter: { field: { fieldPath: 'email' }, op: 'IN', value: { arrayValue: { values: to.map(e => ({ stringValue: e })) } } } }, select: { fields: [{ fieldPath: 'tok' }, { fieldPath: 'chatOff' }] } } }),
   });
-  const T = (await q.json()).filter(x => x.document).map(x => (obj(x.document.fields).tok || []).slice().reverse()), toks = [];
+  const T = (await q.json()).filter(x => x.document).map(x => obj(x.document.fields)).filter(u => u.chatOff !== true).map(u => (u.tok || []).slice().reverse()), toks = [];
   for (let i = 0; i < 5; i++) for (const a of T) if (a[i]) toks.push(a[i]); // аввал дастгоҳи охирини ҳар кас
   const title = '👥 ' + d.title, body = `${(d.n || {})[me] || me}: ${String(d.t || '').slice(0, 160)}`;
   const ok = await Promise.all(toks.slice(0, 40).map(tk => send(t, tk, title, body, 'chat', id).then(x => x.ok, () => false)));

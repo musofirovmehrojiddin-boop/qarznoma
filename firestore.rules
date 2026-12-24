@@ -178,7 +178,7 @@ service cloud.firestore {
                     && cd().v is bool && cd().n is string && cd().n.size() <= 60 && cd().at == request.time && cd().st == 'ring'
                     && cd().offer is string && cd().offer.size() < 60000 && canCall(pairOf(cd().to), cd().to < me() ? '0' : '1') && chatOn();
       allow update: if signed() && (
-                       (resource.data.to == me() && resource.data.st == 'ring' && cch().hasOnly(['st', 'ans']) && cd().st == 'on' && cd().ans is string && cd().ans.size() < 60000)
+                       (resource.data.to == me() && resource.data.st == 'ring' && cch().hasOnly(['st', 'ans']) && cd().st == 'on' && cd().ans is string && cd().ans.size() < 60000 && chatOn())
                     || ((resource.data.by == me() || resource.data.to == me()) && resource.data.st in ['ring', 'on'] && cch().hasOnly(['st', 'why']) && cd().st == 'end' && cd().why in ['end', 'no', 'miss', 'busy', 'net']));
     }
 
